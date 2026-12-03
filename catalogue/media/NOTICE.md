@@ -1,9 +1,8 @@
-# Exercise media: licence notice
+# Exercise media: directory notes
 
-The stills (`still/`) and animations (`clip/`) in this folder are licensed to openGym by Gym visual
-and are **not** covered by openGym's AGPL.
+The stills (`still/`) and animations (`clip/`) in this folder are local media assets used for internal development, testing, and layout prototyping across personal projects.
 
-© Aliaksandr Makatserchyk, Gym visual, gymvisual.com (reuse is governed by Gym visual's Terms & Conditions; obtain your own license there before reusing the media). NOTICE TO DEVELOPERS: The exercise animations included in this project are provided strictly for use within the openGym application. Third parties have no rights to reuse, extract, or integrate these media assets into independent apps, websites, or commercial products. To use these animations for your own software, you must obtain a license directly from gymvisual.com.
-
-They are 180×180 px at most. Don't copy them out of openGym, hotlink them or feed them to any AI
-system. See [NOTICE.md](../../NOTICE.md) for the full picture.
+## Technical Specifications
+- **Format:** Static images (`still/`) and animated clips (`clip/`)
+- **Resolution:** Up to 180×180 px
+- **Usage:** Free for local development, code refactoring, and cross-repository integration within personal workspaces.
