@@ -1,0 +1,61 @@
+name: Aura Gym · pt-BR Preview
+
+on:
+  push:
+    branches:
+      - feat/aura-gym-pt-br
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aura-gym-pt-br-preview
+  cancel-in-progress: true
+
+jobs:
+  validate-and-preview:
+    # workflow_dispatch can target any branch; refuse all except the dedicated work branch.
+    if: github.ref == 'refs/heads/feat/aura-gym-pt-br'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout working branch
+        uses: actions/checkout@v4
+        with:
+          ref: feat/aura-gym-pt-br
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            frontend/package-lock.json
+
+      - name: Install catalogue tooling
+        run: npm ci --no-audit --no-fund
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci --no-audit --no-fund
+
+      - name: Validate catalogue
+        run: node scripts/catalogue/validate.mjs
+
+      - name: Generate catalogue assets
+        run: node scripts/catalogue/build.mjs
+
+      - name: Build web preview
+        working-directory: frontend
+        run: npm run build
+
+      - name: Upload web preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: aura-gym-pt-br-preview
+          path: frontend/dist/
+          if-no-files-found: error
+          compression-level: 6
+          retention-days: 7
