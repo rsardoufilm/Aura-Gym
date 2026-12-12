@@ -3,7 +3,7 @@
 // Some byte-identical overrides intentionally pin wording that must not drift with pt-PT.
 import pt from './pt.js'
 
-export const PT_BR_OVERRIDES = {
+const PT_BR_SOURCE_OVERRIDES = {
   'The search finds it by these too. Separate them with commas.': 'A busca também encontra o exercício por estes. Separe com vírgulas.',
   'Save names': 'Salvar nomes',
   'Handy when you compare with another app. Records ignore warm-ups either way.': 'Ajuda quando você compara com outro app. Os recordes ignoram o aquecimento de qualquer jeito.',
@@ -11,10 +11,10 @@ export const PT_BR_OVERRIDES = {
   'Pull-ups, dips and push-ups add your nearest weigh-in to their volume. Records stay as logged.': 'Barras, paralelas e flexões somam ao volume a pesagem mais próxima. Os recordes ficam como foram registrados.',
   // --- workout: a likely typo asked about at the tick ---
   'Is that right?': 'Está certo?',
-  'Weight: {0} is more than twice your heaviest, {1}.': 'Peso: {0} é mais que o dobro do seu máximo, {1}.',
-  'Reps: {0} is more than twice your most, {1}.': 'Reps: {0} é mais que o dobro do seu máximo, {1}.',
+  'Weight: {0} is more than twice your heaviest, {1}.': 'Peso: {0} é mais que o dobro da maior carga usada, {1}.',
+  'Reps: {0} is more than twice your most, {1}.': 'Repetições: {0} é mais que o dobro do seu maior número de repetições, {1}.',
   'Weight: {0} is under a third of last time’s {1}.': 'Peso: {0} é menos de um terço da última vez, {1}.',
-  'Reps: {0} is under a third of last time’s {1}.': 'Reps: {0} é menos de um terço da última vez, {1}.',
+  'Reps: {0} is under a third of last time’s {1}.': 'Repetições: {0} é menos de um terço do número da última sessão, {1}.',
   'Fix it': 'Corrigir',
   'Log as typed': 'Registrar assim',
   // --- stats: time per exercise ---
@@ -33,7 +33,7 @@ export const PT_BR_OVERRIDES = {
   "Same movement and muscle": "Mesmo movimento e músculo",
   "All other exercises": "Todos os outros exercícios",
   "No matches. Try another search or equipment profile.": "Nenhum resultado. Tente outra busca ou perfil de equipamentos.",
-  'Just for this list. Your gym in Settings stays put.': 'Só para esta lista. Sua academia nos Ajustes continua como está.',
+  'Just for this list. Your gym in Settings stays put.': 'Só para esta lista. Sua academia nas Configurações continua como está.',
   '{0} set brings an {1} with it. Switch on Effort per set in Settings to see it.': '{0} série traz um {1} junto. Ative “Esforço por série” nas Configurações para ver.',
   'Add to this set': 'Adicionar a esta série',
   'Copy this exercise’s warm-up sets, and the rest and note from its Exercise settings, into the routine. A note added for today stays with this workout. Your workout history is kept.': 'Copia para a rotina as séries de aquecimento deste exercício, e o descanso e a anotação das Configurações do exercício dele. Uma anotação adicionada para hoje fica com este treino. Seu histórico de treinos é mantido.',
@@ -97,7 +97,7 @@ export const PT_BR_OVERRIDES = {
   'Create one and start with this exercise': 'Crie uma e comece com este exercício',
   'Search {0} exercises…': 'Buscar entre {0} exercícios…',
   'Nothing picked yet. Add some exercises and they’ll show up here.': 'Nada escolhido ainda. Adicione alguns exercícios e eles aparecem aqui.',
-  'No favourites yet. Tap the star on an exercise to add one.': 'Nenhum favorito ainda. Toque na estrela de um exercício para adicionar.',
+  'No favourites yet. Tap the star on an exercise to add one.': 'Você ainda não tem favoritos. Toque na estrela de um exercício para adicioná-lo.',
   'The sets you logged for this exercise in this session will be lost.': 'As séries registradas para este exercício nesta sessão serão perdidas.',
   'Swap exercise': 'Trocar exercício',
   'Swap exercise?': 'Trocar exercício?',
@@ -184,7 +184,7 @@ export const PT_BR_OVERRIDES = {
   'Deletes your plan, workouts, body weight, photos and videos on this device. This cannot be undone.': 'Exclui seu plano, seus treinos, seu peso corporal, suas fotos e seus vídeos deste dispositivo. Esta ação não pode ser desfeita.',
   'Deletes your plan, workouts, body weight, photos and videos from your profile on this server and on every signed-in device. This cannot be undone.': 'Exclui seu plano, seus treinos, seu peso corporal, suas fotos e seus vídeos do seu perfil neste servidor e de todos os dispositivos conectados. Esta ação não pode ser desfeita.',
   'Sync failed: the server refused the upload as too large. Your changes have not reached the server.': 'A sincronização falhou: o servidor recusou o envio por ser grande demais. Suas alterações não chegaram ao servidor.',
-  'This device is out of storage: the change is not saved on it. Signed in, it still goes to the server.': 'Este dispositivo está sem espaço: a alteração não está salva nele. Com a sessão iniciada, ela chega ao servidor de qualquer forma.',
+  'This device is out of storage: the change is not saved on it. Signed in, it still goes to the server.': 'Este dispositivo está sem espaço: a alteração não está salva nele. Com a login realizado, ela chega ao servidor de qualquer forma.',
   'Delete everything': 'Excluir tudo',
   'Backup exported': 'Backup exportado',
   'Import backup?': 'Importar backup?',
@@ -528,7 +528,7 @@ export const PT_BR_OVERRIDES = {
 
   // --- AI Coach ---
   // pt-PT addresses the lifter as "tu"; Brazil says "você", and a few words differ outright
-  // (ecrã → tela, anular → desfazer, controlos → controles, «» → “”).
+  // (tela → tela, anular → desfazer, controlos → controles, «» → “”).
   'Undo the last Coach changes?': 'Desfazer as últimas alterações do Treinador?',
   'Your plan goes back to how it was before you accepted them. Workouts you have logged since are untouched.': 'Seu plano volta ao que era antes de você aceitá-las. Os treinos registrados desde então não são alterados.',
   'Undo': 'Desfazer',
@@ -2441,6 +2441,27 @@ export const PT_BR_OVERRIDES = {
   "Your watch stops getting workouts while Watch is off. It stays paired.": "Seu relógio para de receber treinos enquanto “Relógio” estiver desligado. Continua pareado.",
   "Your webhooks stop sending while Integrations is off. They stay set up.": "Seus webhooks param de enviar enquanto “Integrações” estiver desligado. Continuam configurados.",
   "{0} stops syncing while Health is off. Nothing is disconnected, and it catches up once Health is back.": "{0} para de sincronizar enquanto “Saúde” estiver desligado. Nada fica desconectado, e ele se atualiza quando “Saúde” voltar.",
+  "Only sent on days you have a routine planned and haven't logged a workout yet.": "Enviado somente nos dias em que há uma rotina planejada e você ainda não registrou um treino.",
+  "Change what’s planned on one day": "Mudar o que está planejado para um dia",
+  "A fresh plan from your answers; your workouts stay": "Um plano novo com base nas suas respostas; seus treinos são mantidos",
+  "Save card": "Salvar cartão",
+  "You have v{0}": "Você está usando a versão v{0}",
+  "You have the latest version.": "Você está com a versão mais recente.",
+  "The web app updates together with your server. The Android app installs its own updates from here.": "O app web é atualizado junto com o servidor. O app para Android instala suas próprias atualizações por aqui.",
+  "Measurements saved": "Medidas salvas",
+  "Log measurements": "Registrar medidas",
+  "Enter at least one measurement": "Informe pelo menos uma medida",
+  "Try it": "Experimente",
+  "Try the Christmas icon": "Experimente o ícone de Natal",
 }
 
-export default { ...pt, ...PT_BR_OVERRIDES }
+// Brand names are display text, not translation keys. Keep upstream source keys intact while
+// showing Aura Gym in every inherited and Brazilian Portuguese string. Paths and domains that
+// contain the old identifier are intentionally left untouched.
+const brandName = value => value.replace(/(^|[^A-Za-z0-9/.-])openGym(?=$|[^A-Za-z0-9./:-])/gi, '$1Aura Gym')
+const brandPack = pack => Object.fromEntries(Object.entries(pack).map(([key, value]) => [
+  key, typeof value === 'string' ? brandName(value) : value,
+]))
+
+export const PT_BR_OVERRIDES = brandPack(PT_BR_SOURCE_OVERRIDES)
+export default { ...brandPack(pt), ...PT_BR_OVERRIDES }
