@@ -1,6 +1,6 @@
-name: Aura Gym · pt-BR Preview
+name: Aura Gym · main manual validation
 
-# Execução exclusivamente manual. Selecione feat/aura-gym-pt-br ao iniciar.
+# Execução exclusivamente manual na branch única main.
 on:
   workflow_dispatch:
 
@@ -8,20 +8,20 @@ permissions:
   contents: read
 
 concurrency:
-  group: aura-gym-pt-br-preview
+  group: aura-gym-main-validation
   cancel-in-progress: true
 
 jobs:
-  validate-and-preview:
-    # Impede execução do job caso o dispatch seja solicitado em qualquer outra branch.
-    if: github.ref == 'refs/heads/feat/aura-gym-pt-br'
+  validate-and-build:
+    # Segurança: nenhum job é executado se o dispatch não vier da main.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
-      - name: Checkout working branch
+      - name: Checkout main
         uses: actions/checkout@v4
         with:
-          ref: feat/aura-gym-pt-br
+          ref: main
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -35,25 +35,16 @@ jobs:
       - name: Install catalogue tooling
         run: npm ci --no-audit --no-fund
 
-      - name: Install frontend dependencies
-        working-directory: frontend
-        run: npm ci --no-audit --no-fund
-
       - name: Validate catalogue
         run: node scripts/catalogue/validate.mjs
 
       - name: Generate catalogue assets
         run: node scripts/catalogue/build.mjs
 
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci --no-audit --no-fund
+
       - name: Build web preview
         working-directory: frontend
         run: npm run build
-
-      - name: Upload web preview
-        uses: actions/upload-artifact@v4
-        with:
-          name: aura-gym-pt-br-preview
-          path: frontend/dist/
-          if-no-files-found: error
-          compression-level: 6
-          retention-days: 7
