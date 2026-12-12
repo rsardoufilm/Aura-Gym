@@ -1,9 +1,7 @@
 name: Aura Gym · pt-BR Preview
 
+# Execução exclusivamente manual. Selecione feat/aura-gym-pt-br ao iniciar.
 on:
-  push:
-    branches:
-      - feat/aura-gym-pt-br
   workflow_dispatch:
 
 permissions:
@@ -15,10 +13,10 @@ concurrency:
 
 jobs:
   validate-and-preview:
-    # workflow_dispatch can target any branch; refuse all except the dedicated work branch.
+    # Impede execução do job caso o dispatch seja solicitado em qualquer outra branch.
     if: github.ref == 'refs/heads/feat/aura-gym-pt-br'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
     steps:
       - name: Checkout working branch
         uses: actions/checkout@v4
