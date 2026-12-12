@@ -7,7 +7,8 @@
       "Eleve lentamente o calcanhar do chão, transferindo o peso corporal para a parte anterior do pé.",
       "Faça uma breve pausa no alto e depois abaixe lentamente o calcanhar até a posição inicial.",
       "Repita pelo número desejado de repetições e depois troque para a outra perna."
-    ]
+    ],
+    "description": "Faça uma elevação de panturrilha com uma perna por vez, subindo na ponta do pé contra a resistência da faixa elástica. O exercício trabalha principalmente as panturrilhas."
   },
   "1001": {
     "name": "afundo estático unilateral com faixa elástica",
@@ -17,7 +18,8 @@
       "Flexione os joelhos e abaixe o corpo até que a coxa direita fique paralela ao chão, mantendo o joelho esquerdo ligeiramente acima do chão.",
       "Empurre o chão com o calcanhar direito para retornar à posição inicial.",
       "Repita do outro lado."
-    ]
+    ],
+    "description": "Flexione os joelhos em posição de afundo, mantendo um pé à frente e o outro atrás, contra a resistência da faixa. O movimento trabalha principalmente os quadríceps e os glúteos."
   },
   "1002": {
     "name": "elevação de pernas retas deitado com faixa elástica",
@@ -27,7 +29,8 @@
       "Contraindo o abdômen, eleve as duas pernas do chão até ficarem perpendiculares ao chão.",
       "Faça uma pausa no topo do movimento e, em seguida, abaixe lentamente as pernas até a posição inicial.",
       "Repita pelo número desejado de repetições."
-    ]
+    ],
+    "description": "Eleve as pernas estendidas enquanto mantém a faixa tensionada pelas mãos. O exercício trabalha os músculos abdominais e os flexores do quadril."
   },
   "1003": {
     "name": "agachamento com remada e faixa elástica",
@@ -39,7 +42,8 @@
       "A partir da posição de agachamento, puxe as alças da faixa elástica em direção ao corpo, aproximando as escápulas.",
       "Faça uma breve pausa no final do movimento; depois, libere lentamente a tensão e retorne à posição inicial.",
       "Repita pelo número desejado de repetições."
-    ]
+    ],
+    "description": "Combine um agachamento com uma remada, puxando a faixa em direção ao tronco ao sair da posição baixa. O movimento trabalha as pernas e os músculos das costas."
   },
   "1004": {
     "name": "agachamento com faixa elástica",
@@ -49,7 +53,8 @@
       "Certifique-se de que os joelhos acompanhem a direção dos dedos dos pés e que o peso esteja sobre os calcanhares.",
       "Faça uma breve pausa embaixo; depois, empurre o chão com os calcanhares para retornar à posição inicial.",
       "Repita pelo número desejado de repetições."
-    ]
+    ],
+    "description": "Faça o agachamento mantendo a faixa acima dos joelhos e levando os quadris para trás. O exercício trabalha principalmente os quadríceps e os glúteos."
   },
   "1005": {
     "name": "abdominal em pé com faixa elástica",
@@ -60,7 +65,8 @@
       "Contraia o abdômen e flexione o tronco lentamente para frente, levando o peito em direção aos joelhos.",
       "Faça uma pausa no topo do movimento e, em seguida, retorne lentamente à posição inicial.",
       "Repita pelo número desejado de repetições."
-    ]
+    ],
+    "description": "Flexione o tronco à frente contra a resistência da faixa presa atrás de você. O movimento trabalha principalmente os músculos abdominais."
   },
   "1006": {
     "name": "remada para deltoide posterior com faixa elástica",
@@ -82,7 +88,8 @@
       "Faça uma pausa e, em seguida, retorne à posição inicial.",
       "Repita do outro lado.",
       "Continue alternando os lados pelo número desejado de repetições."
-    ]
+    ],
+    "description": "Combine a flexão do tronco com uma rotação, levando o cotovelo em direção ao joelho oposto contra a resistência da faixa. O exercício enfatiza os músculos oblíquos e abdominais."
   },
   "1008": {
     "name": "subida no step com faixa elástica",
@@ -94,7 +101,8 @@
       "Abaixe o pé esquerdo de volta ao chão.",
       "Repita subindo na plataforma com o pé esquerdo.",
       "Continue alternando as pernas pelo número desejado de repetições."
-    ]
+    ],
+    "description": "Suba em uma plataforma apoiando um pé de cada vez, mantendo a faixa ao redor das coxas. O movimento trabalha principalmente os glúteos e os quadríceps."
   },
   "1009": {
     "name": "levantamento terra pernas semiestendidas com faixa elástica",
@@ -106,7 +114,8 @@
       "Abaixe a faixa elástica em direção ao chão, sentindo o alongamento nos músculos posteriores das coxas.",
       "Faça uma breve pausa embaixo; depois, contraia os glúteos e os músculos posteriores das coxas para elevar a parte superior do corpo de volta à posição inicial.",
       "Repita pelo número desejado de repetições."
-    ]
+    ],
+    "description": "Incline o tronco à frente a partir do quadril, mantendo os joelhos levemente flexionados e a faixa tensionada. O exercício trabalha principalmente os posteriores das coxas e os glúteos."
   },
   "1010": {
     "name": "levantamento terra pernas estendidas com faixa elástica",
@@ -118,7 +127,8 @@
       "Abaixe a faixa elástica em direção ao chão, mantendo as pernas estendidas.",
       "Faça uma breve pausa embaixo e, em seguida, contraia os glúteos e os músculos posteriores das coxas para retornar à posição inicial.",
       "Repita pelo número desejado de repetições."
-    ]
+    ],
+    "description": "Incline o tronco a partir do quadril com as pernas quase estendidas, mantendo a faixa sob tensão. O movimento trabalha os posteriores das coxas, os glúteos e a região lombar."
   },
   "1011": {
     "name": "torção sentado com faixa elástica",
