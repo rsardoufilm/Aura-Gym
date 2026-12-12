@@ -2458,10 +2458,28 @@ const PT_BR_SOURCE_OVERRIDES = {
 // Brand names are display text, not translation keys. Keep upstream source keys intact while
 // showing Aura Gym in every inherited and Brazilian Portuguese string. Paths and domains that
 // contain the old identifier are intentionally left untouched.
+ 
+// Ajustes adicionais de linguagem brasileira: evitam formas de tratamento e construções
+// características do português europeu que ainda eram herdadas do arquivo pt.js.
+const PT_BR_LANGUAGE_CLEANUP = {
+  'rest day, but no one’s stopping you': 'dia de descanso, mas você decide',
+  'Build me a fresh plan from my answers.': 'Crie um plano novo com base nas minhas respostas.',
+  'The weight you log is all plates.': 'O peso registrado considera apenas as anilhas.',
+  'Update failed: {0}': 'Falha ao atualizar: {0}',
+  'Check for updates': 'Verificar atualizações',
+  'Get the Android app': 'Baixar o aplicativo Android',
+  'About & updates': 'Sobre e atualizações',
+  'This device, before the update': 'Este dispositivo antes da atualização',
+  'Rate openGym on the App Store': 'Avalie o Aura Gym na App Store',
+  'What it does not do': 'O que ele não faz',
+  'What it does': 'O que ele faz',
+  'F-Droid installs the updates for this build.': 'O F-Droid instala as atualizações desta versão.',
+}
+
 const brandName = value => value.replace(/(^|[^A-Za-z0-9/.-])openGym(?=$|[^A-Za-z0-9./:-])/gi, '$1Aura Gym')
 const brandPack = pack => Object.fromEntries(Object.entries(pack).map(([key, value]) => [
   key, typeof value === 'string' ? brandName(value) : value,
 ]))
 
-export const PT_BR_OVERRIDES = brandPack(PT_BR_SOURCE_OVERRIDES)
+export const PT_BR_OVERRIDES = brandPack({ ...PT_BR_SOURCE_OVERRIDES, ...PT_BR_LANGUAGE_CLEANUP })
 export default { ...brandPack(pt), ...PT_BR_OVERRIDES }
