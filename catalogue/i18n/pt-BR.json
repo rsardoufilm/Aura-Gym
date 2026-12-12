@@ -382,244 +382,886 @@
     ]
   },
   "1038": {
-    "name": "agachamento na cadeira na máquina"
+    "name": "agachamento na cadeira na máquina",
+    "description": "Agachamento na máquina com apoio dos ombros e trajetória guiada. Trabalha principalmente quadríceps, com participação de glúteos e posteriores das coxas.",
+    "instructions": [
+      "Apoie os ombros nas almofadas e afaste os pés na largura dos ombros.",
+      "Ajuste e libere a trava de segurança da máquina.",
+      "Flexione os joelhos e leve o quadril para trás e para baixo.",
+      "Empurre com os calcanhares para voltar à posição inicial.",
+      "Mantenha o peito aberto e os joelhos alinhados aos pés."
+    ]
   },
   "1039": {
-    "name": "agachamento completo na máquina"
+    "name": "agachamento completo na máquina",
+    "description": "Agachamento profundo na máquina, seguindo uma trajetória guiada. Trabalha quadríceps, glúteos e posteriores das coxas.",
+    "instructions": [
+      "Entre na máquina e apoie os ombros nas almofadas.",
+      "Afaste os pés na largura dos ombros e libere a trava.",
+      "Flexione os joelhos e desça até a amplitude confortável.",
+      "Empurre com os calcanhares para subir.",
+      "Mantenha o peito elevado e os joelhos alinhados aos pés."
+    ]
   },
   "1040": {
-    "name": "agachamento pistol na máquina"
+    "name": "agachamento pistol na máquina",
+    "description": "Agachamento unilateral na máquina, com apoio para o equilíbrio. Trabalha quadríceps e glúteos, com participação do abdômen.",
+    "instructions": [
+      "Apoie um pé na plataforma e mantenha a outra perna suspensa.",
+      "Ajuste a máquina e libere a trava de segurança.",
+      "Flexione o joelho de apoio e desça com controle.",
+      "Empurre com o calcanhar para subir.",
+      "Mantenha o joelho alinhado aos dedos do pé e troque de lado."
+    ]
   },
   "1041": {
-    "name": "supino deitado na máquina (com anilhas)"
+    "name": "supino deitado na máquina (com anilhas)",
+    "description": "Supino deitado na máquina com anilhas. Trabalha peitorais, com participação dos tríceps e ombros.",
+    "instructions": [
+      "Deite no banco e segure as alças na altura do peito.",
+      "Apoie os pés no chão e mantenha as escápulas estáveis.",
+      "Empurre as alças até quase estender os braços.",
+      "Retorne devagar até sentir o peitoral alongar.",
+      "Mantenha as costas apoiadas durante o movimento."
+    ]
   },
   "1042": {
-    "name": "extensão de pescoço deitado com peso"
+    "name": "extensão de pescoço deitado com peso",
+    "description": "Extensão do pescoço contra uma carga leve, deitado de barriga para baixo. Trabalha os músculos da região posterior do pescoço.",
+    "instructions": [
+      "Deite de barriga para baixo em um banco, com a cabeça além da borda.",
+      "Apoie uma carga leve na parte de trás da cabeça.",
+      "Eleve a cabeça até alinhar o pescoço ao tronco.",
+      "Faça uma breve pausa e abaixe com controle.",
+      "Mantenha a carga leve e evite movimentos bruscos."
+    ]
   },
   "1043": {
-    "name": "flexão de pescoço deitado com peso"
+    "name": "flexão de pescoço deitado com peso",
+    "description": "Flexão do pescoço contra uma carga leve, deitado de barriga para cima. Trabalha os músculos da região anterior do pescoço.",
+    "instructions": [
+      "Deite de barriga para cima em um banco, com a cabeça além da borda.",
+      "Apoie uma carga leve na testa e segure-a com uma das mãos.",
+      "Eleve a cabeça lentamente, aproximando o queixo do peito.",
+      "Faça uma breve pausa e retorne com controle.",
+      "Mantenha a carga leve e evite movimentos bruscos."
+    ]
   },
   "1044": {
-    "name": "pinça com anilha"
+    "name": "pinça com anilha",
+    "description": "Pinça uma anilha entre os dedos e o polegar, mantendo a pegada pelo tempo determinado. Fortalece a preensão e os antebraços.",
+    "instructions": [
+      "Escolha duas anilhas lisas e coloque uma contra a outra.",
+      "Prenda as anilhas entre os dedos e o polegar.",
+      "Fique em pé e mantenha o braço ao lado do corpo.",
+      "Segure por 20 a 30 segundos sem deixar as anilhas escorregarem.",
+      "Troque de mão e repita."
+    ]
   },
   "1045": {
-    "name": "desenvolvimento militar sentado com barra (dentro do rack de agachamento)"
+    "name": "desenvolvimento militar sentado com barra (dentro do rack de agachamento)",
+    "description": "Desenvolvimento militar sentado com barra dentro do rack. Trabalha deltoides e tríceps, com participação do peitoral superior e abdômen.",
+    "instructions": [
+      "Coloque um banco no rack e ajuste a barra na altura dos ombros.",
+      "Sente-se ereto, segure a barra um pouco além da largura dos ombros e retire-a do suporte.",
+      "Empurre a barra acima da cabeça até quase estender os braços.",
+      "Abaixe a barra até a parte superior do peito.",
+      "Mantenha o abdômen contraído e as costas apoiadas."
+    ]
   },
   "1046": {
-    "name": "remada elevada no cabo"
+    "name": "remada elevada no cabo",
+    "description": "Remada no cabo com a alça posicionada acima da altura habitual. Enfatiza a parte superior das costas, com participação dos dorsais e bíceps.",
+    "instructions": [
+      "Ajuste a polia na altura aproximada da cabeça.",
+      "Segure a alça e posicione os pés de forma estável.",
+      "Puxe o cabo em direção à parte superior do peito, levando os cotovelos para trás.",
+      "Aproxime as escápulas e contraia as costas.",
+      "Retorne lentamente até estender os braços."
+    ]
   },
   "1047": {
-    "name": "puxada frontal pegada fechada no cabo"
+    "name": "puxada frontal pegada fechada no cabo",
+    "description": "Puxada frontal com pegada fechada, trazendo a barra até a parte superior do peito. Trabalha dorsais e bíceps.",
+    "instructions": [
+      "Sente-se na máquina e ajuste o apoio das coxas.",
+      "Segure a barra com as mãos próximas uma da outra.",
+      "Incline levemente o tronco para trás e puxe a barra até o peito.",
+      "Leve os cotovelos para baixo e contraia os dorsais.",
+      "Deixe a barra subir devagar até estender os braços."
+    ]
   },
   "1048": {
-    "name": "elevação lateral posterior deitado unilateral com halter v. 2"
+    "name": "elevação lateral posterior deitado unilateral com halter v. 2",
+    "description": "Elevação lateral unilateral deitado, com foco nos deltoides posteriores e na parte superior das costas.",
+    "instructions": [
+      "Deite de lado no banco e segure um halter leve com a mão de cima.",
+      "Deixe o braço à frente do corpo, com o cotovelo levemente flexionado.",
+      "Eleve o braço lateralmente até a altura aproximada do ombro.",
+      "Faça uma breve pausa e abaixe o halter com controle.",
+      "Complete as repetições e troque de lado."
+    ]
   },
   "1049": {
-    "name": "coice de uma perna (com apoio no banco)"
+    "name": "coice de uma perna (com apoio no banco)",
+    "description": "Coice unilateral com apoio no banco. Trabalha principalmente os glúteos, com participação dos posteriores das coxas e do abdômen.",
+    "instructions": [
+      "Apoie as mãos em um banco e incline o tronco à frente.",
+      "Mantenha as costas retas e o abdômen contraído.",
+      "Leve uma perna para trás e para cima, contraindo o glúteo.",
+      "Abaixe a perna sem girar o quadril.",
+      "Complete as repetições e troque de perna."
+    ]
   },
   "1050": {
-    "name": "elevação de panturrilha no smith (com bloco)"
+    "name": "elevação de panturrilha no smith (com bloco)",
+    "description": "Elevação de panturrilha no smith com a parte da frente dos pés apoiada em um bloco. Trabalha principalmente as panturrilhas.",
+    "instructions": [
+      "Posicione um bloco sob a barra do smith e apoie a barra na parte superior das costas.",
+      "Coloque a parte da frente dos pés sobre o bloco.",
+      "Abaixe os calcanhares até sentir o alongamento.",
+      "Eleve os calcanhares o máximo que conseguir.",
+      "Faça uma pausa no alto e desça lentamente."
+    ]
   },
   "1051": {
-    "name": "alongamento do gato"
+    "name": "alongamento do gato",
+    "description": "Mobilização da coluna em quatro apoios, arredondando as costas e aproximando o queixo do peito. Envolve a musculatura abdominal e das costas.",
+    "instructions": [
+      "Fique de quatro apoios, com as mãos alinhadas aos ombros.",
+      "Aproxime o queixo do peito e arredonde as costas em direção ao teto.",
+      "Contraia o abdômen e mantenha a posição por algumas respirações.",
+      "Volte lentamente à posição neutra.",
+      "Repita sem acelerar o movimento."
+    ]
   },
   "1052": {
-    "name": "alongamento de costas na barra fixa"
+    "name": "alongamento de costas na barra fixa",
+    "description": "Alongamento das costas segurando uma barra fixa e levando o quadril para trás. Enfatiza os dorsais e a parte superior das costas.",
+    "instructions": [
+      "Segure uma barra fixa ou apoio firme na altura do quadril.",
+      "Afaste os pés até estender os braços.",
+      "Leve o quadril para trás e abaixe o peito entre os braços.",
+      "Mantenha a posição sentindo o alongamento nas costas.",
+      "Permaneça por 20 a 30 segundos."
+    ]
   },
   "1053": {
-    "name": "alongamento de flexor do quadril ajoelhado"
+    "name": "alongamento de flexor do quadril ajoelhado",
+    "description": "Alongamento ajoelhado dos flexores do quadril, com o quadril deslocado suavemente à frente. Também envolve quadríceps e glúteos.",
+    "instructions": [
+      "Ajoelhe-se com um joelho no chão e coloque o outro pé à frente.",
+      "Mantenha o tronco ereto e contraia o glúteo da perna de trás.",
+      "Desloque o quadril suavemente para a frente.",
+      "Mantenha por 20 a 30 segundos sem arquear a lombar.",
+      "Troque de lado e repita."
+    ]
   },
   "1054": {
-    "name": "alongamento de panturrilha em avanço com perna estendida"
+    "name": "alongamento de panturrilha em avanço com perna estendida",
+    "description": "Alongamento de panturrilha em posição de afundo, mantendo a perna de trás estendida. Trabalha panturrilhas e mobilidade dos tornozelos.",
+    "instructions": [
+      "Dê um passo à frente e apoie as mãos em uma parede ou no joelho da frente.",
+      "Mantenha a perna de trás estendida e o calcanhar no chão.",
+      "Leve o corpo suavemente à frente até sentir o alongamento.",
+      "Mantenha o pé de trás apontado para a frente.",
+      "Segure por 20 a 30 segundos e troque de lado."
+    ]
   },
   "1056": {
-    "name": "alongamento de glúteo deitado"
+    "name": "alongamento de glúteo deitado",
+    "description": "Alongamento de glúteo deitado, puxando uma perna em direção ao peito. Enfatiza os glúteos e a região posterior do quadril.",
+    "instructions": [
+      "Deite de barriga para cima e mantenha a cabeça e os ombros relaxados.",
+      "Cruze o tornozelo de uma perna sobre o joelho oposto.",
+      "Segure a parte de trás da coxa da perna apoiada no chão.",
+      "Puxe essa perna suavemente em direção ao peito.",
+      "Mantenha por 20 a 30 segundos e troque de lado."
+    ]
   },
   "1058": {
-    "name": "alongamento de peito unilateral em pé"
+    "name": "alongamento de peito unilateral em pé",
+    "description": "Alongamento unilateral do peitoral, apoiando um braço na parede e girando o tronco para o lado oposto. Também alonga a parte anterior dos ombros.",
+    "instructions": [
+      "Fique em pé ao lado de uma parede ou batente.",
+      "Apoie a mão ou o antebraço na parede, na altura do ombro.",
+      "Gire lentamente o tronco para o lado oposto ao braço apoiado.",
+      "Mantenha a posição por 20 a 30 segundos.",
+      "Troque de braço e repita."
+    ]
   },
   "1059": {
-    "name": "alongamento de quadríceps em pé"
+    "name": "alongamento de quadríceps em pé",
+    "description": "Alongamento em pé da parte anterior da coxa, aproximando o calcanhar do glúteo. Trabalha principalmente o quadríceps.",
+    "instructions": [
+      "Fique em pé e segure em um apoio se precisar de equilíbrio.",
+      "Flexione um joelho e segure o tornozelo com a mão do mesmo lado.",
+      "Aproxime o calcanhar do glúteo, mantendo os joelhos próximos.",
+      "Mantenha por 20 a 30 segundos.",
+      "Troque de perna e repita."
+    ]
   },
   "1060": {
-    "name": "elevação pélvica com barra"
+    "name": "elevação pélvica com barra",
+    "description": "Elevação pélvica com barra e costas apoiadas em um banco. Trabalha principalmente os glúteos, com participação dos posteriores das coxas.",
+    "instructions": [
+      "Sente-se no chão com a parte superior das costas apoiada em um banco e a barra acolchoada sobre o quadril.",
+      "Afaste os pés na largura do quadril e apoie-os firmemente no chão.",
+      "Empurre pelos calcanhares e eleve o quadril até alinhar o tronco às coxas.",
+      "Contraia os glúteos no alto e mantenha o queixo levemente recolhido.",
+      "Abaixe o quadril devagar, sem arquear a lombar."
+    ]
   },
   "1061": {
-    "name": "elevação pélvica unilateral com barra"
+    "name": "elevação pélvica unilateral com barra",
+    "description": "Elevação pélvica unilateral com barra, trabalhando cada glúteo separadamente. Também envolve posteriores das coxas e abdômen.",
+    "instructions": [
+      "Apoie a parte superior das costas em um banco e posicione a barra acolchoada sobre o quadril.",
+      "Mantenha uma perna apoiada no chão e eleve a outra.",
+      "Empurre pelo calcanhar da perna apoiada e eleve o quadril.",
+      "Contraia o glúteo sem girar a pelve.",
+      "Abaixe com controle e troque de perna."
+    ]
   },
   "1062": {
-    "name": "elevação pélvica unilateral com peso"
+    "name": "elevação pélvica unilateral com peso",
+    "description": "Elevação pélvica unilateral com carga sobre o quadril. Enfatiza os glúteos de cada lado, com participação dos posteriores das coxas.",
+    "instructions": [
+      "Apoie a parte superior das costas em um banco e coloque a carga sobre o quadril.",
+      "Apoie um pé no chão e mantenha a outra perna elevada.",
+      "Empurre pelo calcanhar e eleve o quadril até alinhar o tronco.",
+      "Contraia o glúteo no alto do movimento.",
+      "Abaixe devagar e troque de perna."
+    ]
   },
   "1063": {
-    "name": "agachamento sumô com barra"
+    "name": "agachamento sumô com barra",
+    "description": "Agachamento sumô com barra e base ampla. Trabalha glúteos e adutores, com participação dos quadríceps.",
+    "instructions": [
+      "Apoie a barra na parte superior das costas e afaste bem os pés.",
+      "Aponte as pontas dos pés para fora em um ângulo confortável.",
+      "Contraia o abdômen e flexione os joelhos, descendo entre as pernas.",
+      "Mantenha os joelhos alinhados aos pés e o peito elevado.",
+      "Empurre o chão para voltar à posição inicial."
+    ]
   },
   "1064": {
-    "name": "agachamento sumô"
+    "name": "agachamento sumô",
+    "description": "Agachamento sumô com peso corporal e base ampla. Trabalha glúteos e parte interna das coxas, com participação dos quadríceps.",
+    "instructions": [
+      "Fique em pé com os pés afastados e as pontas voltadas para fora.",
+      "Junte as mãos à frente do peito.",
+      "Leve o quadril para baixo e para trás, flexionando os joelhos.",
+      "Mantenha o peito ereto e os joelhos alinhados aos pés.",
+      "Desça até uma amplitude confortável e empurre o chão para subir.",
+      "Contraia os glúteos ao voltar à posição inicial."
+    ]
   },
   "1065": {
-    "name": "elevação de quadril deitado (na bola de estabilidade)"
+    "name": "elevação de quadril deitado (na bola de estabilidade)",
+    "description": "Elevação de quadril com os calcanhares apoiados em uma bola de estabilidade. Trabalha glúteos e posteriores das coxas, exigindo controle do tronco.",
+    "instructions": [
+      "Deite de barriga para cima e apoie os calcanhares sobre a bola.",
+      "Mantenha os braços apoiados no chão para ajudar no equilíbrio.",
+      "Eleve o quadril até formar uma linha entre os ombros e os joelhos.",
+      "Contraia os glúteos no alto do movimento.",
+      "Abaixe o quadril lentamente, mantendo a bola estável."
+    ]
   },
   "1067": {
-    "name": "pulldown com braços estendidos no cabo v. 3"
+    "name": "pulldown com braços estendidos no cabo v. 3",
+    "description": "Puxada no cabo com braços estendidos até a altura das coxas. Enfatiza os dorsais, com participação do tríceps e dos ombros.",
+    "instructions": [
+      "Fique de frente para a polia alta e segure a barra com as mãos afastadas.",
+      "Incline levemente o tronco à frente e mantenha os cotovelos estendidos.",
+      "Puxe a barra em direção às coxas sem flexionar os cotovelos.",
+      "Contraia os dorsais no final do movimento.",
+      "Retorne lentamente à posição inicial."
+    ]
   },
   "1068": {
-    "name": "kickback no cabo v. 3"
+    "name": "kickback no cabo v. 3",
+    "description": "Extensão do cotovelo para trás contra a resistência do cabo. Trabalha principalmente o tríceps.",
+    "instructions": [
+      "Incline o tronco à frente e segure a alça com o cotovelo flexionado.",
+      "Mantenha o braço superior próximo ao tronco e paralelo ao chão.",
+      "Estenda o cotovelo, levando a mão para trás.",
+      "Contraia o tríceps ao final do movimento.",
+      "Retorne devagar e troque de lado após completar as repetições."
+    ]
   },
   "1069": {
-    "name": "rotação no cabo v. 3"
+    "name": "rotação no cabo v. 3",
+    "description": "Rotação do tronco contra a resistência do cabo, mantendo o quadril estável. Trabalha principalmente os músculos oblíquos do abdômen.",
+    "instructions": [
+      "Fique de lado para a polia e segure a alça com as duas mãos.",
+      "Mantenha os braços estendidos à frente do corpo.",
+      "Gire o tronco para o lado oposto à polia, sem mover o quadril.",
+      "Retorne lentamente à posição inicial.",
+      "Complete as repetições e troque de lado."
+    ]
   },
   "1070": {
-    "name": "rosca de braço com suspensão"
+    "name": "rosca de braço com suspensão",
+    "description": "Rosca de braço com alças de suspensão, puxando o corpo em direção às mãos. Trabalha bíceps e exige estabilidade do tronco.",
+    "instructions": [
+      "Segure as alças e incline o corpo para trás com os braços estendidos.",
+      "Mantenha o corpo alinhado da cabeça aos calcanhares.",
+      "Flexione os cotovelos e aproxime o corpo das mãos.",
+      "Contraia os bíceps no alto do movimento.",
+      "Abaixe lentamente até estender os braços."
+    ]
   },
   "1071": {
-    "name": "remada invertida com joelhos flexionados na suspensão"
+    "name": "remada invertida com joelhos flexionados na suspensão",
+    "description": "Remada invertida com joelhos flexionados sob as alças de suspensão. Trabalha a parte superior das costas e os bíceps.",
+    "instructions": [
+      "Deite sob as alças e segure os pegadores.",
+      "Flexione os joelhos e apoie os pés no chão.",
+      "Eleve o quadril e puxe o peito em direção às mãos.",
+      "Aproxime as escápulas no final da puxada.",
+      "Abaixe o corpo devagar, mantendo o tronco alinhado."
+    ]
   },
   "1072": {
-    "name": "mergulho de peito na suspensão"
+    "name": "mergulho de peito na suspensão",
+    "description": "Mergulho de peito entre as alças de suspensão. Trabalha peitorais e tríceps, com participação dos ombros.",
+    "instructions": [
+      "Segure as alças e sustente o corpo com os braços estendidos.",
+      "Incline levemente o peito à frente.",
+      "Flexione os cotovelos e abaixe o corpo até uma amplitude confortável.",
+      "Empurre as alças para voltar à posição inicial.",
+      "Mantenha as alças estáveis durante todo o movimento."
+    ]
   },
   "1073": {
-    "name": "supino na suspensão"
+    "name": "supino na suspensão",
+    "description": "Supino com alças de suspensão, empurrando o corpo para a frente. Trabalha principalmente os peitorais, com participação dos tríceps e ombros.",
+    "instructions": [
+      "Fique de costas para o ponto de ancoragem e segure as alças na altura do peito.",
+      "Incline o corpo à frente, mantendo-o alinhado.",
+      "Flexione os cotovelos e aproxime o peito das mãos.",
+      "Empurre as alças até estender os braços.",
+      "Mantenha o abdômen contraído e evite deixar o quadril cair."
+    ]
   },
   "1074": {
-    "name": "crucifixo na suspensão"
+    "name": "crucifixo na suspensão",
+    "description": "Crucifixo com alças de suspensão, abrindo e aproximando os braços. Trabalha os peitorais e exige estabilidade dos ombros e do tronco.",
+    "instructions": [
+      "Fique de costas para o ponto de ancoragem e segure as alças à frente do peito.",
+      "Incline o corpo à frente com os braços próximos.",
+      "Abra os braços lateralmente, mantendo os cotovelos levemente flexionados.",
+      "Aproxime as mãos novamente, contraindo o peitoral.",
+      "Mantenha o corpo alinhado durante todo o movimento."
+    ]
   },
   "1075": {
-    "name": "elevação frontal na suspensão"
+    "name": "elevação frontal na suspensão",
+    "description": "Elevação frontal com alças de suspensão. Trabalha principalmente a parte anterior dos deltoides.",
+    "instructions": [
+      "Segure as alças e incline o corpo para trás, com os braços ao lado do corpo.",
+      "Mantenha o corpo alinhado e o abdômen contraído.",
+      "Eleve os braços à frente e acima da cabeça.",
+      "Faça uma breve pausa no alto.",
+      "Abaixe os braços lentamente até a posição inicial."
+    ]
   },
   "1076": {
-    "name": "corrida de isquiotibiais na suspensão"
+    "name": "corrida de isquiotibiais na suspensão",
+    "description": "Flexão alternada dos joelhos com os calcanhares presos às alças, simulando uma corrida. Trabalha posteriores das coxas, glúteos e abdômen.",
+    "instructions": [
+      "Deite de barriga para cima e coloque os dois calcanhares nas alças.",
+      "Eleve o quadril e mantenha os braços apoiados no chão.",
+      "Flexione um joelho, aproximando o calcanhar do glúteo, enquanto estende a outra perna.",
+      "Alterne as pernas em um ritmo contínuo.",
+      "Mantenha o quadril elevado e nivelado."
+    ]
   },
   "1077": {
-    "name": "abdução de quadril na suspensão"
+    "name": "abdução de quadril na suspensão",
+    "description": "Abdução de quadril em pé com um pé preso à alça de suspensão. Trabalha os abdutores do quadril e os glúteos, exigindo equilíbrio.",
+    "instructions": [
+      "Prenda um pé na alça e fique em pé sobre a outra perna.",
+      "Contraia o abdômen e mantenha o tronco ereto.",
+      "Afaste a perna presa à alça para o lado.",
+      "Faça uma breve pausa no ponto de maior abertura.",
+      "Retorne devagar e troque de perna."
+    ]
   },
   "1078": {
-    "name": "ponte de quadril na suspensão"
+    "name": "ponte de quadril na suspensão",
+    "description": "Ponte de quadril com os calcanhares presos às alças de suspensão. Trabalha glúteos e posteriores das coxas, exigindo controle do quadril.",
+    "instructions": [
+      "Deite de barriga para cima com os calcanhares nas alças e os joelhos flexionados.",
+      "Mantenha os braços ao lado do corpo.",
+      "Empurre pelos calcanhares e eleve o quadril.",
+      "Contraia os glúteos, alinhando os ombros aos joelhos.",
+      "Abaixe devagar sem perder o controle das alças."
+    ]
   },
   "1079": {
-    "name": "hiperextensão na suspensão"
+    "name": "hiperextensão na suspensão",
+    "description": "Extensão de quadril com os pés presos às alças de suspensão. Trabalha região lombar, glúteos e posteriores das coxas.",
+    "instructions": [
+      "Prenda os pés nas alças e deite de barriga para baixo.",
+      "Coloque as mãos atrás da cabeça ou cruzadas no peito.",
+      "Eleve o peito estendendo o quadril e a coluna de forma controlada.",
+      "Pare quando o corpo estiver alinhado, sem exagerar na extensão.",
+      "Abaixe lentamente à posição inicial."
+    ]
   },
   "1080": {
-    "name": "remada invertida na suspensão"
+    "name": "remada invertida na suspensão",
+    "description": "Remada invertida com alças de suspensão. Trabalha a parte superior das costas, dorsais e bíceps.",
+    "instructions": [
+      "Segure as alças e incline o corpo para trás com os braços estendidos.",
+      "Mantenha o corpo alinhado e contraia o abdômen e os glúteos.",
+      "Puxe o peito em direção às mãos, levando os cotovelos para trás.",
+      "Aproxime as escápulas no final do movimento.",
+      "Abaixe com controle até estender os braços."
+    ]
   },
   "1081": {
-    "name": "canivete com pike na suspensão"
+    "name": "canivete com pike na suspensão",
+    "description": "Canivete com pike nas alças de suspensão, elevando o quadril a partir da prancha. Trabalha os abdominais e exige estabilidade dos ombros.",
+    "instructions": [
+      "Comece em prancha alta, com os pés presos às alças e as mãos sob os ombros.",
+      "Mantenha os joelhos estendidos e o abdômen contraído.",
+      "Eleve o quadril em direção ao teto, formando um V invertido.",
+      "Faça uma breve pausa no alto.",
+      "Retorne lentamente à prancha, mantendo os braços estendidos."
+    ]
   },
   "1082": {
-    "name": "canivete na suspensão"
+    "name": "canivete na suspensão",
+    "description": "Canivete nas alças de suspensão, puxando os joelhos em direção ao peito a partir da prancha. Trabalha abdominais e flexores do quadril.",
+    "instructions": [
+      "Comece em prancha alta com os pés presos às alças.",
+      "Contraia o abdômen e mantenha os ombros alinhados às mãos.",
+      "Puxe os joelhos em direção ao peito, elevando levemente o quadril.",
+      "Faça uma breve pausa na posição contraída.",
+      "Estenda as pernas lentamente e retorne à prancha."
+    ]
   },
   "1083": {
-    "name": "flexão de perna na suspensão"
+    "name": "flexão de perna na suspensão",
+    "description": "Flexão de pernas com os calcanhares presos às alças e o quadril elevado. Trabalha posteriores das coxas e glúteos.",
+    "instructions": [
+      "Deite de barriga para cima com os calcanhares presos às alças e as pernas estendidas.",
+      "Eleve o quadril e mantenha o corpo alinhado.",
+      "Puxe os calcanhares em direção aos glúteos, flexionando os joelhos.",
+      "Mantenha o quadril elevado durante a flexão.",
+      "Estenda as pernas lentamente e repita."
+    ]
   },
   "1084": {
-    "name": "escalador na suspensão"
+    "name": "escalador na suspensão",
+    "description": "Escalador com os pés presos às alças de suspensão. Trabalha abdômen e flexores do quadril, exigindo estabilidade do tronco.",
+    "instructions": [
+      "Comece em prancha alta com os pés presos às alças.",
+      "Mantenha as mãos sob os ombros e o corpo alinhado.",
+      "Leve um joelho em direção ao peito.",
+      "Alterne rapidamente as pernas, como em uma corrida.",
+      "Mantenha o quadril estável durante o movimento."
+    ]
   },
   "1086": {
-    "name": "puxada potente na suspensão"
+    "name": "puxada potente na suspensão",
+    "description": "Puxada potente com alças de suspensão, trazendo o peito em direção às mãos. Trabalha dorsais e parte superior das costas.",
+    "instructions": [
+      "Segure as alças com os braços estendidos e incline o corpo para trás.",
+      "Mantenha o corpo alinhado e o abdômen contraído.",
+      "Puxe o peito em direção às mãos com um movimento forte e controlado.",
+      "Retorne lentamente à posição inicial.",
+      "Evite balançar o tronco durante a puxada."
+    ]
   },
   "1087": {
-    "name": "pull through na suspensão"
+    "name": "pull through na suspensão",
+    "description": "Pull through com alças de suspensão, estendendo o quadril a partir de uma inclinação do tronco. Trabalha glúteos e posteriores das coxas.",
+    "instructions": [
+      "Fique de costas para o ponto de ancoragem e segure as alças entre as pernas.",
+      "Afaste-se até criar tensão nas fitas.",
+      "Leve o quadril para trás e incline o tronco, mantendo as costas retas.",
+      "Empurre o quadril para a frente e fique em pé.",
+      "Contraia os glúteos no final do movimento."
+    ]
   },
   "1088": {
-    "name": "barra fixa na suspensão"
+    "name": "barra fixa na suspensão",
+    "description": "Barra fixa com alças de suspensão, puxando o corpo para cima. Trabalha dorsais e bíceps.",
+    "instructions": [
+      "Segure as alças com os braços estendidos e os pés fora do chão.",
+      "Contraia o abdômen e mantenha o corpo estável.",
+      "Puxe o peito para cima, levando os cotovelos para baixo.",
+      "Faça uma breve pausa no alto.",
+      "Desça lentamente até estender os braços."
+    ]
   },
   "1090": {
-    "name": "crucifixo inverso na suspensão"
+    "name": "crucifixo inverso na suspensão",
+    "description": "Crucifixo inverso com alças de suspensão. Trabalha deltoides posteriores e a parte superior das costas.",
+    "instructions": [
+      "Segure as alças e incline o corpo para trás com os braços estendidos.",
+      "Mantenha o corpo alinhado e o abdômen contraído.",
+      "Abra os braços lateralmente, afastando as mãos.",
+      "Aproxime as escápulas no final do movimento.",
+      "Retorne lentamente à posição inicial, sem elevar os ombros."
+    ]
   },
   "1091": {
-    "name": "rolamento na suspensão"
+    "name": "rolamento na suspensão",
+    "description": "Rolamento com alças de suspensão, estendendo os braços à frente e inclinando o corpo. Desafia os abdominais e os ombros.",
+    "instructions": [
+      "Ajoelhe-se e segure as alças próximas ao peito.",
+      "Contraia o abdômen e mantenha as costas retas.",
+      "Leve os braços à frente enquanto inclina o corpo.",
+      "Avance somente até onde consiga manter o tronco estável.",
+      "Puxe as alças e retorne lentamente à posição inicial."
+    ]
   },
   "1093": {
-    "name": "mergulho de peito autoassistido na suspensão"
+    "name": "mergulho de peito autoassistido na suspensão",
+    "description": "Mergulho de peito autoassistido com os pés apoiados no chão. Trabalha peitorais e tríceps.",
+    "instructions": [
+      "Segure as alças com os braços estendidos e mantenha os pés no chão.",
+      "Incline levemente o peito à frente.",
+      "Flexione os cotovelos e abaixe o corpo de forma controlada.",
+      "Use as pernas para ajudar na subida, se necessário.",
+      "Empurre as alças e retorne à posição inicial."
+    ]
   },
   "1094": {
-    "name": "barra fixa autoassistida na suspensão"
+    "name": "barra fixa autoassistida na suspensão",
+    "description": "Barra fixa autoassistida com os pés apoiados no chão. Trabalha dorsais e bíceps.",
+    "instructions": [
+      "Segure as alças e mantenha os pés apoiados no chão.",
+      "Incline o corpo para trás e estenda os braços.",
+      "Puxe o peito em direção às mãos.",
+      "Use as pernas para ajudar no movimento, se necessário.",
+      "Desça lentamente, mantendo o abdômen contraído."
+    ]
   },
   "1095": {
-    "name": "mergulho de tríceps autoassistido na suspensão"
+    "name": "mergulho de tríceps autoassistido na suspensão",
+    "description": "Mergulho de tríceps autoassistido com os pés apoiados no chão. Trabalha principalmente os tríceps.",
+    "instructions": [
+      "Segure as alças com os braços estendidos e mantenha os pés no chão.",
+      "Deixe o tronco ereto e os cotovelos próximos ao corpo.",
+      "Flexione os cotovelos e abaixe o corpo com controle.",
+      "Use as pernas para ajudar na subida, se necessário.",
+      "Empurre as alças até voltar à posição inicial."
+    ]
   },
   "1096": {
-    "name": "rotação externa de ombro na suspensão"
+    "name": "rotação externa de ombro na suspensão",
+    "description": "Rotação externa de ombro com alças de suspensão. Trabalha os músculos do manguito rotador e os deltoides posteriores.",
+    "instructions": [
+      "Segure as alças com os cotovelos flexionados em aproximadamente 90 graus.",
+      "Incline levemente o corpo para trás.",
+      "Gire os antebraços para fora, mantendo os cotovelos próximos ao tronco.",
+      "Retorne devagar à posição inicial.",
+      "Faça movimentos curtos e controlados."
+    ]
   },
   "1097": {
-    "name": "inclinação lateral na suspensão"
+    "name": "inclinação lateral na suspensão",
+    "description": "Inclinação lateral com alça de suspensão. Trabalha principalmente os músculos oblíquos do abdômen.",
+    "instructions": [
+      "Segure uma alça e fique de lado para o ponto de ancoragem.",
+      "Contraia o abdômen e mantenha o quadril estável.",
+      "Incline o tronco para o lado oposto ao ponto de ancoragem.",
+      "Use os músculos laterais do abdômen para voltar à posição ereta.",
+      "Complete as repetições e troque de lado."
+    ]
   },
   "1098": {
-    "name": "ponte lateral na suspensão"
+    "name": "ponte lateral na suspensão",
+    "description": "Ponte lateral com os pés presos às alças de suspensão. Trabalha os oblíquos e exige estabilidade dos ombros e glúteos.",
+    "instructions": [
+      "Deite de lado com os pés presos às alças e apoie o cotovelo abaixo do ombro.",
+      "Eleve o quadril até alinhar o corpo.",
+      "Mantenha a posição sem deixar o quadril cair.",
+      "Respire de forma contínua e controlada.",
+      "Segure por 20 a 30 segundos e troque de lado."
+    ]
   },
   "1099": {
-    "name": "agachamento dividido unilateral autoassistido na suspensão"
+    "name": "agachamento dividido unilateral autoassistido na suspensão",
+    "description": "Agachamento dividido unilateral autoassistido com alças de suspensão. Trabalha quadríceps e glúteos, com foco no equilíbrio.",
+    "instructions": [
+      "Segure as alças e coloque um pé à frente e o outro atrás.",
+      "Mantenha o tronco ereto e o peso distribuído na perna da frente.",
+      "Flexione os joelhos e abaixe o joelho de trás em direção ao chão.",
+      "Use os braços apenas para ajudar no equilíbrio.",
+      "Empurre o chão com o pé da frente e troque de lado."
+    ]
   },
   "1100": {
-    "name": "agachamento dividido unilateral na suspensão"
+    "name": "agachamento dividido unilateral na suspensão",
+    "description": "Agachamento dividido unilateral com o pé de trás preso à alça. Trabalha quadríceps e glúteos, exigindo equilíbrio.",
+    "instructions": [
+      "Prenda o pé de trás na alça e coloque o outro pé à frente.",
+      "Mantenha o tronco ereto e o quadril alinhado.",
+      "Flexione o joelho da frente e abaixe o quadril com controle.",
+      "Mantenha o joelho da frente alinhado ao pé.",
+      "Empurre o chão para subir e troque de perna."
+    ]
   },
   "1101": {
-    "name": "agachamento unilateral na suspensão"
+    "name": "agachamento unilateral na suspensão",
+    "description": "Agachamento unilateral segurando as alças para manter o equilíbrio. Trabalha quadríceps e glúteos.",
+    "instructions": [
+      "Segure as alças e apoie o peso em uma perna.",
+      "Estenda a outra perna à frente, sem tocar o chão.",
+      "Leve o quadril para trás e flexione o joelho da perna de apoio.",
+      "Mantenha o joelho alinhado aos dedos do pé.",
+      "Empurre o chão para subir e troque de lado."
+    ]
   },
   "1102": {
-    "name": "flexão de perna com quadril estendido na suspensão"
+    "name": "flexão de perna com quadril estendido na suspensão",
+    "description": "Flexão de pernas com quadril estendido e calcanhares presos às alças. Trabalha principalmente os posteriores das coxas.",
+    "instructions": [
+      "Deite de barriga para cima com os calcanhares presos às alças.",
+      "Eleve o quadril até alinhar o tronco e as pernas.",
+      "Puxe os calcanhares em direção ao quadril, flexionando os joelhos.",
+      "Mantenha o quadril elevado e estável.",
+      "Estenda as pernas lentamente e repita."
+    ]
   },
   "1103": {
-    "name": "mergulho de tríceps na suspensão"
+    "name": "mergulho de tríceps na suspensão",
+    "description": "Mergulho de tríceps com alças de suspensão. Trabalha principalmente os tríceps, com participação de peitorais e ombros.",
+    "instructions": [
+      "Segure as alças e sustente o corpo com os braços estendidos.",
+      "Mantenha o tronco ereto e o abdômen contraído.",
+      "Flexione os cotovelos e abaixe o corpo lentamente.",
+      "Mantenha os cotovelos próximos ao tronco.",
+      "Empurre as alças para voltar à posição inicial."
+    ]
   },
   "1104": {
-    "name": "extensão de tríceps na suspensão v. 2"
+    "name": "extensão de tríceps na suspensão v. 2",
+    "description": "Extensão de tríceps com alças de suspensão, mantendo o corpo inclinado. Trabalha principalmente os tríceps.",
+    "instructions": [
+      "Segure as alças e incline o corpo para a frente.",
+      "Mantenha os cotovelos flexionados próximos à cabeça.",
+      "Estenda os braços sem movimentar os cotovelos.",
+      "Mantenha o corpo alinhado durante o movimento.",
+      "Flexione os cotovelos lentamente e retorne à posição inicial."
+    ]
   },
   "1105": {
-    "name": "rotação na suspensão"
+    "name": "rotação na suspensão",
+    "description": "Rotação com os pés presos às alças, girando o quadril de um lado para o outro em prancha. Trabalha os oblíquos e o abdômen.",
+    "instructions": [
+      "Comece em prancha alta com os pés presos às alças.",
+      "Mantenha os braços estendidos e o abdômen contraído.",
+      "Gire o quadril para um dos lados, mantendo os ombros estáveis.",
+      "Retorne ao centro e repita para o outro lado.",
+      "Mantenha o corpo alinhado durante o movimento."
+    ]
   },
   "1106": {
-    "name": "canivete com rotação na suspensão"
+    "name": "canivete com rotação na suspensão",
+    "description": "Canivete com rotação nas alças de suspensão, levando os joelhos em direção a um dos cotovelos. Trabalha abdominais e oblíquos.",
+    "instructions": [
+      "Prenda os pés nas alças e fique em prancha alta.",
+      "Mantenha os ombros alinhados às mãos e o abdômen contraído.",
+      "Puxe os joelhos em direção ao peito, levando-os para um dos cotovelos.",
+      "Faça uma breve pausa e estenda as pernas de volta à prancha.",
+      "Alterne os lados e evite deixar o quadril cair."
+    ]
   },
   "1107": {
-    "name": "elevação lateral em Y na suspensão"
+    "name": "elevação lateral em y na suspensão",
+    "description": "Elevação lateral em Y com alças de suspensão. Trabalha os ombros e a parte superior das costas.",
+    "instructions": [
+      "Segure as alças e incline o corpo para trás com os braços estendidos.",
+      "Mantenha os pés firmes e o abdômen contraído.",
+      "Eleve os braços para cima e para os lados, formando um Y.",
+      "Faça uma breve pausa sem encolher os ombros.",
+      "Abaixe os braços lentamente até a posição inicial."
+    ]
   },
   "1108": {
-    "name": "rosca de braço até as orelhas na suspensão"
+    "name": "rosca de braço até as orelhas na suspensão",
+    "description": "Rosca de braço com alças de suspensão, aproximando as mãos das orelhas. Trabalha bíceps e antebraços.",
+    "instructions": [
+      "Segure as alças com as palmas voltadas para cima e incline o corpo para trás.",
+      "Mantenha o corpo alinhado da cabeça aos calcanhares.",
+      "Flexione os cotovelos e aproxime as mãos das orelhas.",
+      "Mantenha os cotovelos elevados e contraia os bíceps.",
+      "Abaixe lentamente até estender os braços."
+    ]
   },
   "1109": {
-    "name": "rosca bíceps com pegada na suspensão"
+    "name": "rosca bíceps com pegada na suspensão",
+    "description": "Rosca bíceps com alças de suspensão, mantendo a contração perto da cabeça. Trabalha bíceps e antebraços.",
+    "instructions": [
+      "Segure as alças com as palmas voltadas para cima e incline o corpo para trás.",
+      "Mantenha o corpo firme e os braços estendidos.",
+      "Flexione os cotovelos e aproxime as mãos das laterais da cabeça.",
+      "Segure a contração por um instante.",
+      "Estenda os braços lentamente e retorne à posição inicial."
+    ]
   },
   "1110": {
-    "name": "serra de corpo na suspensão"
+    "name": "serra de corpo na suspensão",
+    "description": "Serra de corpo com os pés presos às alças, deslocando o tronco para a frente e para trás em prancha nos antebraços. Desafia o abdômen e a estabilidade do tronco.",
+    "instructions": [
+      "Prenda os pés nas alças e apoie os antebraços no chão.",
+      "Contraia o abdômen e mantenha o corpo alinhado.",
+      "Desloque o corpo para trás empurrando o chão com os antebraços.",
+      "Deslize para a frente além da posição inicial, sem perder o alinhamento.",
+      "Mantenha o quadril estável e evite arquear a lombar."
+    ]
   },
   "1111": {
-    "name": "supino pegada fechada na suspensão"
+    "name": "supino pegada fechada na suspensão",
+    "description": "Supino com pegada fechada nas alças de suspensão. Trabalha peitorais e tríceps, com maior ênfase nos braços.",
+    "instructions": [
+      "Segure as alças próximas uma da outra e incline o corpo para a frente.",
+      "Mantenha o corpo alinhado e os braços estendidos.",
+      "Flexione os cotovelos junto ao tronco e aproxime o peito das mãos.",
+      "Faça uma breve pausa na posição baixa.",
+      "Empurre as alças até estender os braços."
+    ]
   },
   "1112": {
-    "name": "abdominal na suspensão"
+    "name": "abdominal na suspensão",
+    "description": "Abdominal com os pés presos às alças, puxando os joelhos em direção ao peito a partir da prancha. Trabalha abdominais e flexores do quadril.",
+    "instructions": [
+      "Prenda os pés nas alças e fique em prancha alta.",
+      "Mantenha os ombros alinhados às mãos.",
+      "Puxe os joelhos em direção ao peito, arredondando levemente a coluna.",
+      "Contraia o abdômen no ponto mais alto.",
+      "Estenda as pernas lentamente e retorne à prancha."
+    ]
   },
   "1113": {
-    "name": "face pull na suspensão"
+    "name": "face pull na suspensão",
+    "description": "Face pull com alças de suspensão, puxando as mãos em direção à testa com os cotovelos elevados. Trabalha deltoides posteriores e parte superior das costas.",
+    "instructions": [
+      "Segure as alças com as palmas voltadas uma para a outra e incline o corpo para trás.",
+      "Mantenha o corpo alinhado e os braços estendidos.",
+      "Puxe as mãos em direção à testa, abrindo os cotovelos.",
+      "Aproxime as escápulas no final do movimento.",
+      "Retorne lentamente até estender os braços."
+    ]
   },
   "1115": {
-    "name": "flexão de parada de mão na suspensão"
+    "name": "flexão de parada de mão na suspensão",
+    "description": "Flexão de parada de mão com as mãos nas alças de suspensão. Exercício avançado para ombros e tríceps, que exige controle corporal.",
+    "instructions": [
+      "Ajuste as alças e apoie as mãos nos pegadores.",
+      "Eleve os pés até uma posição invertida ou em pike, mantendo o abdômen contraído.",
+      "Flexione os cotovelos e abaixe a cabeça entre as mãos.",
+      "Empurre as alças até estender os braços.",
+      "Desça da posição invertida com controle."
+    ]
   },
   "1116": {
-    "name": "flexão inclinada na suspensão"
+    "name": "flexão inclinada na suspensão",
+    "description": "Flexão inclinada com as mãos nas alças de suspensão e o corpo em diagonal. Trabalha peitorais, tríceps e ombros.",
+    "instructions": [
+      "Segure as alças e caminhe para trás até inclinar o corpo.",
+      "Mantenha o corpo alinhado e o abdômen contraído.",
+      "Flexione os cotovelos e aproxime o peito das alças.",
+      "Mantenha os cotovelos em um ângulo confortável em relação ao tronco.",
+      "Empurre as alças até estender os braços."
+    ]
   },
   "1117": {
-    "name": "agachamento com salto na suspensão"
+    "name": "agachamento com salto na suspensão",
+    "description": "Agachamento com salto segurando as alças para manter o equilíbrio. Trabalha quadríceps, glúteos e panturrilhas, com foco na potência das pernas.",
+    "instructions": [
+      "Segure as alças com os cotovelos levemente flexionados e fique em pé.",
+      "Flexione os joelhos e desça em um agachamento, mantendo o peito elevado.",
+      "Empurre o chão e salte de forma explosiva.",
+      "Aterrisse suavemente e flexione os joelhos para amortecer o impacto.",
+      "Use as alças apenas para auxiliar o equilíbrio."
+    ]
   },
   "1119": {
-    "name": "avanço para trás cruzado na suspensão"
+    "name": "avanço para trás cruzado na suspensão",
+    "description": "Afundo para trás cruzado, levando a perna de trás por trás da perna da frente. Trabalha glúteos, quadríceps e adutores.",
+    "instructions": [
+      "Segure as alças e fique de frente para o ponto de ancoragem.",
+      "Leve uma perna para trás e cruze-a por trás da outra.",
+      "Flexione os joelhos e abaixe o quadril até uma amplitude confortável.",
+      "Mantenha o peito elevado e o joelho da frente alinhado ao tornozelo.",
+      "Empurre o chão com o pé da frente e retorne à posição inicial.",
+      "Complete as repetições e troque de lado."
+    ]
   },
   "1120": {
-    "name": "remada média na suspensão"
+    "name": "remada média na suspensão",
+    "description": "Remada média com alças de suspensão, puxando o peito em direção às mãos. Trabalha a parte superior das costas, dorsais e bíceps.",
+    "instructions": [
+      "Segure as alças e incline o corpo para trás com os braços estendidos.",
+      "Mantenha o corpo alinhado e o abdômen contraído.",
+      "Puxe o peito em direção às mãos, mantendo os cotovelos próximos ao tronco.",
+      "Aproxime as escápulas no final da puxada.",
+      "Retorne lentamente à posição inicial."
+    ]
   },
   "1121": {
-    "name": "flexão com escalador na suspensão"
+    "name": "flexão com escalador na suspensão",
+    "description": "Flexão combinada com escalador, usando as alças nos pés. Trabalha peitorais, quadríceps e abdômen.",
+    "instructions": [
+      "Prenda os pés nas alças e comece em prancha alta.",
+      "Faça uma flexão de braço, mantendo o corpo alinhado.",
+      "Leve um joelho em direção ao peito e depois alterne a perna.",
+      "Mantenha o quadril estável durante a alternância.",
+      "Repita a sequência pelo número de repetições planejado."
+    ]
   },
   "1122": {
-    "name": "rolamento oblíquo na suspensão"
+    "name": "rolamento oblíquo na suspensão",
+    "description": "Rolamento oblíquo com alças de suspensão, direcionando os braços para um dos lados. Trabalha oblíquos e musculatura profunda do abdômen.",
+    "instructions": [
+      "Segure as alças ajoelhado ou em pé, com os braços à frente.",
+      "Contraia o abdômen e mantenha as costas retas.",
+      "Incline o corpo para a frente e direcione os braços para um dos lados.",
+      "Avance somente até onde consiga manter o tronco estável.",
+      "Puxe as alças e retorne à posição inicial, alternando os lados."
+    ]
   },
   "1123": {
-    "name": "rosca bíceps unilateral na suspensão"
+    "name": "rosca bíceps unilateral na suspensão",
+    "description": "Rosca bíceps unilateral com alça de suspensão. Trabalha cada bíceps separadamente e exige estabilidade do tronco.",
+    "instructions": [
+      "Segure uma alça com a palma voltada para cima e incline o corpo para trás.",
+      "Mantenha os pés apoiados e o corpo alinhado.",
+      "Flexione o cotovelo e puxe o corpo em direção à mão.",
+      "Contraia o bíceps no alto do movimento.",
+      "Estenda o braço lentamente e troque de lado."
+    ]
   },
   "1124": {
-    "name": "supino unilateral na suspensão"
+    "name": "supino unilateral na suspensão",
+    "description": "Supino unilateral com alça de suspensão. Trabalha peitorais, tríceps e ombros, enquanto o abdômen resiste à rotação do tronco.",
+    "instructions": [
+      "Segure uma alça e incline o corpo para a frente, afastando os pés para dar estabilidade.",
+      "Mantenha o quadril alinhado e o abdômen contraído.",
+      "Flexione o cotovelo e aproxime o peito da mão.",
+      "Evite girar o tronco durante a descida.",
+      "Empurre a alça até estender o braço e troque de lado."
+    ]
   },
   "1125": {
-    "name": "flexão unilateral com perna levantada na suspensão"
+    "name": "flexão unilateral com perna levantada na suspensão",
+    "description": "Flexão unilateral com os pés presos às alças e uma mão apoiada no chão. Trabalha peitorais, tríceps e estabilidade do tronco.",
+    "instructions": [
+      "Prenda os pés nas alças e coloque uma mão no chão, em posição de prancha.",
+      "Contraia o abdômen e mantenha o quadril nivelado.",
+      "Flexione o cotovelo do braço apoiado e abaixe o peito.",
+      "Evite girar o tronco ou deixar o quadril cair.",
+      "Empurre o chão para voltar à posição inicial e troque de mão."
+    ]
   },
   "1126": {
     "name": "supino com uma perna na suspensão"
