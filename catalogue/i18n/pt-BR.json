@@ -63,7 +63,15 @@
     ]
   },
   "1006": {
-    "name": "remada para deltoide posterior com faixa elástica"
+    "name": "remada para deltoide posterior com faixa elástica",
+    "description": "Puxe a faixa elástica em direção ao peito, mantendo os cotovelos abertos. O exercício trabalha a parte posterior dos ombros e a região superior das costas.",
+    "instructions": [
+      "Prenda a faixa elástica em um ponto firme na altura do peito e segure as pontas com os braços estendidos.",
+      "Afaste-se até deixar a faixa tensionada e mantenha o tronco estável.",
+      "Puxe as mãos em direção ao peito, mantendo os cotovelos elevados e abertos.",
+      "Aproxime as escápulas e contraia a parte posterior dos ombros.",
+      "Volte devagar à posição inicial, sem curvar os ombros para a frente."
+    ]
   },
   "1007": {
     "name": "abdominal rotacional em pé com faixa elástica",
@@ -199,10 +207,26 @@
     ]
   },
   "1020": {
-    "name": "abdominal lateral com faixa elástica"
+    "name": "abdominal lateral com faixa elástica",
+    "description": "Flexione o tronco lateralmente contra a resistência de uma faixa elástica. O movimento fortalece os músculos oblíquos do abdômen.",
+    "instructions": [
+      "Prenda a faixa elástica em um ponto firme acima da cabeça e fique ao lado dela, em pé ou ajoelhado.",
+      "Segure a faixa junto ao ombro com a mão mais próxima do ponto de ancoragem.",
+      "Contraia o abdômen e incline o tronco lateralmente em direção ao quadril.",
+      "Retorne devagar à posição ereta, mantendo o quadril estável.",
+      "Complete as repetições e depois troque de lado."
+    ]
   },
   "1021": {
-    "name": "elevação de perna em pé com faixa elástica"
+    "name": "elevação de perna em pé com faixa elástica",
+    "description": "Eleve uma perna à frente contra a resistência da faixa elástica. O exercício trabalha os flexores do quadril e a parte anterior das coxas.",
+    "instructions": [
+      "Prenda uma ponta da faixa em um ponto firme e coloque a outra ao redor de um tornozelo.",
+      "Fique em pé, mantenha o tronco ereto e segure em um apoio se precisar.",
+      "Eleve a perna presa à faixa para a frente, sem inclinar o tronco para trás.",
+      "Abaixe a perna lentamente até a posição inicial.",
+      "Complete as repetições e depois troque de perna."
+    ]
   },
   "1022": {
     "name": "remada para deltoide posterior em pé com faixa elástica",
@@ -227,37 +251,125 @@
     ]
   },
   "1027": {
-    "name": "leg press unilateral assistido"
+    "name": "leg press unilateral assistido",
+    "description": "Faça o leg press com uma perna de cada vez na máquina. O exercício trabalha principalmente os quadríceps, com participação dos glúteos e posteriores das coxas.",
+    "instructions": [
+      "Sente-se na máquina e apoie um pé no centro da plataforma.",
+      "Libere a trava de segurança e flexione o joelho para aproximar a plataforma, sem tirar o quadril do encosto.",
+      "Empurre a plataforma com o calcanhar até quase estender a perna, sem travar o joelho.",
+      "Retorne lentamente, controlando a descida da plataforma.",
+      "Complete as repetições e depois troque de perna."
+    ]
   },
   "1028": {
-    "name": "mergulho de tríceps em pé assistido"
+    "name": "mergulho de tríceps em pé assistido",
+    "description": "Faça o mergulho de tríceps na máquina com auxílio da plataforma de apoio. A assistência reduz parte do peso corporal durante o movimento.",
+    "instructions": [
+      "Ajuste o nível de assistência e posicione-se na plataforma da máquina, segurando as barras.",
+      "Mantenha o peito aberto e os cotovelos próximos ao corpo.",
+      "Flexione os cotovelos e desça o corpo de forma controlada.",
+      "Empurre as barras para voltar à posição inicial, estendendo os braços sem travar os cotovelos.",
+      "Evite elevar os ombros e mantenha o movimento contínuo."
+    ]
   },
   "1029": {
-    "name": "supino paralelo na máquina"
+    "name": "supino paralelo na máquina",
+    "description": "Empurre as alças paralelas da máquina à frente do peito. O exercício trabalha os peitorais, com participação dos tríceps e dos ombros.",
+    "instructions": [
+      "Ajuste o banco para que as alças fiquem na altura do meio do peito e apoie as costas no encosto.",
+      "Segure as alças com os cotovelos ligeiramente abaixo da linha dos ombros.",
+      "Empurre as alças para a frente até quase estender os braços.",
+      "Retorne devagar até sentir o peitoral alongar, sem perder o apoio das costas.",
+      "Mantenha os ombros estáveis durante todo o movimento."
+    ]
   },
   "1030": {
-    "name": "crucifixo peck deck na máquina"
+    "name": "crucifixo peck deck na máquina",
+    "description": "Aproxime os braços à frente do corpo na máquina peck deck. O movimento enfatiza os músculos peitorais.",
+    "instructions": [
+      "Sente-se na máquina peck deck e ajuste o encosto para manter as costas apoiadas.",
+      "Posicione os antebraços ou as mãos nas almofadas, mantendo os cotovelos levemente flexionados.",
+      "Aproxime os braços à frente do peito, sem alterar a posição dos cotovelos.",
+      "Contraia o peitoral por um instante e abra os braços lentamente até sentir um alongamento confortável.",
+      "Mantenha os ombros baixos e apoiados durante o exercício."
+    ]
   },
   "1031": {
-    "name": "extensão de quadril em pé na máquina"
+    "name": "extensão de quadril em pé na máquina",
+    "description": "Estenda uma perna para trás contra a resistência da máquina. O exercício trabalha principalmente os glúteos, com participação dos posteriores das coxas.",
+    "instructions": [
+      "Fique de frente para a máquina e apoie as mãos nas alças.",
+      "Posicione a parte de trás da perna que vai trabalhar contra a almofada.",
+      "Empurre a perna para trás, contraindo o glúteo e mantendo o tronco ereto.",
+      "Retorne lentamente à posição inicial, sem deixar o peso cair.",
+      "Complete as repetições e depois troque de perna."
+    ]
   },
   "1032": {
-    "name": "rosca bíceps alternada na máquina"
+    "name": "rosca bíceps alternada na máquina",
+    "description": "Faça a rosca bíceps na máquina alternando os braços. Cada lado trabalha de forma independente, com foco nos bíceps.",
+    "instructions": [
+      "Sente-se e apoie a parte superior dos braços na almofada da máquina.",
+      "Segure as alças e flexione um cotovelo para aproximar a mão do ombro.",
+      "Contraia o bíceps no alto do movimento, sem levantar o ombro.",
+      "Abaixe esse braço devagar enquanto inicia a repetição com o outro.",
+      "Continue alternando os braços, sem balançar o tronco."
+    ]
   },
   "1033": {
-    "name": "extensão de tríceps na máquina v. 2"
+    "name": "extensão de tríceps na máquina v. 2",
+    "description": "Estenda os cotovelos contra a resistência da máquina, mantendo os braços apoiados. O exercício trabalha principalmente os tríceps.",
+    "instructions": [
+      "Sente-se e ajuste o banco para apoiar a parte superior dos braços na almofada.",
+      "Segure as alças com os cotovelos flexionados e próximos ao corpo.",
+      "Empurre as alças para baixo até estender os cotovelos.",
+      "Contraia os tríceps por um instante, sem elevar os ombros.",
+      "Retorne lentamente à posição inicial."
+    ]
   },
   "1034": {
-    "name": "abdução de quadril lateral na máquina"
+    "name": "abdução de quadril lateral na máquina",
+    "description": "Afaste uma perna lateralmente contra a resistência da máquina. O movimento trabalha os músculos abdutores do quadril e os glúteos.",
+    "instructions": [
+      "Fique ao lado da máquina e posicione a parte externa da perna contra a almofada.",
+      "Segure o apoio para manter o equilíbrio e deixe o tronco ereto.",
+      "Empurre a perna para fora, afastando-a da linha do corpo.",
+      "Faça uma breve pausa e retorne devagar à posição inicial.",
+      "Complete as repetições e depois troque de perna."
+    ]
   },
   "1035": {
-    "name": "adução de quadril lateral na máquina"
+    "name": "adução de quadril lateral na máquina",
+    "description": "Aproxime uma perna da linha central do corpo contra a resistência da máquina. O exercício trabalha os adutores da parte interna das coxas.",
+    "instructions": [
+      "Fique ao lado da máquina e posicione a parte interna da perna contra a almofada.",
+      "Segure o apoio e mantenha o quadril nivelado.",
+      "Puxe a perna em direção à linha central do corpo, contraindo a parte interna da coxa.",
+      "Retorne lentamente à posição inicial, sem inclinar o tronco.",
+      "Complete as repetições e depois troque de perna."
+    ]
   },
   "1036": {
-    "name": "elevação de perna em pé na máquina"
+    "name": "elevação de perna em pé na máquina",
+    "description": "Eleve uma perna à frente contra a resistência da máquina. O exercício trabalha os flexores do quadril e a parte anterior das coxas.",
+    "instructions": [
+      "Fique de frente para a máquina e segure o apoio com as duas mãos.",
+      "Posicione a parte da frente da coxa contra a almofada.",
+      "Eleve a perna à frente até a coxa ficar próxima da horizontal.",
+      "Abaixe lentamente a perna até a posição inicial.",
+      "Mantenha o tronco ereto e depois troque de perna."
+    ]
   },
   "1037": {
-    "name": "coice em pé na máquina"
+    "name": "coice em pé na máquina",
+    "description": "Leve uma perna para trás contra a resistência da máquina, contraindo os glúteos. Os posteriores das coxas também participam do movimento.",
+    "instructions": [
+      "Fique de frente para a máquina e segure as alças para manter o equilíbrio.",
+      "Posicione a parte de trás da perna que vai trabalhar contra a almofada.",
+      "Empurre a perna para trás, contraindo o glúteo e mantendo o tronco estável.",
+      "Faça uma breve pausa e retorne lentamente à posição inicial.",
+      "Complete as repetições e depois troque de perna."
+    ]
   },
   "1038": {
     "name": "agachamento na cadeira na máquina"
@@ -19050,975 +19162,970 @@
   "0001": {
     "name": "abdominal 3/4",
     "instructions": [
-      "Deite-se de costas, com os joelhos flexionados e os pés apoiados no chão.",
-      "Coloque as mãos atrás da cabeça, com os cotovelos apontados para os lados.",
-      "Contraia o abdômen e eleve lentamente a parte superior do corpo, curvando o tronco para a frente até atingir um ângulo de 45 graus.",
-      "Faça uma breve pausa no alto e retorne lentamente à posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Deite-se de costas, flexione os joelhos e mantenha os pés apoiados no chão.",
+      "Coloque as mãos atrás da cabeça, com os cotovelos abertos.",
+      "Contraia o abdômen e eleve lentamente a parte superior do tronco até formar um ângulo de aproximadamente 45 graus.",
+      "Faça uma breve pausa no alto do movimento.",
+      "Desça o tronco devagar até a posição inicial.",
+      "Repita o movimento pelo número planejado de repetições."
+    ],
+    "description": "Variação do abdominal tradicional em que você eleva o tronco parcialmente, até cerca de 45 graus, mantendo a tensão nos músculos abdominais."
   },
   "0002": {
     "name": "flexão lateral de tronco a 45°",
     "instructions": [
-      "Fique em pé, com os pés afastados na largura dos ombros e os braços estendidos ao lado do corpo.",
-      "Mantenha as costas retas e o abdômen contraído enquanto inclina lentamente o tronco para um dos lados, levando a mão em direção ao joelho.",
-      "Faça uma breve pausa na posição mais baixa e retorne lentamente à posição inicial.",
-      "Repita para o outro lado.",
-      "Continue alternando os lados pelo número desejado de repetições."
-    ]
+      "Fique em pé, com os pés afastados na largura dos ombros e os braços ao lado do corpo.",
+      "Mantenha as costas retas e contraia o abdômen.",
+      "Incline o tronco lentamente para a direita, levando a mão em direção ao joelho.",
+      "Retorne à posição inicial sem girar o tronco.",
+      "Repita para o lado esquerdo.",
+      "Alterne os lados pelo número planejado de repetições."
+    ],
+    "description": "Incline o tronco para o lado e retorne à posição inicial. O movimento trabalha principalmente os músculos oblíquos e o abdômen."
   },
   "0003": {
-    "name": "bicicleta no ar",
+    "name": "abdominal bicicleta",
     "instructions": [
-      "Deite-se de costas e coloque as mãos atrás da cabeça.",
-      "Tire as pernas do chão e flexione os joelhos em um ângulo de 90 graus.",
-      "Leve o cotovelo direito em direção ao joelho esquerdo enquanto estende a perna direita.",
-      "Retorne à posição inicial e repita do outro lado, levando o cotovelo esquerdo em direção ao joelho direito enquanto estende a perna esquerda.",
-      "Continue alternando os lados em um movimento de pedalada pelo número desejado de repetições."
-    ]
+      "Deite-se de costas e coloque as mãos atrás da cabeça, sem puxar o pescoço.",
+      "Eleve as pernas e flexione os joelhos em um ângulo de aproximadamente 90 graus.",
+      "Aproxime o cotovelo direito do joelho esquerdo enquanto estende a perna direita.",
+      "Volte ao centro e repita o movimento aproximando o cotovelo esquerdo do joelho direito.",
+      "Alterne os lados em um movimento contínuo de pedalada.",
+      "Mantenha o abdômen contraído durante toda a execução."
+    ],
+    "description": "Faça um abdominal alternando o cotovelo em direção ao joelho oposto enquanto estende a outra perna. O exercício trabalha o abdômen e os oblíquos."
   },
   "0005": {
-    "name": "rosca bíceps alternada com faixa elástica"
+    "name": "rosca bíceps alternada com faixa elástica",
+    "description": "Faça a rosca alternada com os braços, usando a resistência de uma faixa elástica presa sob os pés. O exercício trabalha os bíceps e os músculos auxiliares do braço.",
+    "instructions": [
+      "Pise no centro da faixa elástica e segure uma ponta em cada mão.",
+      "Mantenha os cotovelos próximos ao tronco e as palmas voltadas para a frente.",
+      "Flexione o cotovelo direito e leve a mão em direção ao ombro.",
+      "Abaixe a mão lentamente enquanto flexiona o outro braço.",
+      "Continue alternando os lados sem balançar o tronco."
+    ]
   },
   "0006": {
     "name": "toque alternado no calcanhar",
     "instructions": [
-      "Deite-se de costas, com os joelhos flexionados e os pés apoiados no chão.",
-      "Estenda os braços para os lados, paralelos ao chão.",
-      "Contraia o abdômen, eleve os ombros do chão e alcance o calcanhar direito com a mão direita.",
-      "Retorne à posição inicial e repita do lado esquerdo, alcançando o calcanhar esquerdo com a mão esquerda.",
-      "Continue alternando os lados pelo número desejado de repetições."
-    ]
+      "Deite-se de costas, flexione os joelhos e apoie os pés no chão.",
+      "Estenda os braços ao lado do corpo.",
+      "Eleve levemente os ombros e alcance o calcanhar direito com a mão direita.",
+      "Retorne ao centro e alcance o calcanhar esquerdo com a outra mão.",
+      "Alterne os lados mantendo o abdômen contraído."
+    ],
+    "description": "Eleve levemente os ombros e alcance cada calcanhar alternadamente com a mão do mesmo lado. O movimento trabalha os oblíquos e o abdômen."
   },
   "0007": {
-    "name": "puxada lateral alternada",
+    "name": "puxada alta unilateral alternada",
     "instructions": [
-      "Sente-se na máquina de cabos, com as costas retas e os pés apoiados no chão.",
-      "Segure as alças com pegada pronada, mantendo as mãos um pouco mais afastadas que a largura dos ombros.",
-      "Incline-se levemente para trás e puxe as alças em direção ao peito, aproximando as escápulas.",
-      "Faça uma breve pausa no ponto de maior contração e retorne lentamente as alças à posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Sente-se na máquina de polia, mantenha as costas retas e apoie os pés no chão.",
+      "Segure as alças com pegada pronada, um pouco além da largura dos ombros.",
+      "Incline levemente o tronco para trás e puxe uma alça em direção ao peito.",
+      "Aproxime a escápula do lado que está trabalhando e faça uma breve pausa.",
+      "Retorne a alça lentamente à posição inicial, mantendo o tronco estável.",
+      "Repita com o outro braço e alterne os lados pelo número planejado de repetições."
+    ],
+    "description": "Puxada alta na polia realizada com um braço de cada vez, trabalhando os músculos dorsais com alongamento e contração em cada lado."
   },
   "0009": {
-    "name": "mergulho para peito assistido (ajoelhado)",
+    "name": "mergulho para peitoral com assistência (ajoelhado)",
     "instructions": [
-      "Ajuste a máquina à altura adequada e apoie os joelhos no suporte.",
-      "Segure as alças com as palmas voltadas para baixo e os braços completamente estendidos.",
-      "Flexione os cotovelos e abaixe o corpo até que os braços fiquem paralelos ao chão.",
-      "Faça uma breve pausa e empurre o corpo de volta à posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Ajuste a máquina à altura desejada e posicione os joelhos sobre a plataforma de apoio.",
+      "Segure as barras com as palmas voltadas para baixo e estenda os braços.",
+      "Flexione os cotovelos e abaixe o corpo até os braços ficarem aproximadamente paralelos ao chão.",
+      "Faça uma breve pausa na parte baixa do movimento.",
+      "Empurre as barras e estenda os cotovelos para retornar à posição inicial.",
+      "Repita pelo número planejado de repetições."
+    ],
+    "description": "Mergulho na máquina com apoio dos joelhos, que reduz parte do peso corporal para permitir a execução do movimento com assistência."
   },
   "0010": {
-    "name": "elevação de joelhos suspensa assistida com lançamento",
+    "name": "elevação de joelhos suspenso com descida rápida assistida",
     "instructions": [
-      "Pendure-se em uma barra fixa com os braços completamente estendidos e as palmas voltadas para a frente.",
+      "Segure uma barra fixa com os braços estendidos e as palmas voltadas para a frente.",
       "Contraia o abdômen e eleve os joelhos em direção ao peito, mantendo as pernas juntas.",
-      "Quando os joelhos chegarem à altura do peito, leve as pernas de forma explosiva em direção ao chão até estendê-las por completo.",
-      "Deixe as pernas balançarem para cima novamente e repita pelo número desejado de repetições."
-    ]
+      "Ao aproximar os joelhos do peito, estenda as pernas e conduza-as rapidamente para baixo de forma controlada.",
+      "Permita que as pernas retornem ao movimento pendular sem perder o controle.",
+      "Repita pelo número planejado de repetições."
+    ],
+    "description": "Elevação suspensa dos joelhos com assistência, seguida de uma descida rápida e controlada das pernas. O movimento trabalha o abdômen e os flexores do quadril."
   },
   "0011": {
-    "name": "elevação de joelhos suspensa assistida",
+    "name": "elevação de joelhos suspenso assistida",
     "instructions": [
-      "Pendure-se em uma barra fixa com os braços completamente estendidos e as palmas voltadas para a frente.",
-      "Contraia o abdômen e eleve os joelhos em direção ao peito, flexionando os quadris e os joelhos.",
-      "Faça uma breve pausa no alto, contraindo o abdômen.",
-      "Abaixe lentamente as pernas até a posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Segure uma barra fixa com os braços estendidos e as palmas voltadas para a frente.",
+      "Contraia o abdômen e flexione os quadris e os joelhos para elevar as pernas.",
+      "Aproxime os joelhos do peito e faça uma breve pausa no alto do movimento.",
+      "Abaixe as pernas lentamente até a posição inicial.",
+      "Mantenha o tronco estável durante a execução.",
+      "Repita pelo número planejado de repetições."
+    ],
+    "description": "Elevação dos joelhos em suspensão com auxílio de uma máquina ou faixa elástica. Trabalha principalmente a região inferior do abdômen e os flexores do quadril."
   },
   "0012": {
-    "name": "elevação de pernas deitado assistida com lançamento lateral",
+    "name": "elevação de pernas deitado com descida lateral assistida",
     "instructions": [
-      "Deite-se de costas, com as pernas estendidas e os braços ao lado do corpo.",
+      "Deite-se de costas, mantenha as pernas estendidas e deixe os braços ao lado do corpo.",
       "Coloque as mãos sob os glúteos para dar apoio.",
-      "Contraia o abdômen e eleve as pernas do chão, mantendo-as estendidas.",
-      "Com as pernas juntas, abaixe-as para um dos lados até ficarem a poucos centímetros do chão.",
-      "Faça uma breve pausa e eleve as pernas de volta à posição inicial.",
-      "Repita o movimento para o outro lado.",
-      "Continue alternando os lados pelo número desejado de repetições."
-    ]
+      "Contraia o abdômen e eleve as pernas estendidas do chão.",
+      "Mantenha as pernas juntas e abaixe-as para um dos lados, sem tocar o chão.",
+      "Faça uma breve pausa e eleve novamente as pernas até o centro.",
+      "Repita a descida para o lado oposto.",
+      "Continue alternando os lados pelo número planejado de repetições."
+    ],
+    "description": "Elevação de pernas com assistência, seguida da descida alternada para cada lado. A variação acrescenta trabalho para os oblíquos e a região inferior do abdômen."
   },
   "0013": {
-    "name": "elevação de pernas deitado assistida com lançamento",
+    "name": "elevação de pernas deitado com descida rápida assistida",
     "instructions": [
-      "Deite-se de costas, com as pernas estendidas e os braços ao lado do corpo.",
+      "Deite-se de costas, estenda as pernas e deixe os braços ao lado do corpo.",
       "Coloque as mãos sob os glúteos para dar apoio.",
-      "Contraia o abdômen e eleve as pernas do chão, mantendo-as estendidas.",
-      "Eleve as pernas até que fiquem perpendiculares ao chão.",
-      "Abaixe as pernas de volta à posição inicial.",
-      "Ao mesmo tempo, leve as pernas em direção ao chão de forma explosiva, mantendo-as estendidas.",
-      "Eleve novamente as pernas até a posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Contraia o abdômen e eleve as pernas mantendo os joelhos estendidos.",
+      "Continue elevando até as pernas ficarem perpendiculares ao chão.",
+      "Abaixe as pernas com controle até a posição inicial.",
+      "Conduza as pernas rapidamente para baixo, sem perder o controle do movimento.",
+      "Eleve novamente as pernas e repita pelo número planejado de repetições."
+    ],
+    "description": "Elevação de pernas deitado com assistência, seguida de uma descida rápida e controlada. O exercício trabalha a região inferior do abdômen."
   },
   "0014": {
-    "name": "torção russa assistida",
+    "name": "rotação russa assistida",
     "instructions": [
-      "Sente-se no chão, com os joelhos flexionados e os pés apoiados.",
-      "Segure uma bola medicinal com as duas mãos à frente do peito.",
-      "Incline-se levemente para trás, mantendo as costas retas e o abdômen contraído.",
-      "Gire lentamente o tronco para a direita, levando a bola medicinal em direção ao lado direito do corpo.",
-      "Faça uma breve pausa e gire o tronco para a esquerda, levando a bola medicinal em direção ao lado esquerdo do corpo.",
-      "Continue alternando os lados pelo número desejado de repetições."
-    ]
+      "Sente-se no chão, flexione os joelhos e mantenha os pés apoiados.",
+      "Segure a bola medicinal com as duas mãos à frente do peito.",
+      "Incline levemente o tronco para trás e contraia o abdômen.",
+      "Gire o tronco para a direita, levando a bola em direção ao lado direito do corpo.",
+      "Retorne pelo centro e gire para a esquerda, levando a bola para o outro lado.",
+      "Continue alternando os lados pelo número planejado de repetições."
+    ],
+    "description": "Rotação de tronco sentado com uma bola medicinal, alternando os lados com o tronco ligeiramente inclinado. Trabalha os músculos oblíquos e o abdômen."
   },
   "0015": {
-    "name": "barra fixa assistida com pegada fechada paralela",
+    "name": "barra fixa assistida com pegada paralela fechada",
     "instructions": [
-      "Ajuste a máquina de acordo com o peso e a altura desejados.",
-      "Posicione as mãos nas barras paralelas com uma pegada fechada e as palmas voltadas uma para a outra.",
-      "Fique suspenso nas barras com os braços totalmente estendidos e os pés fora do chão.",
-      "Contraia os músculos das costas e puxe o corpo em direção às barras, mantendo os cotovelos próximos ao corpo.",
-      "Continue puxando até que o queixo ultrapasse as barras.",
-      "Faça uma breve pausa no alto e, em seguida, abaixe lentamente o corpo de volta à posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Ajuste a carga e a altura da máquina de acordo com a assistência desejada.",
+      "Segure as barras paralelas com as mãos próximas e as palmas voltadas uma para a outra.",
+      "Fique suspenso com os braços estendidos e os pés fora do chão.",
+      "Contraia as costas e puxe o corpo para cima, mantendo os cotovelos próximos ao tronco.",
+      "Continue até o queixo ultrapassar a altura das barras.",
+      "Faça uma breve pausa e desça lentamente até estender os braços.",
+      "Repita pelo número planejado de repetições."
+    ],
+    "description": "Barra fixa realizada em máquina com pegada neutra e fechada, reduzindo parte do peso corporal. Trabalha os músculos dorsais e os bíceps."
   },
   "0016": {
-    "name": "alongamento de isquiotibiais em decúbito ventral assistido",
+    "name": "flexão de joelhos deitado com assistência",
     "instructions": [
-      "Deite-se de bruços em um colchonete ou banco, com as pernas totalmente estendidas.",
-      "Peça a um parceiro para segurar seus tornozelos ou prenda-os com uma faixa elástica.",
-      "Contraia os músculos posteriores das coxas e eleve as pernas em direção aos glúteos, mantendo os joelhos estendidos.",
-      "Faça uma breve pausa no topo; depois, abaixe lentamente as pernas até a posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Deite-se de barriga para baixo em um colchonete ou banco, com as pernas estendidas.",
+      "Prenda os tornozelos com o auxílio de um parceiro ou de uma faixa elástica.",
+      "Flexione os joelhos e leve os calcanhares em direção aos glúteos.",
+      "Faça uma breve pausa no alto do movimento, mantendo o quadril apoiado.",
+      "Estenda os joelhos lentamente até retornar à posição inicial.",
+      "Repita pelo número planejado de repetições."
+    ],
+    "description": "Flexão de joelhos realizada de barriga para baixo com auxílio de um parceiro ou faixa elástica. Trabalha os músculos posteriores das coxas."
   },
   "0017": {
     "name": "barra fixa assistida",
     "instructions": [
-      "Ajuste a máquina de acordo com o peso e a altura desejados.",
-      "Segure as alças com uma pegada pronada, ligeiramente mais afastada que a largura dos ombros.",
-      "Fique suspenso com os braços totalmente estendidos e os pés fora do chão.",
-      "Contraia os músculos das costas e puxe o corpo em direção às alças, mantendo os cotovelos próximos ao corpo.",
-      "Continue puxando até que o queixo ultrapasse as alças.",
-      "Faça uma breve pausa no alto e, em seguida, abaixe lentamente o corpo de volta à posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Segure a barra com a pegada indicada e mantenha o tronco firme.",
+      "Puxe a barra na direção do tronco, conduzindo os cotovelos no movimento.",
+      "Aproxime as escápulas no final da puxada, sem balançar o corpo.",
+      "Retorne a barra lentamente à posição inicial e repita."
+    ],
+    "description": "Exercício com barra que trabalha principalmente dorsais e parte superior das costas. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0018": {
-    "name": "extensão de tríceps em pé assistida (com toalha)",
+    "name": "extensão de tríceps em pé com toalha",
     "instructions": [
-      "Fique em pé com os pés afastados na largura dos ombros e segure uma toalha com as duas mãos atrás da cabeça.",
-      "Mantenha os cotovelos próximos às orelhas e os braços imóveis.",
-      "Estenda lentamente os antebraços para cima, contraindo os tríceps no topo.",
-      "Faça uma breve pausa e, em seguida, abaixe lentamente a toalha até a posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Posicione-se no banco ou em pé, conforme o exercício, e segure a barra com firmeza.",
+      "Mantenha o tronco estável e controle a posição dos cotovelos.",
+      "Empurre ou estenda a barra na direção indicada até completar o movimento.",
+      "Retorne lentamente à posição inicial e repita."
+    ],
+    "description": "Exercício com barra que trabalha principalmente tríceps e peitoral. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0019": {
-    "name": "mergulho para tríceps assistido (ajoelhado)",
+    "name": "mergulho de tríceps assistido ajoelhado",
     "instructions": [
-      "Ajuste a máquina para o peso e a altura desejados.",
-      "Ajoelhe-se sobre o apoio, de frente para a máquina, segurando as alças com as mãos.",
-      "Abaixe o corpo flexionando os cotovelos, mantendo as costas retas e próximas à máquina.",
-      "Faça uma breve pausa na parte inferior e, em seguida, empurre o corpo de volta à posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Posicione-se no banco ou em pé, conforme o exercício, e segure a barra com firmeza.",
+      "Mantenha o tronco estável e controle a posição dos cotovelos.",
+      "Empurre ou estenda a barra na direção indicada até completar o movimento.",
+      "Retorne lentamente à posição inicial e repita."
+    ],
+    "description": "Exercício com barra que trabalha principalmente tríceps e peitoral. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0020": {
-    "name": "prancha de equilíbrio",
+    "name": "equilíbrio na prancha de equilíbrio",
     "instructions": [
-      "Coloque a prancha de equilíbrio sobre uma superfície plana.",
-      "Suba na prancha de equilíbrio com um dos pés, certificando-se de que ele esteja centralizado.",
-      "Transfira lentamente o peso para o pé apoiado na prancha de equilíbrio, mantendo o abdômen contraído.",
-      "Mantenha o equilíbrio e a estabilidade enquanto sustenta a posição pelo tempo desejado.",
-      "Repita o exercício com o outro pé."
-    ]
+      "Posicione-se no banco ou em pé, conforme o exercício, e segure a barra com firmeza.",
+      "Mantenha o tronco estável e controle a posição dos cotovelos.",
+      "Empurre ou estenda a barra na direção indicada até completar o movimento.",
+      "Retorne lentamente à posição inicial e repita."
+    ],
+    "description": "Exercício com barra que trabalha principalmente ombros e musculatura estabilizadora. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0021": {
-    "name": "abdominal na bola de estabilidade"
+    "name": "abdominal na bola suíça",
+    "description": "Exercício com barra que trabalha principalmente abdômen e músculos estabilizadores do tronco. Execute o movimento com controle e mantenha a postura estável durante toda a repetição.",
+    "instructions": [
+      "Posicione-se no chão, banco ou bola conforme o exercício e estabilize o corpo.",
+      "Contraia o abdômen antes de iniciar o movimento.",
+      "Execute a flexão, rotação ou extensão do tronco de forma controlada.",
+      "Retorne à posição inicial sem perder a contração abdominal."
+    ]
   },
   "0022": {
-    "name": "pullover para supino com barra",
+    "name": "pullover com barra seguido de supino",
     "instructions": [
-      "Deite-se de costas em um banco, com a cabeça em uma das extremidades e os pés no chão.",
-      "Segure a barra com uma pegada pronada, com as palmas voltadas para longe de você, e estenda os braços acima do peito.",
-      "Mantendo os braços estendidos, abaixe a barra para trás da cabeça em um movimento de arco até sentir um alongamento nos dorsais.",
-      "Faça uma breve pausa e, em seguida, inverta o movimento e empurre a barra de volta à posição inicial acima do peito.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Posicione-se no banco ou em pé, conforme o exercício, e segure a barra com firmeza.",
+      "Mantenha o tronco estável e controle a posição dos cotovelos.",
+      "Empurre ou estenda a barra na direção indicada até completar o movimento.",
+      "Retorne lentamente à posição inicial e repita."
+    ],
+    "description": "Exercício com barra que trabalha principalmente dorsais e parte superior das costas. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0023": {
     "name": "rosca bíceps alternada com barra",
     "instructions": [
-      "Fique em pé, com o corpo ereto e os pés afastados na largura dos ombros, e segure uma barra em cada mão, com as palmas voltadas para a frente.",
-      "Mantenha os braços imóveis e expire enquanto flexiona os cotovelos para elevar os pesos, contraindo os bíceps.",
-      "Continue elevando as barras até que os bíceps estejam totalmente contraídos e as barras estejam na altura dos ombros.",
-      "Mantenha a posição contraída por uma breve pausa enquanto contrai os bíceps.",
-      "Inspire enquanto começa a abaixar lentamente as barras até a posição inicial.",
-      "Repita pelo número desejado de repetições, alternando os braços."
-    ]
+      "Fique em pé ou sente-se conforme o exercício e segure a barra com a pegada indicada.",
+      "Mantenha os braços superiores estáveis e os cotovelos próximos ao corpo ou apoiados.",
+      "Flexione os cotovelos para elevar a barra e contraia os bíceps no alto.",
+      "Abaixe a barra lentamente até a posição inicial e repita."
+    ],
+    "description": "Exercício com barra que trabalha principalmente bíceps e antebraços. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0024": {
-    "name": "agachamento frontal no banco com barra",
+    "name": "agachamento frontal com barra apoiada",
     "instructions": [
-      "Comece em pé, com os pés afastados na largura dos ombros e a barra apoiada na parte superior do peito, logo abaixo da clavícula.",
-      "Segure a barra com uma pegada pronada, mantendo os cotovelos elevados e os braços paralelos ao chão.",
-      "Abaixe o corpo até a posição de agachamento, flexionando os joelhos e o quadril e mantendo as costas retas e o peito elevado.",
-      "Faça uma breve pausa na parte inferior do agachamento e, em seguida, empurre o chão com os calcanhares para retornar à posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Posicione a barra de forma estável nas costas ou à frente dos ombros, conforme o exercício.",
+      "Afaste os pés na base indicada e contraia o abdômen.",
+      "Flexione quadris e joelhos para executar o movimento, mantendo as costas estáveis.",
+      "Empurre o chão com os pés e retorne à posição inicial."
+    ],
+    "description": "Exercício com barra que trabalha principalmente quadríceps e glúteos. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0025": {
-    "name": "supino com barra",
+    "name": "supino reto com barra",
     "instructions": [
-      "Deite-se em um banco com os pés apoiados no chão e as costas pressionadas contra o banco.",
-      "Segure a barra com pegada pronada, um pouco mais aberta que a largura dos ombros.",
-      "Retire a barra do suporte e segure-a diretamente acima do peito com os braços totalmente estendidos.",
-      "Abaixe a barra lentamente em direção ao peito, mantendo os cotovelos próximos ao corpo.",
-      "Faça uma pausa quando a barra tocar o peito.",
-      "Empurre a barra de volta à posição inicial estendendo os braços.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Posicione-se no banco ou em pé, conforme o exercício, e segure a barra com firmeza.",
+      "Mantenha o tronco estável e controle a posição dos cotovelos.",
+      "Empurre ou estenda a barra na direção indicada até completar o movimento.",
+      "Retorne lentamente à posição inicial e repita."
+    ],
+    "description": "Exercício com barra que trabalha principalmente ombros e musculatura estabilizadora. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0026": {
-    "name": "agachamento no banco com barra",
+    "name": "agachamento com barra até o banco",
     "instructions": [
-      "Posicione uma barra em um suporte para agachamento na altura do peito.",
-      "Fique em pé de costas para o suporte, com os pés afastados na largura dos ombros.",
-      "Flexione os joelhos e abaixe o corpo até a posição de agachamento, mantendo as costas retas e o peito elevado.",
-      "Segure a barra com uma pegada pronada, com as mãos um pouco mais afastadas que a largura dos ombros.",
-      "Retire a barra do suporte e dê um passo para trás, garantindo que os pés continuem afastados na largura dos ombros.",
-      "Abaixe o corpo em um agachamento, mantendo os joelhos alinhados com os dedos dos pés.",
-      "Faça uma breve pausa na parte inferior e, em seguida, empurre o chão com os calcanhares para retornar à posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Posicione a barra de forma estável nas costas ou à frente dos ombros, conforme o exercício.",
+      "Afaste os pés na base indicada e contraia o abdômen.",
+      "Flexione quadris e joelhos para executar o movimento, mantendo as costas estáveis.",
+      "Empurre o chão com os pés e retorne à posição inicial."
+    ],
+    "description": "Exercício com barra que trabalha principalmente quadríceps e glúteos. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0027": {
     "name": "remada curvada com barra",
     "instructions": [
-      "Fique em pé com os pés afastados na largura dos ombros e os joelhos ligeiramente flexionados.",
-      "Incline o tronco para a frente a partir do quadril, mantendo as costas retas e o peito elevado.",
-      "Segure a barra com uma pegada pronada e as mãos ligeiramente mais afastadas que a largura dos ombros.",
-      "Puxe a barra em direção à parte inferior do peito, retraindo as escápulas e contraindo os músculos das costas.",
-      "Faça uma breve pausa no alto e, em seguida, abaixe lentamente a barra de volta à posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Segure a barra com a pegada indicada e mantenha o tronco firme.",
+      "Puxe a barra na direção do tronco, conduzindo os cotovelos no movimento.",
+      "Aproxime as escápulas no final da puxada, sem balançar o corpo.",
+      "Retorne a barra lentamente à posição inicial e repita."
+    ],
+    "description": "Exercício com barra que trabalha principalmente dorsais e parte superior das costas. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0028": {
-    "name": "clean and press com barra",
+    "name": "arremesso e desenvolvimento com barra",
     "instructions": [
-      "Fique em pé com os pés afastados na largura dos ombros e a barra no chão à sua frente.",
-      "Flexione os joelhos e incline o tronco a partir do quadril para se abaixar e segurar a barra com uma pegada pronada, com as mãos um pouco mais afastadas que a largura dos ombros.",
-      "Empurre o chão com os calcanhares e estenda o quadril e os joelhos para elevar a barra do chão, mantendo-a próxima ao corpo.",
-      "Quando a barra alcançar as coxas, estenda o quadril de forma explosiva, eleve os ombros e puxe a barra em direção ao peito.",
-      "Quando a barra alcançar a altura do peito, abaixe-se rapidamente sob ela e receba-a na altura dos ombros, com os cotovelos apontados para a frente e as palmas voltadas para cima.",
-      "A partir da posição de recepção, empurre a barra acima da cabeça, estendendo os braços e elevando-a verticalmente.",
-      "Abaixe a barra de volta à posição inicial e repita pelo número desejado de repetições."
-    ]
+      "Posicione a barra de forma estável nas costas ou à frente dos ombros, conforme o exercício.",
+      "Afaste os pés na base indicada e contraia o abdômen.",
+      "Flexione quadris e joelhos para executar o movimento, mantendo as costas estáveis.",
+      "Empurre o chão com os pés e retorne à posição inicial."
+    ],
+    "description": "Exercício com barra que trabalha principalmente ombros e musculatura estabilizadora. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0029": {
-    "name": "agachamento frontal pegada de clean com barra",
+    "name": "agachamento frontal com pegada de arremesso",
     "instructions": [
-      "Comece em pé, com os pés afastados na largura dos ombros e a barra apoiada na parte superior do peito, com os cotovelos apontados para a frente.",
-      "Abaixe o corpo flexionando os joelhos e levando o quadril para trás, como se fosse sentar em uma cadeira.",
-      "Mantenha o peito elevado e as costas retas enquanto se abaixa, garantindo que os joelhos não ultrapassem os dedos dos pés.",
-      "Continue abaixando até que as coxas fiquem paralelas ao chão ou até onde conseguir descer confortavelmente.",
-      "Faça uma breve pausa na parte inferior e, em seguida, empurre o chão com os calcanhares para ficar em pé novamente, estendendo o quadril e os joelhos.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Posicione a barra de forma estável nas costas ou à frente dos ombros, conforme o exercício.",
+      "Afaste os pés na base indicada e contraia o abdômen.",
+      "Flexione quadris e joelhos para executar o movimento, mantendo as costas estáveis.",
+      "Empurre o chão com os pés e retorne à posição inicial."
+    ],
+    "description": "Exercício com barra que trabalha principalmente quadríceps e glúteos. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0030": {
-    "name": "supino pegada fechada com barra",
+    "name": "supino fechado com barra",
     "instructions": [
-      "Deite-se de costas em um banco, com os pés apoiados no chão e as costas pressionadas contra o banco.",
-      "Segure a barra com uma pegada fechada, ligeiramente mais estreita que a largura dos ombros.",
-      "Retire a barra do suporte e abaixe-a lentamente em direção ao peito, mantendo os cotovelos próximos ao corpo.",
-      "Faça uma breve pausa quando a barra tocar o peito.",
-      "Empurre a barra de volta à posição inicial, estendendo completamente os braços.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Posicione-se no banco ou em pé, conforme o exercício, e segure a barra com firmeza.",
+      "Mantenha o tronco estável e controle a posição dos cotovelos.",
+      "Empurre ou estenda a barra na direção indicada até completar o movimento.",
+      "Retorne lentamente à posição inicial e repita."
+    ],
+    "description": "Exercício com barra que trabalha principalmente tríceps e peitoral. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0031": {
     "name": "rosca direta com barra",
     "instructions": [
-      "Fique em pé, com o corpo ereto e os pés afastados na largura dos ombros, e segure uma barra com uma pegada supinada, com as palmas voltadas para a frente.",
-      "Mantenha os cotovelos próximos ao tronco e expire enquanto os flexiona para elevar a barra, contraindo os bíceps.",
-      "Continue elevando a barra até que os bíceps estejam totalmente contraídos e a barra esteja na altura dos ombros.",
-      "Mantenha a posição contraída por uma breve pausa enquanto contrai os bíceps.",
-      "Inspire enquanto começa a abaixar lentamente a barra até a posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Fique em pé ou sente-se conforme o exercício e segure a barra com a pegada indicada.",
+      "Mantenha os braços superiores estáveis e os cotovelos próximos ao corpo ou apoiados.",
+      "Flexione os cotovelos para elevar a barra e contraia os bíceps no alto.",
+      "Abaixe a barra lentamente até a posição inicial e repita."
+    ],
+    "description": "Exercício com barra que trabalha principalmente bíceps e antebraços. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0032": {
     "name": "levantamento terra com barra",
     "instructions": [
-      "Fique em pé com os pés afastados na largura dos ombros e a barra no chão à sua frente.",
-      "Flexione os joelhos e incline o tronco a partir do quadril para abaixá-lo e segurar a barra com uma pegada pronada, com as mãos um pouco mais afastadas que a largura dos ombros.",
-      "Mantenha as costas retas e o peito elevado enquanto empurra o chão com os calcanhares para elevar a barra, estendendo o quadril e os joelhos.",
-      "Ao ficar totalmente em pé, contraia os glúteos e mantenha o abdômen contraído.",
-      "Abaixe a barra de volta ao chão flexionando o quadril e os joelhos, mantendo as costas retas.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Fique em pé com os pés na largura dos ombros e segure a barra conforme o exercício.",
+      "Flexione levemente os joelhos e leve o quadril para trás, mantendo as costas retas.",
+      "Acompanhe o movimento do quadril com a barra, sem arredondar as costas.",
+      "Retorne à posição inicial contraindo glúteos e posteriores das coxas."
+    ],
+    "description": "Exercício com barra que trabalha principalmente glúteos e músculos posteriores das coxas. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0033": {
     "name": "supino declinado com barra",
     "instructions": [
-      "Deite-se em um banco declinado com os pés presos e a cabeça mais baixa que o quadril.",
-      "Segure a barra com pegada pronada, um pouco mais aberta que a largura dos ombros.",
-      "Retire a barra do suporte e abaixe-a lentamente em direção ao peito, mantendo os cotovelos próximos ao corpo.",
-      "Faça uma pausa na parte de baixo e depois empurre a barra de volta à posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Posicione-se no banco ou em pé, conforme o exercício, e segure a barra com firmeza.",
+      "Mantenha o tronco estável e controle a posição dos cotovelos.",
+      "Empurre ou estenda a barra na direção indicada até completar o movimento.",
+      "Retorne lentamente à posição inicial e repita."
+    ],
+    "description": "Exercício com barra que trabalha principalmente ombros e musculatura estabilizadora. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0034": {
-    "name": "pullover declinado com braços flexionados com barra",
+    "name": "pullover declinado com barra e cotovelos flexionados",
     "instructions": [
-      "Deite-se em um banco declinado, com a cabeça abaixo do quadril e os pés presos.",
-      "Segure uma barra com uma pegada pronada, com as palmas voltadas para longe de você, e estenda os braços acima do peito.",
-      "Abaixe a barra para trás da cabeça de maneira controlada, mantendo os braços ligeiramente flexionados.",
-      "Faça uma breve pausa e, em seguida, eleve a barra de volta à posição inicial contraindo os dorsais.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Posicione-se no banco ou em pé, conforme o exercício, e segure a barra com firmeza.",
+      "Mantenha o tronco estável e controle a posição dos cotovelos.",
+      "Empurre ou estenda a barra na direção indicada até completar o movimento.",
+      "Retorne lentamente à posição inicial e repita."
+    ],
+    "description": "Exercício com barra que trabalha principalmente dorsais e parte superior das costas. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0035": {
-    "name": "tríceps testa declinado pegada fechada com barra",
+    "name": "tríceps testa declinado com barra",
     "instructions": [
-      "Deite-se em um banco declinado, com a cabeça mais baixa que os pés, e segure uma barra com uma pegada fechada.",
-      "Abaixe a barra em direção à testa flexionando os cotovelos, mantendo os braços imóveis.",
-      "Faça uma breve pausa e, em seguida, estenda os braços para empurrar a barra de volta à posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Posicione-se no banco ou em pé, conforme o exercício, e segure a barra com firmeza.",
+      "Mantenha o tronco estável e controle a posição dos cotovelos.",
+      "Empurre ou estenda a barra na direção indicada até completar o movimento.",
+      "Retorne lentamente à posição inicial e repita."
+    ],
+    "description": "Exercício com barra que trabalha principalmente tríceps e peitoral. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0036": {
-    "name": "supino declinado pegada aberta com barra",
+    "name": "supino declinado com barra e pegada aberta",
     "instructions": [
-      "Deite-se em um banco declinado com os pés presos e a cabeça mais baixa que o quadril.",
-      "Segure a barra com pegada aberta, um pouco mais aberta que a largura dos ombros.",
-      "Abaixe a barra até o peito, mantendo os cotovelos para os lados.",
-      "Empurre a barra de volta à posição inicial, estendendo totalmente os braços.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Posicione-se no banco ou em pé, conforme o exercício, e segure a barra com firmeza.",
+      "Mantenha o tronco estável e controle a posição dos cotovelos.",
+      "Empurre ou estenda a barra na direção indicada até completar o movimento.",
+      "Retorne lentamente à posição inicial e repita."
+    ],
+    "description": "Exercício com barra que trabalha principalmente ombros e musculatura estabilizadora. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0037": {
-    "name": "pullover declinado pegada aberta com barra",
+    "name": "pullover declinado com barra e pegada aberta",
     "instructions": [
-      "Deite-se em um banco declinado, com a cabeça abaixo do quadril e os pés presos.",
-      "Segure uma barra com uma pegada aberta e estenda os braços acima do peito.",
-      "Abaixe a barra para trás da cabeça de maneira controlada, mantendo os braços estendidos.",
-      "Faça uma breve pausa e, em seguida, eleve a barra de volta à posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Posicione-se no banco ou em pé, conforme o exercício, e segure a barra com firmeza.",
+      "Mantenha o tronco estável e controle a posição dos cotovelos.",
+      "Empurre ou estenda a barra na direção indicada até completar o movimento.",
+      "Retorne lentamente à posição inicial e repita."
+    ],
+    "description": "Exercício com barra que trabalha principalmente dorsais e parte superior das costas. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0038": {
-    "name": "rosca drag com barra",
+    "name": "rosca arrastada com barra",
     "instructions": [
-      "Fique em pé com os pés afastados na largura dos ombros e segure uma barra com uma pegada supinada, com as palmas voltadas para cima.",
-      "Deixe a barra suspensa à frente das coxas, com os braços estendidos.",
-      "Mantendo os braços imóveis, flexione os cotovelos para levar a barra em direção ao peito, contraindo os bíceps.",
-      "Faça uma breve pausa no topo e, em seguida, abaixe lentamente a barra até a posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Fique em pé ou sente-se conforme o exercício e segure a barra com a pegada indicada.",
+      "Mantenha os braços superiores estáveis e os cotovelos próximos ao corpo ou apoiados.",
+      "Flexione os cotovelos para elevar a barra e contraia os bíceps no alto.",
+      "Abaixe a barra lentamente até a posição inicial e repita."
+    ],
+    "description": "Exercício com barra que trabalha principalmente bíceps e antebraços. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0039": {
-    "name": "agachamento frontal com barra no peito",
+    "name": "agachamento frontal com barra à frente do peito",
     "instructions": [
-      "Comece em pé, com os pés afastados na largura dos ombros e os dedos levemente voltados para fora.",
-      "Segure a barra à frente do peito, com as mãos afastadas na largura dos ombros e os cotovelos apontados para a frente.",
-      "Contraia o abdômen e mantenha o peito elevado enquanto abaixa o corpo até a posição de agachamento, levando o quadril para trás e flexionando os joelhos.",
-      "Abaixe até que as coxas fiquem paralelas ao chão ou até onde conseguir descer confortavelmente.",
-      "Faça uma breve pausa na parte inferior e, em seguida, empurre o chão com os calcanhares para retornar à posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Posicione a barra de forma estável nas costas ou à frente dos ombros, conforme o exercício.",
+      "Afaste os pés na base indicada e contraia o abdômen.",
+      "Flexione quadris e joelhos para executar o movimento, mantendo as costas estáveis.",
+      "Empurre o chão com os pés e retorne à posição inicial."
+    ],
+    "description": "Exercício com barra que trabalha principalmente quadríceps e glúteos. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0040": {
     "name": "elevação frontal e pullover com barra",
     "instructions": [
-      "Fique em pé com os pés na largura dos ombros e segure a barra com pegada pronada, palmas voltadas para baixo.",
-      "Mantenha os braços retos e eleve a barra à frente do corpo até a altura dos ombros.",
-      "Faça uma pausa no topo e depois abaixe lentamente a barra de volta à posição inicial.",
-      "Em seguida, abaixe a barra atrás da cabeça, mantendo os braços retos.",
-      "Faça uma pausa na parte de baixo e depois eleve a barra de volta à posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Posicione-se no banco ou em pé, conforme o exercício, e segure a barra com firmeza.",
+      "Mantenha o tronco estável e controle a posição dos cotovelos.",
+      "Empurre ou estenda a barra na direção indicada até completar o movimento.",
+      "Retorne lentamente à posição inicial e repita."
+    ],
+    "description": "Exercício com barra que trabalha principalmente ombros e musculatura estabilizadora. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0041": {
     "name": "elevação frontal com barra",
     "instructions": [
-      "Fique em pé com os pés afastados na largura dos ombros e segure uma barra diante das coxas com uma pegada pronada.",
-      "Mantenha os braços retos e eleve a barra para a frente e para cima até a altura dos ombros.",
-      "Faça uma breve pausa no topo e, em seguida, abaixe lentamente a barra até a posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Posicione-se no banco ou em pé, conforme o exercício, e segure a barra com firmeza.",
+      "Mantenha o tronco estável e controle a posição dos cotovelos.",
+      "Empurre ou estenda a barra na direção indicada até completar o movimento.",
+      "Retorne lentamente à posição inicial e repita."
+    ],
+    "description": "Exercício com barra que trabalha principalmente ombros e musculatura estabilizadora. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0042": {
     "name": "agachamento frontal com barra",
     "instructions": [
-      "Comece em pé, com os pés afastados na largura dos ombros e os dedos levemente voltados para fora.",
-      "Segure a barra à frente dos ombros, apoiando-a sobre a clavícula e os ombros.",
-      "Contraia o abdômen e mantenha o peito elevado enquanto abaixa o corpo até a posição de agachamento, levando o quadril para trás e flexionando os joelhos.",
-      "Abaixe até que as coxas fiquem paralelas ao chão ou até onde conseguir descer confortavelmente.",
-      "Faça uma breve pausa na parte inferior e, em seguida, empurre o chão com os calcanhares para retornar à posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Posicione a barra de forma estável nas costas ou à frente dos ombros, conforme o exercício.",
+      "Afaste os pés na base indicada e contraia o abdômen.",
+      "Flexione quadris e joelhos para executar o movimento, mantendo as costas estáveis.",
+      "Empurre o chão com os pés e retorne à posição inicial."
+    ],
+    "description": "Exercício com barra que trabalha principalmente quadríceps e glúteos. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0043": {
     "name": "agachamento completo com barra",
     "instructions": [
-      "Fique em pé com os pés afastados na largura dos ombros e os dedos levemente voltados para fora.",
-      "Segure a barra sobre a parte superior das costas, apoiando-a nos trapézios ou nos deltoides posteriores.",
-      "Contraia o abdômen e mantenha o peito elevado ao começar a abaixar o corpo.",
-      "Flexione os joelhos e o quadril, levando o quadril para trás e para baixo como se fosse sentar em uma cadeira.",
-      "Abaixe-se até que as coxas fiquem paralelas ao chão ou um pouco abaixo.",
-      "Mantenha os joelhos alinhados com os dedos dos pés e o peso sobre os calcanhares.",
-      "Empurre o chão com os calcanhares para ficar em pé novamente, estendendo o quadril e os joelhos.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Posicione a barra de forma estável nas costas ou à frente dos ombros, conforme o exercício.",
+      "Afaste os pés na base indicada e contraia o abdômen.",
+      "Flexione quadris e joelhos para executar o movimento, mantendo as costas estáveis.",
+      "Empurre o chão com os pés e retorne à posição inicial."
+    ],
+    "description": "Exercício com barra que trabalha principalmente quadríceps e glúteos. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0044": {
-    "name": "good morning com barra",
+    "name": "bom dia com barra",
     "instructions": [
-      "Comece em pé, com os pés afastados na largura dos ombros e a barra apoiada na parte superior das costas.",
-      "Mantendo as costas retas e o abdômen contraído, incline o tronco para a frente a partir do quadril, levando os glúteos para trás como se tentasse tocar a parede atrás de você com eles.",
-      "Abaixe o tronco até que fique paralelo ao chão, sentindo um alongamento nos músculos posteriores das coxas.",
-      "Faça uma breve pausa e, em seguida, retorne à posição inicial contraindo os glúteos e levando o quadril para a frente.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Fique em pé com os pés na largura dos ombros e segure a barra conforme o exercício.",
+      "Flexione levemente os joelhos e leve o quadril para trás, mantendo as costas retas.",
+      "Acompanhe o movimento do quadril com a barra, sem arredondar as costas.",
+      "Retorne à posição inicial contraindo glúteos e posteriores das coxas."
+    ],
+    "description": "Exercício com barra que trabalha principalmente glúteos e músculos posteriores das coxas. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0045": {
     "name": "supino guilhotina com barra",
     "instructions": [
-      "Deite-se em um banco com os pés apoiados no chão e as costas pressionadas contra o banco.",
-      "Segure a barra com pegada pronada, um pouco mais aberta que a largura dos ombros.",
-      "Abaixe a barra lentamente em direção ao pescoço, mantendo os cotovelos apontados para fora.",
-      "Faça uma pausa quando a barra estiver logo acima do pescoço.",
-      "Empurre a barra de volta à posição inicial, estendendo totalmente os braços.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Posicione-se no banco ou em pé, conforme o exercício, e segure a barra com firmeza.",
+      "Mantenha o tronco estável e controle a posição dos cotovelos.",
+      "Empurre ou estenda a barra na direção indicada até completar o movimento.",
+      "Retorne lentamente à posição inicial e repita."
+    ],
+    "description": "Exercício com barra que trabalha principalmente ombros e musculatura estabilizadora. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0046": {
     "name": "agachamento hack com barra",
     "instructions": [
-      "Comece em pé, com os pés afastados na largura dos ombros e os dedos levemente voltados para fora.",
-      "Segure a barra atrás das pernas, apoiando-a na parte superior das coxas.",
-      "Abaixe o corpo flexionando os joelhos e o quadril, mantendo as costas retas e o peito elevado.",
-      "Continue abaixando até que as coxas fiquem paralelas ao chão ou até onde conseguir descer confortavelmente.",
-      "Faça uma breve pausa e, em seguida, empurre o chão com os calcanhares para retornar à posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Posicione a barra de forma estável nas costas ou à frente dos ombros, conforme o exercício.",
+      "Afaste os pés na base indicada e contraia o abdômen.",
+      "Flexione quadris e joelhos para executar o movimento, mantendo as costas estáveis.",
+      "Empurre o chão com os pés e retorne à posição inicial."
+    ],
+    "description": "Exercício com barra que trabalha principalmente quadríceps e glúteos. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0047": {
     "name": "supino inclinado com barra",
     "instructions": [
-      "Ajuste um banco inclinado a um ângulo de 45 graus.",
-      "Deite-se no banco com os pés apoiados no chão.",
-      "Segure a barra com pegada pronada, um pouco mais aberta que a largura dos ombros.",
-      "Retire a barra do suporte e abaixe-a lentamente em direção ao peito, mantendo os cotovelos a um ângulo de 45 graus.",
-      "Faça uma pausa na parte de baixo e depois empurre a barra de volta à posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Posicione-se no banco ou em pé, conforme o exercício, e segure a barra com firmeza.",
+      "Mantenha o tronco estável e controle a posição dos cotovelos.",
+      "Empurre ou estenda a barra na direção indicada até completar o movimento.",
+      "Retorne lentamente à posição inicial e repita."
+    ],
+    "description": "Exercício com barra que trabalha principalmente ombros e musculatura estabilizadora. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0048": {
-    "name": "supino inclinado pegada supinada com barra",
+    "name": "supino inclinado com barra e pegada inversa",
     "instructions": [
-      "Ajuste um banco inclinado em um ângulo de 45 graus.",
-      "Deite-se no banco e segure a barra com uma pegada supinada, com as mãos ligeiramente mais afastadas que a largura dos ombros.",
-      "Retire a barra do suporte e abaixe-a em direção à parte superior do peito, mantendo os cotovelos junto ao corpo.",
-      "Faça uma breve pausa na parte inferior e, em seguida, empurre a barra de volta à posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Posicione-se no banco ou em pé, conforme o exercício, e segure a barra com firmeza.",
+      "Mantenha o tronco estável e controle a posição dos cotovelos.",
+      "Empurre ou estenda a barra na direção indicada até completar o movimento.",
+      "Retorne lentamente à posição inicial e repita."
+    ],
+    "description": "Exercício com barra que trabalha principalmente tríceps e peitoral. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0049": {
-    "name": "remada inclinada com barra",
+    "name": "remada inclinada com barra e apoio no banco",
     "instructions": [
-      "Ajuste um banco inclinado em um ângulo de 45 graus.",
-      "Deite-se de bruços no banco, com o peito apoiado no encosto e os pés totalmente apoiados no chão.",
-      "Segure a barra com uma pegada pronada, ligeiramente mais afastada que a largura dos ombros.",
-      "Mantenha as costas retas e contraia o abdômen.",
-      "Puxe a barra em direção ao peito, aproximando as escápulas.",
-      "Faça uma breve pausa no alto e, em seguida, abaixe lentamente a barra de volta à posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Segure a barra com a pegada indicada e mantenha o tronco firme.",
+      "Puxe a barra na direção do tronco, conduzindo os cotovelos no movimento.",
+      "Aproxime as escápulas no final da puxada, sem balançar o corpo.",
+      "Retorne a barra lentamente à posição inicial e repita."
+    ],
+    "description": "Exercício com barra que trabalha principalmente dorsais e parte superior das costas. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0050": {
-    "name": "elevação de ombro inclinada com barra",
+    "name": "elevação de ombros inclinada com barra",
     "instructions": [
-      "Ajuste um banco inclinado a um ângulo de 45 graus.",
-      "Sente-se no banco com as costas apoiadas no encosto e os pés apoiados no chão.",
-      "Segure a barra com pegada pronada, um pouco mais aberta que a largura dos ombros.",
-      "Eleve a barra até a altura dos ombros, mantendo os cotovelos levemente flexionados.",
-      "Eleve lentamente a barra acima da cabeça, estendendo totalmente os braços.",
-      "Faça uma pausa no topo e depois abaixe lentamente a barra de volta à altura dos ombros.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Posicione-se no banco ou em pé, conforme o exercício, e segure a barra com firmeza.",
+      "Mantenha o tronco estável e controle a posição dos cotovelos.",
+      "Empurre ou estenda a barra na direção indicada até completar o movimento.",
+      "Retorne lentamente à posição inicial e repita."
+    ],
+    "description": "Exercício com barra que trabalha principalmente ombros e musculatura estabilizadora. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0051": {
-    "name": "agachamento Jefferson com barra",
+    "name": "agachamento jefferson com barra",
     "instructions": [
-      "Fique em pé com os pés afastados na largura dos ombros e os dedos levemente voltados para fora.",
-      "Segure a barra com uma pegada pronada, apoiando-a à frente do corpo, logo abaixo da cintura.",
-      "Dê um passo à frente com o pé esquerdo e um passo para trás com o pé direito, mantendo os pés afastados na largura dos ombros.",
-      "Flexione os joelhos e abaixe o corpo até a posição de agachamento, mantendo as costas retas e o peito elevado.",
-      "Empurre o chão com os calcanhares para ficar em pé e retornar à posição inicial.",
-      "Repita o movimento, alternando o pé da frente e o de trás a cada repetição."
-    ]
+      "Posicione a barra de forma estável nas costas ou à frente dos ombros, conforme o exercício.",
+      "Afaste os pés na base indicada e contraia o abdômen.",
+      "Flexione quadris e joelhos para executar o movimento, mantendo as costas estáveis.",
+      "Empurre o chão com os pés e retorne à posição inicial."
+    ],
+    "description": "Exercício com barra que trabalha principalmente quadríceps e glúteos. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0052": {
-    "name": "supino JM com barra",
+    "name": "supino jm com barra",
     "instructions": [
-      "Deite-se de costas em um banco, com os pés apoiados no chão e as costas pressionadas contra o banco.",
-      "Segure a barra com uma pegada pronada, ligeiramente mais afastada que a largura dos ombros.",
-      "Abaixe a barra até o peito, mantendo os cotovelos junto ao corpo.",
-      "Empurre a barra de volta à posição inicial, estendendo completamente os braços.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Posicione-se no banco ou em pé, conforme o exercício, e segure a barra com firmeza.",
+      "Mantenha o tronco estável e controle a posição dos cotovelos.",
+      "Empurre ou estenda a barra na direção indicada até completar o movimento.",
+      "Retorne lentamente à posição inicial e repita."
+    ],
+    "description": "Exercício com barra que trabalha principalmente tríceps e peitoral. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0053": {
-    "name": "agachamento com salto com barra",
+    "name": "agachamento com salto e barra",
     "instructions": [
-      "Comece em pé, com os pés afastados na largura dos ombros e segurando uma barra sobre a parte superior das costas.",
-      "Abaixe o corpo até a posição de agachamento, flexionando os joelhos e levando o quadril para trás.",
-      "Ao chegar à parte inferior do agachamento, suba de forma explosiva, saltando do chão.",
-      "Durante o salto, estenda o quadril, os joelhos e os tornozelos, impulsionando-se com os dedos dos pés.",
-      "Aterrisse suavemente de volta na posição de agachamento e repita imediatamente o movimento pelo número desejado de repetições."
-    ]
+      "Posicione a barra de forma estável nas costas ou à frente dos ombros, conforme o exercício.",
+      "Afaste os pés na base indicada e contraia o abdômen.",
+      "Flexione quadris e joelhos para executar o movimento, mantendo as costas estáveis.",
+      "Empurre o chão com os pés e retorne à posição inicial."
+    ],
+    "description": "Exercício com barra que trabalha principalmente quadríceps e glúteos. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0054": {
-    "name": "afundo com barra",
+    "name": "avanço com barra",
     "instructions": [
-      "Comece em pé, com os pés afastados na largura dos ombros e uma barra apoiada na parte superior das costas.",
-      "Dê um passo à frente com o pé direito, mantendo o tronco ereto.",
-      "Abaixe o corpo flexionando o joelho direito até que a coxa fique paralela ao chão.",
-      "Empurre o chão com o calcanhar direito para retornar à posição inicial.",
-      "Repita com a perna esquerda, alternando as pernas pelo número desejado de repetições."
-    ]
+      "Posicione a barra de forma estável nas costas ou à frente dos ombros, conforme o exercício.",
+      "Afaste os pés na base indicada e contraia o abdômen.",
+      "Flexione quadris e joelhos para executar o movimento, mantendo as costas estáveis.",
+      "Empurre o chão com os pés e retorne à posição inicial."
+    ],
+    "description": "Exercício com barra que trabalha principalmente quadríceps e glúteos. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0055": {
-    "name": "supino pegada fechada deitado com barra",
+    "name": "supino deitado com barra e pegada fechada",
     "instructions": [
-      "Deite-se de costas em um banco, com os pés apoiados no chão e as costas pressionadas contra o banco.",
-      "Segure a barra com uma pegada fechada, com as mãos afastadas na largura dos ombros e as palmas voltadas para os pés.",
-      "Retire a barra do suporte e mantenha-a diretamente acima do peito, com os braços completamente estendidos.",
-      "Abaixe lentamente a barra em direção ao peito, mantendo os cotovelos próximos ao corpo.",
-      "Faça uma breve pausa quando a barra tocar o peito e, em seguida, empurre-a de volta à posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Posicione-se no banco ou em pé, conforme o exercício, e segure a barra com firmeza.",
+      "Mantenha o tronco estável e controle a posição dos cotovelos.",
+      "Empurre ou estenda a barra na direção indicada até completar o movimento.",
+      "Retorne lentamente à posição inicial e repita."
+    ],
+    "description": "Exercício com barra que trabalha principalmente tríceps e peitoral. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0056": {
-    "name": "extensão de tríceps deitado pegada fechada com barra",
+    "name": "extensão de tríceps deitado com barra e pegada fechada",
     "instructions": [
-      "Deite-se de costas em um banco, com os pés apoiados no chão e a cabeça na extremidade do banco.",
-      "Segure a barra com uma pegada fechada, com as mãos afastadas na largura dos ombros e as palmas voltadas para cima.",
-      "Estenda completamente os braços, elevando a barra acima do peito.",
-      "Mantendo os braços imóveis, abaixe lentamente a barra em direção à testa flexionando os cotovelos.",
-      "Faça uma breve pausa na parte inferior e, em seguida, estenda os braços para retornar à posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Posicione-se no banco ou em pé, conforme o exercício, e segure a barra com firmeza.",
+      "Mantenha o tronco estável e controle a posição dos cotovelos.",
+      "Empurre ou estenda a barra na direção indicada até completar o movimento.",
+      "Retorne lentamente à posição inicial e repita."
+    ],
+    "description": "Exercício com barra que trabalha principalmente tríceps e peitoral. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0057": {
-    "name": "extensão deitado com barra",
+    "name": "extensão de tríceps deitado com barra",
     "instructions": [
-      "Deite-se de costas em um banco, com os pés apoiados no chão e a cabeça na extremidade do banco.",
-      "Segure a barra com uma pegada pronada, com as mãos afastadas na largura dos ombros, e estenda os braços para cima, acima do peito.",
-      "Mantendo os braços imóveis, abaixe lentamente a barra em direção à testa flexionando os cotovelos.",
-      "Faça uma breve pausa e, em seguida, estenda os braços para retornar à posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Posicione-se no banco ou em pé, conforme o exercício, e segure a barra com firmeza.",
+      "Mantenha o tronco estável e controle a posição dos cotovelos.",
+      "Empurre ou estenda a barra na direção indicada até completar o movimento.",
+      "Retorne lentamente à posição inicial e repita."
+    ],
+    "description": "Exercício com barra que trabalha principalmente tríceps e peitoral. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0058": {
-    "name": "elevação de quadril deitado com barra",
+    "name": "elevação de quadril com barra",
     "instructions": [
-      "Deite-se de costas em um banco, com os pés apoiados no chão e os joelhos flexionados.",
-      "Segure a barra com uma pegada pronada e posicione-a sobre o quadril.",
-      "Contraindo os glúteos, eleve o quadril do banco até que o corpo forme uma linha reta dos joelhos aos ombros.",
-      "Faça uma breve pausa no ponto mais alto e, em seguida, abaixe lentamente o quadril de volta à posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Fique em pé com os pés na largura dos ombros e segure a barra conforme o exercício.",
+      "Flexione levemente os joelhos e leve o quadril para trás, mantendo as costas retas.",
+      "Acompanhe o movimento do quadril com a barra, sem arredondar as costas.",
+      "Retorne à posição inicial contraindo glúteos e posteriores das coxas."
+    ],
+    "description": "Exercício com barra que trabalha principalmente glúteos e músculos posteriores das coxas. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0059": {
     "name": "rosca scott deitado com barra",
     "instructions": [
-      "Sente-se em um banco Scott, com o peito apoiado no suporte e os braços estendidos sobre a borda, segurando uma barra com uma pegada supinada.",
-      "Mantendo os braços imóveis, expire e flexione os cotovelos para elevar a barra enquanto contrai os bíceps.",
-      "Continue elevando a barra até que os bíceps estejam totalmente contraídos e a barra esteja na altura dos ombros.",
-      "Mantenha a posição contraída por uma breve pausa enquanto contrai os bíceps.",
-      "Inspire e comece a abaixar lentamente a barra até a posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Fique em pé ou sente-se conforme o exercício e segure a barra com a pegada indicada.",
+      "Mantenha os braços superiores estáveis e os cotovelos próximos ao corpo ou apoiados.",
+      "Flexione os cotovelos para elevar a barra e contraia os bíceps no alto.",
+      "Abaixe a barra lentamente até a posição inicial e repita."
+    ],
+    "description": "Exercício com barra que trabalha principalmente bíceps e antebraços. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0060": {
-    "name": "tríceps testa deitado com barra",
+    "name": "tríceps testa com barra",
     "instructions": [
-      "Deite-se de costas em um banco, com os pés apoiados no chão e a cabeça na extremidade do banco.",
-      "Segure a barra com uma pegada pronada, com as mãos afastadas na largura dos ombros, e estenda os braços para cima, acima do peito.",
-      "Mantendo os braços imóveis, abaixe lentamente a barra em direção à testa flexionando os cotovelos.",
-      "Faça uma breve pausa quando a barra estiver logo acima da testa e, em seguida, estenda os braços para retornar à posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Posicione-se no banco ou em pé, conforme o exercício, e segure a barra com firmeza.",
+      "Mantenha o tronco estável e controle a posição dos cotovelos.",
+      "Empurre ou estenda a barra na direção indicada até completar o movimento.",
+      "Retorne lentamente à posição inicial e repita."
+    ],
+    "description": "Exercício com barra que trabalha principalmente tríceps e peitoral. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0061": {
     "name": "extensão de tríceps deitado com barra",
     "instructions": [
-      "Deite-se de costas em um banco, com os pés apoiados no chão e a cabeça na extremidade do banco.",
-      "Segure a barra com uma pegada pronada, com as mãos afastadas na largura dos ombros, e estenda os braços para cima, acima do peito.",
-      "Mantendo os braços imóveis, abaixe lentamente a barra em direção à testa flexionando os cotovelos.",
-      "Faça uma breve pausa na parte inferior e, em seguida, estenda os braços para retornar à posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Posicione-se no banco ou em pé, conforme o exercício, e segure a barra com firmeza.",
+      "Mantenha o tronco estável e controle a posição dos cotovelos.",
+      "Empurre ou estenda a barra na direção indicada até completar o movimento.",
+      "Retorne lentamente à posição inicial e repita."
+    ],
+    "description": "Exercício com barra que trabalha principalmente tríceps e peitoral. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0062": {
-    "name": "remada pegada fechada com barra"
+    "name": "remada curvada com barra e pegada fechada",
+    "description": "Exercício com barra que trabalha principalmente dorsais e parte superior das costas. Execute o movimento com controle e mantenha a postura estável durante toda a repetição.",
+    "instructions": [
+      "Segure a barra com a pegada indicada e mantenha o tronco firme.",
+      "Puxe a barra na direção do tronco, conduzindo os cotovelos no movimento.",
+      "Aproxime as escápulas no final da puxada, sem balançar o corpo.",
+      "Retorne a barra lentamente à posição inicial e repita."
+    ]
   },
   "0063": {
-    "name": "agachamento postura estreita com barra",
+    "name": "agachamento com barra e base fechada",
     "instructions": [
-      "Fique em pé com os pés afastados na largura dos ombros e os dedos levemente voltados para fora.",
-      "Segure a barra sobre a parte superior das costas, apoiando-a nos trapézios ou nos deltoides posteriores.",
-      "Contraia o abdômen e mantenha o peito elevado enquanto abaixa lentamente o corpo, flexionando os joelhos e levando o quadril para trás.",
-      "Continue abaixando até que as coxas fiquem paralelas ao chão ou um pouco abaixo.",
-      "Faça uma breve pausa e, em seguida, empurre o chão com os calcanhares para retornar à posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Posicione a barra de forma estável nas costas ou à frente dos ombros, conforme o exercício.",
+      "Afaste os pés na base indicada e contraia o abdômen.",
+      "Flexione quadris e joelhos para executar o movimento, mantendo as costas estáveis.",
+      "Empurre o chão com os pés e retorne à posição inicial."
+    ],
+    "description": "Exercício com barra que trabalha principalmente quadríceps e glúteos. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0064": {
     "name": "remada curvada unilateral com barra",
     "instructions": [
-      "Fique em pé com os pés afastados na largura dos ombros e os joelhos ligeiramente flexionados e segure uma barra com uma das mãos usando uma pegada pronada.",
-      "Incline o tronco para a frente a partir do quadril, mantendo as costas retas e a cabeça em posição neutra.",
-      "Puxe a barra para cima em direção ao peito, mantendo o cotovelo próximo ao corpo e aproximando as escápulas.",
-      "Abaixe a barra de volta à posição inicial de maneira controlada.",
-      "Repita pelo número desejado de repetições e depois passe para o outro braço."
-    ]
+      "Segure a barra com a pegada indicada e mantenha o tronco firme.",
+      "Puxe a barra na direção do tronco, conduzindo os cotovelos no movimento.",
+      "Aproxime as escápulas no final da puxada, sem balançar o corpo.",
+      "Retorne a barra lentamente à posição inicial e repita."
+    ],
+    "description": "Exercício com barra que trabalha principalmente dorsais e parte superior das costas. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0065": {
-    "name": "supino unilateral no chão com barra",
+    "name": "supino unilateral com barra no chão",
     "instructions": [
-      "Deite-se de costas no chão, com os joelhos flexionados e os pés apoiados no chão.",
-      "Segure a barra com uma mão, com a palma voltada para cima, e estenda o braço para cima, acima do peito.",
-      "Abaixe lentamente a barra em direção ao peito, mantendo o cotovelo próximo ao corpo.",
-      "Faça uma breve pausa na parte inferior e, em seguida, empurre a barra de volta à posição inicial.",
-      "Repita pelo número desejado de repetições e, em seguida, troque de braço."
-    ]
+      "Posicione-se no banco ou em pé, conforme o exercício, e segure a barra com firmeza.",
+      "Mantenha o tronco estável e controle a posição dos cotovelos.",
+      "Empurre ou estenda a barra na direção indicada até completar o movimento.",
+      "Retorne lentamente à posição inicial e repita."
+    ],
+    "description": "Exercício com barra que trabalha principalmente tríceps e peitoral. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0066": {
-    "name": "levantamento terra lateral unilateral com barra",
+    "name": "levantamento terra unilateral lateral com barra",
     "instructions": [
-      "Fique em pé com os pés afastados na largura dos ombros, segurando uma barra com uma das mãos em pegada pronada.",
-      "Mantenha as costas retas e o abdômen contraído.",
-      "Incline o tronco a partir do quadril e abaixe a barra em direção à parte externa da perna, mantendo o braço estendido e o peito elevado.",
-      "Abaixe a barra o máximo que conseguir sem comprometer a execução correta.",
-      "Faça uma breve pausa e, em seguida, retorne lentamente à posição inicial.",
-      "Repita pelo número desejado de repetições e depois troque de lado."
-    ]
+      "Fique em pé com os pés na largura dos ombros e segure a barra conforme o exercício.",
+      "Flexione levemente os joelhos e leve o quadril para trás, mantendo as costas retas.",
+      "Acompanhe o movimento do quadril com a barra, sem arredondar as costas.",
+      "Retorne à posição inicial contraindo glúteos e posteriores das coxas."
+    ],
+    "description": "Exercício com barra que trabalha principalmente glúteos e músculos posteriores das coxas. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0067": {
     "name": "arranco unilateral com barra",
     "instructions": [
-      "Fique em pé com os pés afastados na largura dos ombros e os dedos apontados levemente para fora.",
-      "Segure a barra com uma pegada pronada, com as mãos um pouco mais afastadas que a largura dos ombros.",
-      "Flexione os joelhos e abaixe o quadril até a posição de agachamento, mantendo as costas retas e o peito elevado.",
-      "Estenda explosivamente o quadril, os joelhos e os tornozelos, impulsionando a barra para cima.",
-      "Quando a barra alcançar a altura do peito, puxe-a para cima com o braço, mantendo-a próxima ao corpo.",
-      "Gire o cotovelo por baixo da barra e estenda totalmente o braço acima da cabeça, travando o cotovelo.",
-      "Abaixe a barra até a posição inicial de forma controlada.",
-      "Repita pelo número desejado de repetições e depois troque de braço."
-    ]
+      "Posicione a barra de forma estável nas costas ou à frente dos ombros, conforme o exercício.",
+      "Afaste os pés na base indicada e contraia o abdômen.",
+      "Flexione quadris e joelhos para executar o movimento, mantendo as costas estáveis.",
+      "Empurre o chão com os pés e retorne à posição inicial."
+    ],
+    "description": "Exercício com barra que trabalha principalmente ombros e musculatura estabilizadora. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0068": {
     "name": "agachamento unilateral com barra",
     "instructions": [
-      "Fique em pé com os pés afastados na largura dos ombros e segure uma barra sobre a parte superior das costas.",
-      "Eleve um pé do chão e estenda-o para a frente, mantendo-o paralelo ao chão.",
-      "Flexione a perna de apoio e abaixe o corpo como se fosse sentar em uma cadeira, mantendo o peito elevado e as costas retas.",
-      "Abaixe-se até que a coxa fique paralela ao chão e, em seguida, empurre o chão com o calcanhar para retornar à posição inicial.",
-      "Repita pelo número desejado de repetições, depois troque de perna e repita."
-    ]
+      "Posicione a barra de forma estável nas costas ou à frente dos ombros, conforme o exercício.",
+      "Afaste os pés na base indicada e contraia o abdômen.",
+      "Flexione quadris e joelhos para executar o movimento, mantendo as costas estáveis.",
+      "Empurre o chão com os pés e retorne à posição inicial."
+    ],
+    "description": "Exercício com barra que trabalha principalmente quadríceps e glúteos. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0069": {
     "name": "agachamento com barra acima da cabeça",
     "instructions": [
-      "Fique em pé com os pés afastados na largura dos ombros e os dedos levemente voltados para fora.",
-      "Segure a barra com uma pegada ampla, posicionando-a acima da cabeça com os braços totalmente estendidos.",
-      "Contraia o abdômen e abaixe o corpo até a posição de agachamento, mantendo o peito elevado e os joelhos alinhados na direção dos dedos dos pés.",
-      "Faça uma breve pausa na parte inferior e, em seguida, empurre o chão com os calcanhares para retornar à posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Posicione a barra de forma estável nas costas ou à frente dos ombros, conforme o exercício.",
+      "Afaste os pés na base indicada e contraia o abdômen.",
+      "Flexione quadris e joelhos para executar o movimento, mantendo as costas estáveis.",
+      "Empurre o chão com os pés e retorne à posição inicial."
+    ],
+    "description": "Exercício com barra que trabalha principalmente quadríceps e glúteos. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0070": {
     "name": "rosca scott com barra",
     "instructions": [
-      "Sente-se em um banco Scott, com os braços apoiados no suporte e o peito encostado no apoio.",
-      "Segure a barra com uma pegada supinada, ligeiramente mais afastada que a largura dos ombros.",
-      "Mantendo os braços imóveis, expire e flexione os cotovelos para elevar a barra em direção aos ombros.",
-      "Faça uma breve pausa no topo, contraindo os bíceps.",
-      "Inspire e abaixe lentamente a barra até a posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Fique em pé ou sente-se conforme o exercício e segure a barra com a pegada indicada.",
+      "Mantenha os braços superiores estáveis e os cotovelos próximos ao corpo ou apoiados.",
+      "Flexione os cotovelos para elevar a barra e contraia os bíceps no alto.",
+      "Abaixe a barra lentamente até a posição inicial e repita."
+    ],
+    "description": "Exercício com barra que trabalha principalmente bíceps e antebraços. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0071": {
-    "name": "abdominal com barra acima da cabeça",
+    "name": "abdominal com barra sobre o peito",
     "instructions": [
-      "Deite-se de costas sobre um tapete, com os joelhos dobrados e os pés apoiados no chão.",
-      "Segure a barra com pegada pronada, apoiando-a sobre o peito.",
-      "Contraindo o abdômen, eleve lentamente a parte superior do corpo do chão, curvando-se para frente até o tronco formar um ângulo de 45 graus.",
-      "Faça uma pausa no topo do movimento e, em seguida, abaixe lentamente a parte superior do corpo até a posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Posicione-se no chão, banco ou bola conforme o exercício e estabilize o corpo.",
+      "Contraia o abdômen antes de iniciar o movimento.",
+      "Execute a flexão, rotação ou extensão do tronco de forma controlada.",
+      "Retorne à posição inicial sem perder a contração abdominal."
+    ],
+    "description": "Exercício com barra que trabalha principalmente abdômen e músculos estabilizadores do tronco. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0072": {
-    "name": "rosca inclinada deitado com barra",
+    "name": "rosca inclinada pronada com barra",
     "instructions": [
-      "Ajuste um banco inclinado em um ângulo de 45 graus.",
-      "Deite-se de bruços no banco, com o peito e o abdômen apoiados nele.",
-      "Segure uma barra com uma pegada supinada, com as mãos afastadas na largura dos ombros.",
-      "Estenda completamente os braços, deixando a barra suspensa em direção ao chão.",
-      "Mantendo os braços imóveis, expire e flexione os cotovelos para elevar a barra enquanto contrai os bíceps.",
-      "Continue elevando a barra até que os bíceps estejam totalmente contraídos e a barra esteja na altura dos ombros.",
-      "Mantenha a posição contraída por uma breve pausa enquanto contrai os bíceps.",
-      "Inspire e comece a abaixar lentamente a barra até a posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Fique em pé ou sente-se conforme o exercício e segure a barra com a pegada indicada.",
+      "Mantenha os braços superiores estáveis e os cotovelos próximos ao corpo ou apoiados.",
+      "Flexione os cotovelos para elevar a barra e contraia os bíceps no alto.",
+      "Abaixe a barra lentamente até a posição inicial e repita."
+    ],
+    "description": "Exercício com barra que trabalha principalmente bíceps e antebraços. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0073": {
     "name": "pullover com barra",
     "instructions": [
-      "Deite-se de costas em um banco, com a cabeça em uma das extremidades e os pés no chão.",
-      "Segure uma barra com as mãos afastadas na largura dos ombros e estenda os braços acima do peito.",
-      "Mantendo os braços estendidos, abaixe a barra para trás da cabeça de maneira controlada até sentir um alongamento nos dorsais.",
-      "Faça uma breve pausa e, em seguida, eleve a barra de volta à posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Posicione-se no banco ou em pé, conforme o exercício, e segure a barra com firmeza.",
+      "Mantenha o tronco estável e controle a posição dos cotovelos.",
+      "Empurre ou estenda a barra na direção indicada até completar o movimento.",
+      "Retorne lentamente à posição inicial e repita."
+    ],
+    "description": "Exercício com barra que trabalha principalmente dorsais e parte superior das costas. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0074": {
-    "name": "levantamento terra parcial com barra",
+    "name": "levantamento terra parcial no rack com barra",
     "instructions": [
-      "Posicione uma barra em um suporte na altura dos joelhos.",
-      "Fique em pé com os pés afastados na largura dos ombros e os dedos levemente voltados para fora.",
-      "Flexione o quadril e os joelhos para se abaixar e segure a barra com uma pegada pronada, com as mãos afastadas na largura dos ombros.",
-      "Contraia o abdômen e eleve a barra estendendo o quadril e os joelhos, levando os ombros para trás e contraindo os glúteos no ponto mais alto.",
-      "Abaixe a barra de volta à posição inicial, flexionando o quadril e os joelhos.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Fique em pé com os pés na largura dos ombros e segure a barra conforme o exercício.",
+      "Flexione levemente os joelhos e leve o quadril para trás, mantendo as costas retas.",
+      "Acompanhe o movimento do quadril com a barra, sem arredondar as costas.",
+      "Retorne à posição inicial contraindo glúteos e posteriores das coxas."
+    ],
+    "description": "Exercício com barra que trabalha principalmente glúteos e músculos posteriores das coxas. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0075": {
-    "name": "elevação para deltoide posterior com barra",
+    "name": "elevação posterior de ombros com barra",
     "instructions": [
-      "Fique em pé com os pés afastados na largura dos ombros e segure uma barra com uma pegada pronada, com as palmas das mãos voltadas para baixo.",
-      "Flexione levemente os joelhos e incline o tronco para a frente a partir do quadril, mantendo as costas retas.",
-      "Eleve a barra para os lados, mantendo os braços retos, até ficarem paralelos ao chão.",
-      "Faça uma breve pausa no topo e, em seguida, abaixe lentamente a barra até a posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Segure a barra com a pegada indicada e mantenha o tronco firme.",
+      "Puxe a barra na direção do tronco, conduzindo os cotovelos no movimento.",
+      "Aproxime as escápulas no final da puxada, sem balançar o corpo.",
+      "Retorne a barra lentamente à posição inicial e repita."
+    ],
+    "description": "Exercício com barra que trabalha principalmente dorsais e parte superior das costas. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0076": {
-    "name": "remada para deltoide posterior com barra",
+    "name": "remada alta para deltoides posteriores com barra",
     "instructions": [
-      "Fique em pé com os pés afastados na largura dos ombros e os joelhos levemente flexionados.",
-      "Segure uma barra com uma pegada pronada, com as mãos um pouco mais afastadas que a largura dos ombros.",
-      "Incline o tronco para a frente a partir do quadril, mantendo as costas retas e o peito elevado.",
-      "Puxe a barra em direção ao peito, aproximando as escápulas.",
-      "Faça uma breve pausa no topo e, em seguida, abaixe lentamente a barra até a posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Segure a barra com a pegada indicada e mantenha o tronco firme.",
+      "Puxe a barra na direção do tronco, conduzindo os cotovelos no movimento.",
+      "Aproxime as escápulas no final da puxada, sem balançar o corpo.",
+      "Retorne a barra lentamente à posição inicial e repita."
+    ],
+    "description": "Exercício com barra que trabalha principalmente dorsais e parte superior das costas. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0077": {
-    "name": "afundo para trás com barra v. 2",
+    "name": "avanço reverso com barra versão 2",
     "instructions": [
-      "Fique em pé com os pés afastados na largura dos ombros e segure uma barra sobre a parte superior das costas.",
-      "Dê um passo para trás com o pé direito, apoiando a parte anterior do pé no chão.",
-      "Flexione os dois joelhos para abaixar o corpo até que a coxa esquerda fique paralela ao chão.",
-      "Empurre o chão com o calcanhar esquerdo para retornar à posição inicial.",
-      "Repita com a outra perna."
-    ]
+      "Posicione a barra de forma estável nas costas ou à frente dos ombros, conforme o exercício.",
+      "Afaste os pés na base indicada e contraia o abdômen.",
+      "Flexione quadris e joelhos para executar o movimento, mantendo as costas estáveis.",
+      "Empurre o chão com os pés e retorne à posição inicial."
+    ],
+    "description": "Exercício com barra que trabalha principalmente quadríceps e glúteos. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0078": {
-    "name": "afundo para trás com barra",
+    "name": "avanço reverso com barra",
     "instructions": [
-      "Comece em pé, com os pés afastados na largura dos ombros e uma barra apoiada na parte superior das costas.",
-      "Dê um passo para trás com o pé direito, apoiando a parte anterior do pé no chão.",
-      "Flexione os dois joelhos para abaixar o corpo até que a coxa esquerda fique paralela ao chão.",
-      "Empurre o chão com o calcanhar esquerdo para retornar à posição inicial.",
-      "Repita com a outra perna."
-    ]
+      "Posicione a barra de forma estável nas costas ou à frente dos ombros, conforme o exercício.",
+      "Afaste os pés na base indicada e contraia o abdômen.",
+      "Flexione quadris e joelhos para executar o movimento, mantendo as costas estáveis.",
+      "Empurre o chão com os pés e retorne à posição inicial."
+    ],
+    "description": "Exercício com barra que trabalha principalmente quadríceps e glúteos. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0079": {
-    "name": "rosca de punho invertida com barra v. 2",
+    "name": "flexão reversa de punhos com barra versão 2",
     "instructions": [
-      "Sente-se em um banco com os pés apoiados no chão e os joelhos flexionados.",
-      "Segure uma barra com pegada pronada, palmas voltadas para baixo e mãos afastadas na largura dos ombros.",
-      "Apoie os antebraços nas coxas, deixando os punhos para fora da borda.",
-      "Mantendo os antebraços imóveis, expire e estenda os punhos para cima o máximo possível.",
-      "Mantenha a posição contraída por uma breve pausa; depois, inspire e abaixe lentamente a barra até a posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Fique em pé ou sente-se conforme o exercício e segure a barra com a pegada indicada.",
+      "Mantenha os braços superiores estáveis e os cotovelos próximos ao corpo ou apoiados.",
+      "Flexione os cotovelos para elevar a barra e contraia os bíceps no alto.",
+      "Abaixe a barra lentamente até a posição inicial e repita."
+    ],
+    "description": "Exercício com barra que trabalha principalmente ombros e musculatura estabilizadora. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0080": {
     "name": "rosca inversa com barra",
     "instructions": [
-      "Fique em pé, com o corpo ereto e os pés afastados na largura dos ombros, e segure uma barra com uma pegada pronada, com as palmas voltadas para baixo.",
-      "Mantenha os braços imóveis e expire enquanto flexiona os cotovelos para elevar a barra, contraindo os bíceps.",
-      "Continue elevando a barra até que os bíceps estejam totalmente contraídos e a barra esteja na altura dos ombros.",
-      "Mantenha a posição contraída por uma breve pausa enquanto contrai os bíceps.",
-      "Inspire enquanto abaixa lentamente a barra até a posição inicial, mantendo os braços imóveis.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Fique em pé ou sente-se conforme o exercício e segure a barra com a pegada indicada.",
+      "Mantenha os braços superiores estáveis e os cotovelos próximos ao corpo ou apoiados.",
+      "Flexione os cotovelos para elevar a barra e contraia os bíceps no alto.",
+      "Abaixe a barra lentamente até a posição inicial e repita."
+    ],
+    "description": "Exercício com barra que trabalha principalmente bíceps e antebraços. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0081": {
     "name": "rosca scott inversa com barra",
     "instructions": [
-      "Sente-se em um banco Scott, com o peito apoiado no suporte e os braços estendidos para baixo, segurando uma barra com uma pegada pronada.",
-      "Mantendo os braços imóveis, expire e flexione os cotovelos para elevar a barra enquanto contrai os bíceps.",
-      "Continue elevando a barra até que os bíceps estejam totalmente contraídos e a barra esteja na altura dos ombros.",
-      "Mantenha a posição contraída por uma breve pausa enquanto contrai os bíceps.",
-      "Inspire e abaixe lentamente a barra até a posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Fique em pé ou sente-se conforme o exercício e segure a barra com a pegada indicada.",
+      "Mantenha os braços superiores estáveis e os cotovelos próximos ao corpo ou apoiados.",
+      "Flexione os cotovelos para elevar a barra e contraia os bíceps no alto.",
+      "Abaixe a barra lentamente até a posição inicial e repita."
+    ],
+    "description": "Exercício com barra que trabalha principalmente bíceps e antebraços. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0082": {
-    "name": "rosca de punho invertida com barra",
+    "name": "flexão reversa de punhos com barra",
     "instructions": [
-      "Sente-se em um banco com os pés apoiados no chão e segure uma barra com pegada pronada, com as palmas voltadas para baixo.",
-      "Apoie os antebraços nas coxas, deixando os punhos para fora da borda.",
-      "Estenda lentamente os punhos para cima, aproximando a barra do corpo.",
-      "Faça uma breve pausa no topo; depois, abaixe lentamente a barra até a posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Fique em pé ou sente-se conforme o exercício e segure a barra com a pegada indicada.",
+      "Mantenha os braços superiores estáveis e os cotovelos próximos ao corpo ou apoiados.",
+      "Flexione os cotovelos para elevar a barra e contraia os bíceps no alto.",
+      "Abaixe a barra lentamente até a posição inicial e repita."
+    ],
+    "description": "Exercício com barra que trabalha principalmente ombros e musculatura estabilizadora. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0083": {
-    "name": "rollout no banco com barra",
+    "name": "abdominal rollout com barra apoiada no banco",
     "instructions": [
-      "Comece ajoelhado no chão, com a barra apoiada em um banco à sua frente.",
-      "Segure a barra com pegada pronada, um pouco mais aberta que a largura dos ombros.",
-      "Mantendo o abdômen contraído e as costas retas, role a barra lentamente para frente, estendendo os braços à sua frente.",
-      "Continue rolando a barra para frente até o corpo ficar totalmente estendido e os braços acima da cabeça.",
-      "Faça uma pausa na posição totalmente estendida e, em seguida, role a barra lentamente de volta em direção ao corpo, retornando à posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Posicione-se no chão, banco ou bola conforme o exercício e estabilize o corpo.",
+      "Contraia o abdômen antes de iniciar o movimento.",
+      "Execute a flexão, rotação ou extensão do tronco de forma controlada.",
+      "Retorne à posição inicial sem perder a contração abdominal."
+    ],
+    "description": "Exercício com barra que trabalha principalmente abdômen e músculos estabilizadores do tronco. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0084": {
-    "name": "rollout com barra",
+    "name": "abdominal rollout com barra",
     "instructions": [
-      "Ajoelhe-se no chão e segure a barra com as duas mãos, afastadas na largura dos ombros.",
-      "Role a barra para frente, estendendo os braços e mantendo o abdômen contraído.",
-      "Continue rolando para frente até o corpo ficar totalmente estendido e os braços acima da cabeça.",
-      "Faça uma pausa e, em seguida, role a barra lentamente de volta em direção aos joelhos, mantendo o controle.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Posicione-se no chão, banco ou bola conforme o exercício e estabilize o corpo.",
+      "Contraia o abdômen antes de iniciar o movimento.",
+      "Execute a flexão, rotação ou extensão do tronco de forma controlada.",
+      "Retorne à posição inicial sem perder a contração abdominal."
+    ],
+    "description": "Exercício com barra que trabalha principalmente abdômen e músculos estabilizadores do tronco. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0085": {
     "name": "levantamento terra romeno com barra",
     "instructions": [
-      "Fique em pé com os pés afastados na largura dos ombros e os dedos apontados para a frente.",
-      "Segure a barra com uma pegada pronada, com as mãos um pouco mais afastadas que a largura dos ombros.",
-      "Incline o tronco a partir do quadril, mantendo as costas retas e os joelhos levemente flexionados.",
-      "Abaixe a barra em direção ao chão, mantendo-a próxima ao corpo.",
-      "Sinta o alongamento dos músculos posteriores das coxas enquanto abaixa a barra.",
-      "Ao sentir o alongamento nos músculos posteriores das coxas, leve o quadril para a frente e fique totalmente em pé.",
-      "Contraia os glúteos no ponto mais alto do movimento.",
-      "Abaixe a barra de volta à posição inicial e repita pelo número desejado de repetições."
-    ]
+      "Fique em pé com os pés na largura dos ombros e segure a barra conforme o exercício.",
+      "Flexione levemente os joelhos e leve o quadril para trás, mantendo as costas retas.",
+      "Acompanhe o movimento do quadril com a barra, sem arredondar as costas.",
+      "Retorne à posição inicial contraindo glúteos e posteriores das coxas."
+    ],
+    "description": "Exercício com barra que trabalha principalmente glúteos e músculos posteriores das coxas. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0086": {
-    "name": "desenvolvimento militar sentado atrás da cabeça com barra",
+    "name": "desenvolvimento militar sentado por trás da cabeça com barra",
     "instructions": [
-      "Sente-se em um banco com as costas retas e os pés apoiados no chão.",
-      "Segure a barra com uma pegada pronada, um pouco mais aberta que a largura dos ombros.",
-      "Retire a barra do suporte e abaixe-a até a altura dos ombros, atrás da cabeça.",
-      "Empurre a barra para cima até os braços ficarem totalmente estendidos.",
-      "Abaixe a barra até a posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Posicione-se no banco ou em pé, conforme o exercício, e segure a barra com firmeza.",
+      "Mantenha o tronco estável e controle a posição dos cotovelos.",
+      "Empurre ou estenda a barra na direção indicada até completar o movimento.",
+      "Retorne lentamente à posição inicial e repita."
+    ],
+    "description": "Exercício com barra que trabalha principalmente tríceps e peitoral. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0087": {
-    "name": "desenvolvimento Bradford sentado com balanço com barra",
+    "name": "desenvolvimento bradford sentado com barra",
     "instructions": [
-      "Sente-se em um banco com as costas retas e os pés apoiados no chão.",
-      "Segure a barra com uma pegada pronada, um pouco mais aberta que a largura dos ombros.",
-      "Eleve a barra até a altura dos ombros, mantendo os cotovelos levemente flexionados e apontados para a frente.",
-      "Empurre a barra acima da cabeça, estendendo totalmente os braços.",
-      "Abaixe a barra até a altura dos ombros e repita pelo número desejado de repetições."
-    ]
+      "Posicione-se no banco ou em pé, conforme o exercício, e segure a barra com firmeza.",
+      "Mantenha o tronco estável e controle a posição dos cotovelos.",
+      "Empurre ou estenda a barra na direção indicada até completar o movimento.",
+      "Retorne lentamente à posição inicial e repita."
+    ],
+    "description": "Exercício com barra que trabalha principalmente ombros e musculatura estabilizadora. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0088": {
-    "name": "elevação de panturrilha sentado com barra",
+    "name": "elevação de panturrilhas sentado com barra",
     "instructions": [
-      "Sente-se em um banco com os pés totalmente apoiados no chão e uma barra sobre as coxas.",
-      "Coloque a parte anterior dos pés sobre uma plataforma elevada, como um bloco ou degrau.",
-      "Posicione a barra sobre as coxas e segure-a firmemente com as mãos.",
-      "Mantendo as costas retas e o abdômen contraído, eleve os calcanhares do chão estendendo os tornozelos.",
-      "Faça uma breve pausa no alto e depois abaixe lentamente os calcanhares até a posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Posicione a barra de forma estável nas costas ou à frente dos ombros, conforme o exercício.",
+      "Afaste os pés na base indicada e contraia o abdômen.",
+      "Flexione quadris e joelhos para executar o movimento, mantendo as costas estáveis.",
+      "Empurre o chão com os pés e retorne à posição inicial."
+    ],
+    "description": "Exercício com barra que trabalha principalmente ombros e musculatura estabilizadora. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0089": {
-    "name": "rosca concentrada sentado pegada fechada com barra",
+    "name": "rosca concentrada fechada sentado com barra",
     "instructions": [
-      "Sente-se em um banco com os pés apoiados no chão e segure uma barra com uma pegada supinada, com as mãos afastadas na largura dos ombros.",
-      "Apoie os braços na parte interna das coxas, logo acima dos joelhos, e deixe a barra suspensa à frente do corpo.",
-      "Mantendo os braços imóveis, expire e flexione os cotovelos para elevar a barra em direção aos ombros, contraindo os bíceps.",
-      "Mantenha a posição contraída por uma breve pausa e, em seguida, inspire e abaixe lentamente a barra até a posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Fique em pé ou sente-se conforme o exercício e segure a barra com a pegada indicada.",
+      "Mantenha os braços superiores estáveis e os cotovelos próximos ao corpo ou apoiados.",
+      "Flexione os cotovelos para elevar a barra e contraia os bíceps no alto.",
+      "Abaixe a barra lentamente até a posição inicial e repita."
+    ],
+    "description": "Exercício com barra que trabalha principalmente bíceps e antebraços. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0090": {
-    "name": "good morning sentado com barra",
+    "name": "bom dia sentado com barra",
     "instructions": [
-      "Sente-se em um banco com os pés apoiados no chão e uma barra apoiada na parte superior das costas.",
-      "Mantenha as costas retas e o peito elevado.",
-      "Incline lentamente o tronco para a frente a partir do quadril, abaixando-o em direção ao chão.",
-      "Faça uma breve pausa na parte inferior e, em seguida, empurre o chão com os calcanhares para retornar à posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Fique em pé com os pés na largura dos ombros e segure a barra conforme o exercício.",
+      "Flexione levemente os joelhos e leve o quadril para trás, mantendo as costas retas.",
+      "Acompanhe o movimento do quadril com a barra, sem arredondar as costas.",
+      "Retorne à posição inicial contraindo glúteos e posteriores das coxas."
+    ],
+    "description": "Exercício com barra que trabalha principalmente glúteos e músculos posteriores das coxas. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0091": {
     "name": "desenvolvimento sentado com barra",
     "instructions": [
-      "Sente-se em um banco com as costas retas e os pés apoiados no chão.",
-      "Segure a barra com uma pegada pronada, um pouco mais aberta que a largura dos ombros.",
-      "Retire a barra do suporte e leve-a até a altura dos ombros, com os cotovelos flexionados e as palmas das mãos voltadas para a frente.",
-      "Empurre a barra acima da cabeça, estendendo totalmente os braços.",
-      "Faça uma breve pausa no topo e, em seguida, abaixe lentamente a barra até a altura dos ombros.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Posicione-se no banco ou em pé, conforme o exercício, e segure a barra com firmeza.",
+      "Mantenha o tronco estável e controle a posição dos cotovelos.",
+      "Empurre ou estenda a barra na direção indicada até completar o movimento.",
+      "Retorne lentamente à posição inicial e repita."
+    ],
+    "description": "Exercício com barra que trabalha principalmente ombros e musculatura estabilizadora. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0092": {
     "name": "extensão de tríceps sentado acima da cabeça com barra",
     "instructions": [
-      "Sente-se em um banco com as costas retas e os pés apoiados no chão.",
-      "Segure uma barra com uma pegada pronada, com as mãos afastadas na largura dos ombros, e eleve-a acima da cabeça.",
-      "Abaixe a barra atrás da cabeça flexionando os cotovelos, mantendo os braços próximos à cabeça.",
-      "Faça uma breve pausa e, em seguida, estenda os braços para elevar a barra de volta à posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Posicione-se no banco ou em pé, conforme o exercício, e segure a barra com firmeza.",
+      "Mantenha o tronco estável e controle a posição dos cotovelos.",
+      "Empurre ou estenda a barra na direção indicada até completar o movimento.",
+      "Retorne lentamente à posição inicial e repita."
+    ],
+    "description": "Exercício com barra que trabalha principalmente tríceps e peitoral. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0093": {
-    "name": "rotação sentado com barra (na bola de estabilidade)"
+    "name": "rotação de tronco sentado na bola suíça com barra",
+    "description": "Exercício com barra que trabalha principalmente abdômen e músculos estabilizadores do tronco. Execute o movimento com controle e mantenha a postura estável durante toda a repetição.",
+    "instructions": [
+      "Posicione-se no chão, banco ou bola conforme o exercício e estabilize o corpo.",
+      "Contraia o abdômen antes de iniciar o movimento.",
+      "Execute a flexão, rotação ou extensão do tronco de forma controlada.",
+      "Retorne à posição inicial sem perder a contração abdominal."
+    ]
   },
   "0094": {
     "name": "rotação de tronco sentado com barra",
     "instructions": [
-      "Sente-se em um banco reto, com os pés apoiados no chão e os joelhos dobrados.",
-      "Segure a barra com as duas mãos à frente do peito, mantendo os cotovelos levemente dobrados.",
-      "Contraia o abdômen e gire lentamente o tronco para um dos lados, mantendo as costas retas.",
-      "Faça uma pausa no fim do giro e, em seguida, gire lentamente de volta à posição inicial.",
-      "Repita o giro para o outro lado.",
-      "Continue alternando os lados pelo número desejado de repetições."
-    ]
+      "Posicione-se no chão, banco ou bola conforme o exercício e estabilize o corpo.",
+      "Contraia o abdômen antes de iniciar o movimento.",
+      "Execute a flexão, rotação ou extensão do tronco de forma controlada.",
+      "Retorne à posição inicial sem perder a contração abdominal."
+    ],
+    "description": "Exercício com barra que trabalha principalmente abdômen e músculos estabilizadores do tronco. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0095": {
     "name": "encolhimento de ombros com barra",
     "instructions": [
-      "Fique em pé com os pés afastados na largura dos ombros e segure uma barra à sua frente com uma pegada pronada.",
-      "Mantenha os braços estendidos e as costas retas durante todo o exercício.",
-      "Eleve os ombros em direção às orelhas o máximo possível, contraindo os trapézios no alto.",
-      "Mantenha por um instante e, em seguida, abaixe lentamente os ombros de volta à posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Posicione-se no banco ou em pé, conforme o exercício, e segure a barra com firmeza.",
+      "Mantenha o tronco estável e controle a posição dos cotovelos.",
+      "Empurre ou estenda a barra na direção indicada até completar o movimento.",
+      "Retorne lentamente à posição inicial e repita."
+    ],
+    "description": "Exercício com barra que trabalha principalmente ombros e musculatura estabilizadora. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0096": {
-    "name": "flexão lateral de tronco com barra v. 2",
+    "name": "flexão lateral do tronco com barra versão 2",
     "instructions": [
-      "Fique de pé com os pés afastados na largura dos ombros e segure a barra com as duas mãos, palmas voltadas para baixo.",
-      "Mantenha as costas retas e o abdômen contraído durante todo o exercício.",
-      "Incline lentamente o tronco para o lado direito, abaixando a barra em direção ao joelho direito.",
-      "Faça uma pausa e, em seguida, retorne à posição inicial.",
-      "Repita o movimento do lado esquerdo.",
-      "Continue alternando os lados pelo número desejado de repetições."
-    ]
+      "Posicione-se no chão, banco ou bola conforme o exercício e estabilize o corpo.",
+      "Contraia o abdômen antes de iniciar o movimento.",
+      "Execute a flexão, rotação ou extensão do tronco de forma controlada.",
+      "Retorne à posição inicial sem perder a contração abdominal."
+    ],
+    "description": "Exercício com barra que trabalha principalmente abdômen e músculos estabilizadores do tronco. Execute o movimento com controle e mantenha a postura estável durante toda a repetição."
   },
   "0097": {
     "name": "afundo estático lateral com barra v. 2",
@@ -21782,12 +21889,13 @@
   "0289": {
     "name": "supino reto com halteres",
     "instructions": [
-      "Deite-se de costas em um banco, com os pés apoiados no chão e as costas pressionadas contra o banco.",
-      "Segure um halter em cada mão, com as palmas voltadas para frente e os braços estendidos acima do peito.",
-      "Abaixe os halteres lentamente até as laterais do peito, mantendo os cotovelos em um ângulo de 90 graus.",
-      "Faça uma pausa e, em seguida, empurre os halteres de volta à posição inicial, estendendo totalmente os braços.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Deite-se no banco reto com os pés apoiados no chão.",
+      "Segure um halter em cada mão, acima do peito, com as palmas voltadas para a frente.",
+      "Abaixe os halteres até as laterais do peito, mantendo os cotovelos alinhados.",
+      "Empurre os halteres para cima até estender os braços.",
+      "Retorne lentamente à posição inicial e repita."
+    ],
+    "description": "Movimento de empurrar com halteres em um banco reto, permitindo amplitude independente para cada braço. Trabalha o peitoral, os tríceps e os ombros."
   },
   "0290": {
     "name": "desenvolvimento sentado no banco com halteres",
@@ -22048,15 +22156,16 @@
     ]
   },
   "0314": {
-    "name": "Supino inclinado com halteres",
+    "name": "supino inclinado com halteres",
     "instructions": [
-      "Ajuste um banco inclinado em um ângulo de 45 graus.",
-      "Sente-se no banco com os pés apoiados no chão e as costas firmemente pressionadas contra o banco.",
-      "Segure um halter em cada mão, com as palmas voltadas para frente, e eleve-os até a altura dos ombros.",
-      "Abaixe lentamente os halteres até as laterais do peito, mantendo os cotovelos em um ângulo de 90 graus.",
-      "Empurre os halteres de volta à posição inicial, estendendo totalmente os braços.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Ajuste o banco em uma inclinação próxima de 30 a 45 graus.",
+      "Sente-se e apoie as costas no encosto, com os pés no chão.",
+      "Leve os halteres à altura do peito, com as palmas voltadas para a frente.",
+      "Abaixe os halteres ao lado do peito, mantendo os cotovelos sob controle.",
+      "Empurre os halteres para cima até estender os braços.",
+      "Desça lentamente e repita o movimento."
+    ],
+    "description": "Exercício de empurrar com halteres em um banco inclinado. Dá ênfase à parte superior do peitoral e também trabalha ombros e tríceps."
   },
   "0315": {
     "name": "Rosca bíceps inclinada com halteres",
@@ -24659,12 +24768,13 @@
   "0598": {
     "name": "adução de quadril sentado na máquina",
     "instructions": [
-      "Ajuste a altura do assento e posicione-se na máquina com as costas apoiadas no encosto.",
-      "Coloque os pés nos apoios e segure as alças para manter a estabilidade.",
-      "Contraia os músculos adutores e aproxime lentamente as pernas, contraindo a parte interna das coxas.",
-      "Faça uma breve pausa no ponto de máxima contração e, em seguida, retorne lentamente à posição inicial.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Ajuste a máquina e sente-se com as costas apoiadas no encosto.",
+      "Posicione a parte interna dos joelhos contra os apoios.",
+      "Segure as alças para manter o tronco estável.",
+      "Aproxime as pernas até os apoios se encontrarem, sem impulso.",
+      "Retorne lentamente à posição inicial e repita."
+    ],
+    "description": "Movimento de aproximar as pernas contra a resistência dos apoios da máquina. Trabalha principalmente os músculos adutores da parte interna das coxas."
   },
   "0599": {
     "name": "cadeira flexora (máquina)",
@@ -25908,15 +26018,16 @@
     ]
   },
   "0766": {
-    "name": "desenvolvimento de ombro na máquina Smith",
+    "name": "desenvolvimento de ombros na máquina smith",
     "instructions": [
-      "Ajuste a altura do assento e posicione-se na máquina Smith com os pés afastados na largura dos ombros.",
-      "Segure a barra com uma pegada pronada, mantendo as mãos um pouco além da largura dos ombros.",
-      "Retire a barra do suporte e posicione-a na altura dos ombros, com os cotovelos flexionados e as palmas voltadas para a frente.",
-      "Empurre a barra para cima até estender completamente os braços acima da cabeça.",
-      "Faça uma breve pausa no topo e, em seguida, abaixe lentamente a barra até a altura dos ombros.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Ajuste o banco e posicione-se sob a barra da máquina Smith.",
+      "Segure a barra um pouco além da largura dos ombros.",
+      "Destrave a barra e mantenha-a na altura dos ombros.",
+      "Empurre a barra para cima até estender os braços.",
+      "Abaixe a barra lentamente até a altura dos ombros.",
+      "Repita mantendo o tronco estável."
+    ],
+    "description": "Movimento de empurrar a barra da máquina Smith acima da cabeça. Trabalha principalmente os deltoides, com participação dos tríceps."
   },
   "0767": {
     "name": "encolhimento de ombros na máquina Smith",
@@ -26346,14 +26457,15 @@
     "name": "caminhada (joelhos altos)"
   },
   "0830": {
-    "name": "mergulho no banco com peso",
+    "name": "mergulho no banco com carga",
     "instructions": [
-      "Sente-se em um banco e segure a borda com as mãos, mantendo os dedos apontados para a frente.",
-      "Deslize os glúteos para fora do banco, sustentando o peso com as mãos.",
-      "Abaixe o corpo flexionando os cotovelos até que os braços fiquem paralelos ao chão.",
-      "Empurre o corpo para cima até a posição inicial, estendendo os braços.",
-      "Repita pelo número desejado de repetições."
-    ]
+      "Sente-se na borda do banco e apoie as mãos ao lado do quadril.",
+      "Deslize o quadril para fora do banco, mantendo o apoio nas mãos.",
+      "Flexione os cotovelos e abaixe o corpo de forma controlada.",
+      "Empurre o banco para estender os braços e retornar ao alto.",
+      "Repita sem afastar o corpo do banco."
+    ],
+    "description": "Variação do mergulho no banco com carga adicional apoiada sobre o quadril. Trabalha principalmente os tríceps, com participação do peitoral e dos ombros."
   },
   "0831": {
     "name": "abdominal com peso (joelhos flexionados)"
