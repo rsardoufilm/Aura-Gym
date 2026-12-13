@@ -8,7 +8,7 @@
 // The choice is a Look setting like Theme and Accent color, so it syncs with the profile:
 // S.seasonal = { halloween: 'auto' | 'on' | 'off', halloweenColors: true, halloweenWorkout: false,
 //               christmas: 'auto', christmasColors: false, christmasWorkout: true }.
-// Absent reads as Auto, without the colours, and with the workout screen decorated.
+// Absent reads as Off: seasonal decorations must be deliberately enabled in Settings.
 // What happens once a day (the pumpkin's surprise) is per device, in localStorage below.
 
 /* One entry per theme. `from` and `to` are [month, day], 1-based and inclusive, in local time:
@@ -52,10 +52,10 @@ export function inSeason(theme, now = new Date()) {
   return a <= b ? x >= a && x <= b : x >= a || x <= b
 }
 
-/** 'auto', 'on' or 'off'; anything else (absent, a value from a newer client) reads as Auto. */
+/** 'auto', 'on' or 'off'; anything absent or unknown reads as Off until explicitly enabled. */
 export function seasonChoice(S, id) {
   const v = S?.seasonal?.[id]
-  return CHOICES.includes(v) ? v : 'auto'
+  return CHOICES.includes(v) ? v : 'off'
 }
 
 /** Whether the theme shows now: On always, Off never, Auto inside its window. */
@@ -88,19 +88,11 @@ export function seasonInWorkout(S, now = new Date()) {
    that is not there (a private window, blocked site data) answers false, so nothing repeats. */
 const pad = n => String(n).padStart(2, '0')
 const dayOf = now => `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`
-export function onceToday(key, now = new Date()) {
-  try {
-    const k = 'og_season_' + key, today = dayOf(now)
-    if (localStorage.getItem(k) === today) return false
-    localStorage.setItem(k, today)
-    return true
-  } catch (e) { return false }
+const DONE_KEY = 'gym_seasonal_once'
+export function doneToday(what, now = new Date()) {
+  try { return localStorage.getItem(DONE_KEY + ':' + what) === dayOf(now) } catch { return true }
 }
-/** Whether onceToday(key) already fired today, without using it up. */
-export function doneToday(key, now = new Date()) {
-  try { return localStorage.getItem('og_season_' + key) === dayOf(now) } catch (e) { return true }
-}
-
-export const reducedMotion = () => {
-  try { return !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches } catch (e) { return false }
+export function onceToday(what, now = new Date()) {
+  if (doneToday(what, now)) return false
+  try { localStorage.setItem(DONE_KEY + ':' + what, dayOf(now)); return true } catch { return false }
 }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -9,7 +9,7 @@
   // i18n-core RTL_LANGS is the runtime source of truth — keep this list in sync.
   try {
     var s = JSON.parse(localStorage.getItem('gym_state_v1') || '{}');
-    var l = s.lang || ((navigator.language || '').slice(0, 2) === 'ar' ? 'ar' : 'en');
+    var l = s.lang || 'pt-BR';
     document.documentElement.lang = l;
     document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
   } catch (e) {}
@@ -17,13 +17,11 @@
   // 16.3) kills the module graph before any of the app runs, and the logo lifted forever. Here,
   // outside the bundle and in plain old syntax, so it still runs then: a script that fails to
   // load or parse, or no app after 10 s, puts the reason and a Reload button where the logo was.
-  // English only, as the packs are in the bundle that did not load. lib/boot.js removes #boot
-  // (message included) once the app draws, so a slow start that gets there still gets there.
+  // Portuguese fallback copy is used because the app's default locale is pt-BR.
   (function () {
     var shown = false, last = '';
     function fail(title, detail) {
       var b = document.getElementById('boot');
-      // Too early for the boot screen (a script in <head>): say it once the page is there.
       if (!b && document.readyState === 'loading') return document.addEventListener('DOMContentLoaded', function () { fail(title, detail); });
       if (shown || !b || b.getAttribute('data-leaving')) return;
       shown = true;
@@ -35,21 +33,21 @@
       var box = document.createElement('div'), h = document.createElement('p'), p = document.createElement('p');
       h.className = 'h';
       h.textContent = title;
-      p.textContent = 'Reloading often helps. If it keeps happening, please send us this:';
+      p.textContent = 'Recarregar costuma ajudar. Se continuar acontecendo, envie esta informação:';
       var c = document.createElement('code');
-      c.textContent = (detail || 'No error, it just never finished loading.') + ' (' + navigator.userAgent + ')';
+      c.textContent = (detail || 'A inicialização não terminou.') + ' (' + navigator.userAgent + ')';
       var r = document.createElement('button');
       r.type = 'button';
-      r.textContent = 'Reload';
+      r.textContent = 'Recarregar';
       r.onclick = function () { location.reload(); };
       box.appendChild(h); box.appendChild(p); box.appendChild(c); box.appendChild(r);
       b.appendChild(box);
     }
     window.addEventListener('error', function (e) {
       var t = e && e.target;
-      if (t && t.tagName === 'SCRIPT') return fail('Aura Gym não conseguiu iniciar neste navegador.', 'Could not load ' + (t.src || 'a script'));
+      if (t && t.tagName === 'SCRIPT') return fail('Aura Gym não conseguiu iniciar neste navegador.', 'Não foi possível carregar ' + (t.src || 'um script'));
       if (!e || !e.message) return;
-      last = e.message + (e.filename ? ' at ' + e.filename.split('/').pop() + ':' + e.lineno : '');
+      last = e.message + (e.filename ? ' em ' + e.filename.split('/').pop() + ':' + e.lineno : '');
       if (/SyntaxError|Unexpected|Invalid regular expression/i.test(e.message)) fail('Aura Gym não conseguiu iniciar neste navegador.', last);
     }, true);
     window.addEventListener('unhandledrejection', function (e) {
@@ -63,62 +61,34 @@
 </script>
 <title>Aura Gym</title>
 <meta name="description" content="Aura Gym — Treine com inteligência e acompanhe sua evolução.">
-<meta name="theme-color" content="#0c0e12">
+<meta name="theme-color" content="#0a84ff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Aura Gym">
-<!-- use-credentials: browsers fetch the manifest without cookies, even same-origin; behind an auth
-     proxy (Authelia, Cloudflare Access, Teleport…) that fetch is a login redirect and the Home Screen
-     icon comes out generic. iOS 26 reads the icon from the manifest, so this is where it shows. -->
 <link rel="manifest" href="manifest.json" crossorigin="use-credentials">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" type="image/png" href="icon-180.png">
+<link rel="apple-touch-icon" href="aura_gym_logo_circular_512.png">
+<link rel="icon" type="image/png" sizes="512x512" href="aura_gym_logo_circular_512.png">
 </head>
 <body>
-<!-- The boot screen: painted with the HTML, before any script runs, so the gap between the
-     native splash and the first real screen is the logo loading its plates instead of a black
-     page. Same dark background and blue accent as the Aura Gym visual identity. lib/boot.js takes it away the moment the
-     app can draw, so it never adds a wait. -->
 <style>
   #boot{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:#0c0e12;transition:opacity .22s ease-out}
   #boot.out{opacity:0;pointer-events:none}
-  #boot svg{width:112px;height:auto;overflow:visible}
-  #boot rect,#boot ellipse{transform-box:fill-box;transform-origin:center}
-  #boot .bar{animation:boot-bar .32s cubic-bezier(.3,.7,.4,1) both}
-  #boot .pl{animation:boot-plate .28s cubic-bezier(.3,.7,.4,1.3) both}
-  #boot .pr{animation:boot-plate-r .28s cubic-bezier(.3,.7,.4,1.3) both}
-  #boot .in{animation-delay:.22s}
-  #boot .outer{animation-delay:.36s}
-  #boot .db{animation:boot-rep 1.25s ease-in-out .75s infinite}
-  #boot ellipse{fill:#0a84ff;opacity:.12;animation:boot-shadow 1.25s ease-in-out .75s infinite}
-  @keyframes boot-bar{from{transform:scaleX(0)}}
-  @keyframes boot-plate{from{transform:translateX(-40px);opacity:0}}
-  @keyframes boot-plate-r{from{transform:translateX(40px);opacity:0}}
-  @keyframes boot-rep{50%{transform:translateY(-26px)}}
-  @keyframes boot-shadow{50%{transform:scaleX(.72);opacity:.05}}
+  #boot .brand-logo{display:block;width:min(62vw,220px);height:auto;max-height:32vh;object-fit:contain;filter:drop-shadow(0 8px 28px rgba(10,132,255,.22))}
+  #boot .brand-fallback{font:700 24px/1.1 -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;letter-spacing:.04em;color:#f4f7fc}
+  @media (prefers-reduced-motion:no-preference){#boot .brand-logo{animation:brand-arrive .32s cubic-bezier(.2,.8,.2,1) both}}
+  @keyframes brand-arrive{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
   #boot.fail{place-items:center;padding:24px}
   #boot.fail div{max-width:340px;font:15px/1.4 -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;color:#e6e8ec;text-align:center}
   #boot.fail .h{font-size:19px;font-weight:600;margin:0 0 8px}
   #boot.fail code{display:block;margin:14px 0 18px;padding:10px;border-radius:10px;background:#1a1d24;color:#a9b0bc;font-size:12px;text-align:left;word-break:break-word;-webkit-user-select:text;user-select:text}
-  #boot.fail button{font:inherit;font-weight:600;color:#0c0e12;background:#0a84ff;border:0;border-radius:12px;min-height:44px;padding:0 28px}
-  @media (prefers-reduced-motion:reduce){
-    #boot .bar,#boot .pl,#boot .pr,#boot ellipse{animation:none}
-    #boot .db{animation:boot-breathe 1.6s ease-in-out infinite}
-    @keyframes boot-breathe{50%{opacity:.55}}
-  }
+  #boot.fail button{font:inherit;font-weight:600;color:#fff;background:#0a84ff;border:0;border-radius:12px;min-height:44px;padding:0 28px}
+  @media (prefers-reduced-motion:reduce){#boot .brand-logo{animation:none}}
 </style>
 <div id="boot" aria-hidden="true">
-  <svg viewBox="80 140 352 250">
-    <ellipse cx="256" cy="372" rx="150" ry="9"/>
-    <g class="db" fill="#0a84ff">
-      <rect class="bar" x="80" y="242" width="352" height="28"/>
-      <rect class="pl in" x="131" y="169" width="47" height="174"/>
-      <rect class="pr in" x="334" y="169" width="47" height="174"/>
-      <rect class="pl outer" x="80" y="199" width="36" height="114"/>
-      <rect class="pr outer" x="396" y="199" width="36" height="114"/>
-    </g>
-  </svg>
+  <img class="brand-logo" src="aura_gym_logo_circular_512.png" alt="" width="512" height="512"
+    onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+  <div class="brand-fallback" hidden>AURA GYM</div>
 </div>
 <div id="root"></div>
 <script type="module" src="/src/main.jsx"></script>

@@ -1,7 +1,5 @@
 // @vitest-environment happy-dom
-// effectiveLang: the language a copy is shown in on this device, and the cached instance default
-// (rememberDefaultLang) that stands in for /api/config until it answers, so a boot does not flash
-// the browser's language first.
+// effectiveLang: use a saved instance default while config is loading, otherwise pt-BR.
 import { beforeEach, describe, expect, it } from 'vitest'
 import { effectiveLang, rememberDefaultLang, browserLangs } from './default-lang.js'
 
@@ -14,26 +12,26 @@ describe('effectiveLang', () => {
     expect(effectiveLang({ lang: 'de' }, { default_lang: 'fr' }, ['it'])).toBe('de')
     expect(effectiveLang({ lang: 'en' }, { default_lang: 'fr' }, ['it'])).toBe('en')
   })
-  it('falls back to English for a copy with no usable lang', () => {
+  it('uses pt-BR for an unpicked copy even before a usable locale is known', () => {
     expect(effectiveLang(null, null, ['it'])).toBe('en')
-    expect(effectiveLang({ lang: '' }, null, [])).toBe('en')
+    expect(effectiveLang({ lang: '', langAuto: true }, null, [])).toBe('pt-BR')
   })
-  it('gives an unpicked copy the instance default, then the browser\'s language', () => {
+  it('gives an unpicked copy the instance default, then pt-BR if none is configured', () => {
     expect(effectiveLang(auto, { default_lang: 'fr' }, ['it'])).toBe('fr')
-    expect(effectiveLang(auto, { default_lang: '' }, ['it-IT'])).toBe('it')
-    expect(effectiveLang(auto, { default_lang: '' }, ['nl'])).toBe('en')
+    expect(effectiveLang(auto, { default_lang: '' }, ['it-IT'])).toBe('pt-BR')
+    expect(effectiveLang(auto, { default_lang: '' }, ['nl'])).toBe('pt-BR')
   })
   it('before the config is in, uses the default this device saw last', () => {
     rememberDefaultLang({ default_lang: 'fr' })
     expect(effectiveLang(auto, null, ['it'])).toBe('fr')
   })
-  it('reads a remembered "no default" as no default, not as unknown', () => {
+  it('reads a remembered "no default" as the product default pt-BR', () => {
     rememberDefaultLang({})
     expect(localStorage.getItem('gym_default_lang')).toBe('')
-    expect(effectiveLang(auto, null, ['it'])).toBe('it')
+    expect(effectiveLang(auto, null, ['it'])).toBe('pt-BR')
   })
   it('with nothing seen yet, shows the stored language unchanged until the config answers', () => {
-    expect(effectiveLang({ lang: 'pt', langAuto: true }, null, ['it'])).toBe('pt')
+    expect(effectiveLang({ lang: 'pt', langAuto: true }, null, ['it'])).toBe('pt-BR')
   })
 })
 
