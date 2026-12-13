@@ -184,7 +184,7 @@ export default function Home() {
         </> : <><div className="home-metric-empty">{t('No weigh-ins yet')}</div><div className="home-metric-meta">{t('Start tracking your progress')}</div></>}
         <button className="home-metric-action" onClick={() => bwSheet()}><Icon name="plus" /> {t('Log')}</button>
       </section>
-      </section>}
+      }
 
       {on('motivation') && (      <section className="home-metric-card home-streak-metric">
         <div className="home-metric-head"><span className="home-metric-icon streak"><StreakFlame lit={streak.current > 0} /></span><span>{t('Consistency')}</span></div>
@@ -193,7 +193,7 @@ export default function Home() {
         <button className="home-metric-action" onClick={() => calendarSheet()}><Icon name="calendar" /> {t('View history')}</button>
       </section>
       )}
-    </div>
+    </div>}
 
     {progChip && <button type="button" className="prog-strip" onClick={() => nav('/plan/programmes')}><Icon name="calendar" /><span className="grow">{progChip}</span><Icon name="chevronRight" /></button>}
     <RecapHomeCard S={S} />
