@@ -124,110 +124,81 @@ export default function Home() {
   const progChip = programmeChip(S)
   const onQueueStart = id => { if (S.active) nav('/workout'); else startFlow([id]) }
 
-  return <div className="narrow">
-    <div className="hdr">
-      <SeasonDeco spot="header-bats" />
-      <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
-        <BrandLogo size={34} alt="" />
-        <div><h1>{user ? t('Hi {0}', user.name) : 'Aura Gym'}</h1><div className="sub">{today.toLocaleDateString(dateLocale(), { weekday: 'long', day: 'numeric', month: 'long' })}</div></div>
+  const weeklyGoal = Math.max(1, plannedPerWeek || 3)
+  const weeklyPercent = Math.round(Math.min(1, doneThisWeek / weeklyGoal) * 100)
+  const checkinAction = on('checkin') && <button className="home-checkin" type="button" onClick={() => nav('/checkin')} aria-label={t('Check in')}><Icon name="qr" /><span>{t('Check in')}</span></button>
+
+  return <div className="narrow home-dashboard">
+    <header className="home-topbar">
+      <div className="home-brand">
+        <BrandLogo size={38} alt="" />
+        <div><div className="home-kicker">AURA GYM</div><h1>{user ? t('Hi {0}', user.name) : 'Aura Gym'}</h1>
+          <div className="sub">{today.toLocaleDateString(dateLocale(), { weekday: 'long', day: 'numeric', month: 'long' })}</div>
+        </div>
       </div>
-      <button className="iconbtn" data-tour="settings-gear" onClick={() => nav('/settings')} aria-label={trouble ? t('Settings') + ', ' + t('Connection problem') : t('Settings')}><Icon name="gear" />{trouble && <span className="tab-dot" aria-hidden="true" />}</button>
+      <div className="home-top-actions">
+        {checkinAction}
+        <button className="iconbtn" data-tour="settings-gear" onClick={() => nav('/settings')} aria-label={trouble ? t('Settings') + ', ' + t('Connection problem') : t('Settings')}><Icon name="gear" />{trouble && <span className="tab-dot" aria-hidden="true" />}</button>
+      </div>
+    </header>
+
+    <section className="home-week-card" aria-label={t('Weekly progress')}>
+      <div className="home-week-summary">
+        <div><div className="home-eyebrow">{t('This week')}</div><div className="home-week-title">{t('Your consistency')}</div>
+          <div className="home-week-caption">{doneThisWeek} / {weeklyGoal} {t('workouts')}</div>
+          {left && <div className={'home-week-left' + (left.left > 0 ? '' : ' done')}>{left.left > 0 ? t('{0} left this week', left.left) : t('All done this week. Nice.')}</div>}
+        </div>
+        <div className="home-ring" role="img" aria-label={t('{0} of {1} workouts completed', doneThisWeek, weeklyGoal)} style={{ '--progress': weeklyPercent }}>
+          <svg viewBox="0 0 92 92" aria-hidden="true"><circle className="home-ring-track" cx="46" cy="46" r="38" /><circle className="home-ring-value" cx="46" cy="46" r="38" /></svg>
+          <div className="home-ring-label"><strong>{weeklyPercent}%</strong><span>{t('done')}</span></div>
+        </div>
+      </div>
+      <div className="home-week-controls">
+        <button className="home-week-arrow" onClick={() => setWeekOffset(w => w - 1)} aria-label={t('Previous week')}><Icon name="chevronLeft" /></button>
+        <span>{wkLabel}</span>
+        <button className="home-week-arrow" onClick={() => setWeekOffset(w => w + 1)} aria-label={t('Next week')}><Icon name="chevronRight" /></button>
+      </div>
+      <div className="week home-week-strip">{strip}</div>
+    </section>
+
+    <section className={'home-hero' + (!routine && !S.active ? ' is-rest' : '')} data-tour="today" onClick={onToday} role="button" tabIndex={0}
+      onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onToday() } }}>
+      <div className="home-hero-glow" aria-hidden="true" />
+      <div className="home-hero-content">
+        <div className="home-hero-top"><span>{t('TODAY')}</span>{doneToday && !S.active ? <span className="home-hero-status"><Icon name="checkCircle" /> {t('Done')}</span> : S.active ? <span className="home-hero-status">{editingSaved ? t('Edit') : t('Resume')}</span> : null}</div>
+        <div className="home-hero-title">{S.active ? (editingSaved ? S.active.name : t('{0} (in progress)', S.active.name)) : doneToday ? (doneToday.name ? t('{0} (done)', doneToday.name) : t('Workout done')) : routine ? todayName : t('Rest day')}</div>
+        <div className="home-hero-sub">{routine ? exCount(routine.ex.length) : next && !doneToday ? t('Next session: {0}, {1}', t(DAYN[next.weekday]), next.routine.name) : t('Choose a workout or set up your weekly plan.')}</div>
+        <div className="home-hero-bottom">
+          <span className="home-hero-cta">{S.active ? t('Resume workout') : doneToday ? t('View workout') : routine ? t('Start workout') : t('Choose workout')} <Icon name="arrowRight" /></span>
+          {routine && <MiniBodyMap routines={todayRoutines} body={S.body} />}
+        </div>
+      </div>
+    </section>
+
+    <div className="home-metrics-grid">
+      <section className="home-metric-card home-weight-card">
+        <div className="home-metric-head"><span className="home-metric-icon"><Icon name="scale" /></span><span>{t('Body weight')}</span></div>
+        {bw ? <><div className="home-metric-value">{fmtNum(bw.w)} <small>{S.unit}</small></div>
+          <div className="home-metric-meta">{S.targetW ? t('Goal: {0} {1}', fmtNum(S.targetW), S.unit) : fmtDate(bw.d, true)}</div>
+          {!!delta && <div className="home-metric-change" style={{ color: bwDeltaColor(delta, bw.w) }}><Icon name={delta > 0 ? 'arrowUp' : 'arrowDown'} /> {fmtNum(Math.abs(delta))} {S.unit}</div>}
+        </> : <><div className="home-metric-empty">{t('No weigh-ins yet')}</div><div className="home-metric-meta">{t('Start tracking your progress')}</div></>}
+        <button className="home-metric-action" onClick={() => bwSheet()}><Icon name="plus" /> {t('Log')}</button>
+      </section>
+      <section className="home-metric-card home-streak-metric">
+        <div className="home-metric-head"><span className="home-metric-icon streak"><StreakFlame lit={streak.current > 0} /></span><span>{t('Consistency')}</span></div>
+        <div className="home-metric-value">{streak.current}<small> {t('weeks')}</small></div>
+        <div className="home-metric-meta">{doneThisWeek} / {weeklyGoal} {t('this week')}</div>
+        <button className="home-metric-action" onClick={() => calendarSheet()}><Icon name="calendar" /> {t('View history')}</button>
+      </section>
     </div>
 
-    <div className="card">
-      {/* A running programme (lib/programmes.js) wrote this week's plan: where it stands, one tap from its screen. */}
-      {progChip && <button type="button" className="chip ichip prog-chip" onClick={() => nav('/plan/programmes')}><Icon name="calendar" /><span>{progChip}</span></button>}
-      {/* A coach week runs by order, not by weekday, so its progress row stands in for the
-          seven dots (components/QueueRow.jsx). The today row below stays as it is: the queue's
-          next session reaches it through effectiveRoutineIds like any planned routine. */}
-      {rotating ? (queue ? <QueueRow S={S} today={todayISO()} onStart={onQueueStart} managed={managedQueue} /> : <div className="empty">
-        {t('No rotation yet. Add routines to it in Plan.')}
-        <div style={{ marginTop: 10 }}><Button size="sm" variant="tinted" onClick={() => nav('/plan')}>{t('Set up in Plan')}</Button></div>
-      </div>) : <>
-        <div className="row between" style={{ marginBottom: 8 }}>
-          <button className="iconbtn" style={{ width: 30, height: 30, fontSize: 'var(--fs-subhead)' }} onClick={() => setWeekOffset(w => w - 1)} aria-label={t('Previous week')}><Icon name="chevronLeft" /></button>
-          <div className="small muted" style={{ fontWeight: 500 }}>{wkLabel}</div>
-          <button className="iconbtn" style={{ width: 30, height: 30, fontSize: 'var(--fs-subhead)' }} onClick={() => setWeekOffset(w => w + 1)} aria-label={t('Next week')}><Icon name="chevronRight" /></button>
-        </div>
-        <div className="week">{strip}</div>
-      </>}
-      {/* The week's plan as a countdown (#753, lib/week-left.js): "2 of 4 left this week". */}
-      {left && <div className={'small dim wkleft' + (left.left > 0 ? '' : ' done')}>
-        {left.left > 0 ? tn('{0} of {1} left this week', '{0} of {1} left this week', left.left, left.of) : t('All done this week. Nice.')}
-      </div>}
-      {/* Once today's session is logged the row stops asking for it. The week strip already
-          knew (its dot goes 'done'); this row did not, so a finished day kept showing the
-          routine name behind a green Start tag and read as still outstanding (issue #4).
-          An in-progress session still wins — that one is happening right now. Tapping the
-          row keeps working, so a second session in one day is a tap away, just not urged. */}
-      <div className="today-row" data-tour="today" {...tappable(onToday)}>
-        <div className="row" style={{ gap: 9, minWidth: 0 }}>
-          <span className="lrow-i" style={{ background: S.active ? 'var(--orange)' : doneToday ? 'var(--surface-3)' : routine ? 'var(--acc)' : 'var(--surface-3)',
-            // the rest day's moon on the grey square: white on #e3e3e8 vanished in the light theme
-            ...(!S.active && !doneToday && !routine ? { color: 'var(--label-2)' } : {}) }}>
-            <Icon name={S.active ? (editingSaved ? 'pencil' : 'play') : doneToday ? 'checkCircle' : routine ? glyphOf(routine.emoji) : 'moon'}
-              style={doneToday && !S.active ? { color: 'var(--green)' } : undefined} />
-          </span>
-          <div style={{ minWidth: 0 }}>
-            <div className="lbl2">{t('Today')}</div>
-            <div className="ttl">{S.active ? (editingSaved ? S.active.name : t('{0} (in progress)', S.active.name))
-              : doneToday ? (doneToday.name ? t('{0} (done)', doneToday.name) : t('Workout done'))
-              : routine ? todayName : t('Rest day')}{todayOvr && routine && !doneToday ? ' · ' + t('rescheduled') : ''}</div>
-            {next && !doneToday && <div className="ss">{t('Next session: {0}, {1}', t(DAYN[next.weekday]), next.routine.name)}</div>}
-          </div>
-        </div>
-        {S.active ? <span className="tag" style={{ color: 'var(--orange)', background: 'color-mix(in srgb,var(--orange) 16%,transparent)' }}>{editingSaved ? t('Edit') : t('Resume')}</span>
-          : doneToday ? <span className="tag" style={{ color: 'var(--green)', background: 'color-mix(in srgb,var(--green) 16%,transparent)' }}>{t('Done')}</span>
-          : routine ? <span className="row" style={{ gap: 8 }}><MiniBodyMap routines={todayRoutines} body={S.body} /><span className="tag acc">{t('Start')}</span></span>
-          : <Icon name="plus" className="chev" />}
-      </div>
-      {/* The row above starts today's plan in one tap, and so does the Start button in the tab
-          bar — which is the whole problem when you want something else. Both jump straight into
-          the planned session whenever there is one, so the Start screen (a freestyle session,
-          and your other routines) is only reachable on a day with nothing planned. The one other
-          way in, "Choose a different workout" on the weigh-in sheet, does not exist when the
-          weigh-in is switched off. This is that door, and it starts nothing on its own. */}
-      {!S.active && <div style={{ display: 'flex', justifyContent: 'center', marginTop: 4 }}>
-        <Button size="sm" variant="ghost" className="dim" icon="swap" onClick={() => nav('/workout')}>
-          {t('Choose a different workout')}
-        </Button>
-      </div>}
-      <SeasonDeco spot="home-hero" />
-    </div>
-
-    {/* Monday: Your week; the 1st: Your month (lib/recap.js). Off in Settings → Look & Home. */}
+    {progChip && <button type="button" className="prog-strip" onClick={() => nav('/plan/programmes')}><Icon name="calendar" /><span className="grow">{progChip}</span><Icon name="chevronRight" /></button>}
     <RecapHomeCard S={S} />
-
-    {/* Christmas (lib/seasonal.js): the advent calendar's card, 1 to 24 December, from the theme's chunk. */}
     <SeasonDeco spot="home-advent" />
-
-    {/* December and January: the year in Aura Gym is ready (lib/wrapped.js homeCardYear). */}
     {on('motivation') && <WrappedHomeCard S={S} />}
-
-    {/* What has rested and what is still recovering, kindly (lib/recovery-hint.js). */}
     {on('health') && <RecoveryHint S={S} />}
-
-    {/* This month's three challenges and how far you are (lib/challenges.js). */}
     <ChallengesCard S={S} />
-
-    {/* Jump to the gym check-in cards (QR membership codes). Shown here as a quick tap on
-        arrival at the gym; folds away per user via the "Gym check-in" switch in Settings. */}
-    {on('checkin') && (
-      <div className="card tap-host checkin-card">
-        <CardHead icon="qr" tint="var(--blue)" eyebrow={t('At the gym')} title={t('Check in')} open={{ onClick: () => nav('/checkin') }}
-          action={<Icon name="chevronRight" className="chev" />} />
-      </div>
-    )}
-
-    {!S.routines.length && !S.active && (
-      <div className="card">
-        <CardHead icon="calendar" title={t('Welcome!')} sub={t('Set up your weekly routine to get going, or grab a ready-made starter plan.')} />
-        <Button variant="primary" icon="clipboard" onClick={starterPlanSheet}>{t('Load starter plan')}</Button>
-        <div style={{ height: 8 }} /><Button onClick={() => nav('/plan')}>{t('Build my own plan')}</Button>
-      </div>
-    )}
-
-    {on('body') && S.showWeightCard !== false && <div className="card">
+        {on('body') && S.showWeightCard !== false && <div className="card">
       {/* one trailing action, Log; the goal lives with the goal line and the weigh-ins below (P2) */}
       <CardHead icon="scale" tint="var(--teal)" title={t('Body weight')} className="bw-head"
         action={<Button size="sm" icon="plus" onClick={() => bwSheet()}>{t('Log')}</Button>} />
@@ -265,9 +236,7 @@ export default function Home() {
       </>}
     </div>}
 
-    {/* The streak opens its calendar from its text (CardHead open); the weekly-sets line and the
-        party banner are buttons of their own beside it, not inside a card that is a button. */}
-    {on('motivation') ? <div className="card tap-host streak-card">
+        {on('motivation') ? <div className="card tap-host streak-card">
       <SeasonDeco spot="home-streak" />
       {/* in season, a Santa hat on the flame (components/Seasonal.jsx) */}
       <CardHead className="streak-head" glyph={<span className="streak-flame-wrap"><StreakFlame lit={streak.current > 0} /><SeasonDeco spot="streak-flame" /></span>}
@@ -283,5 +252,6 @@ export default function Home() {
     </div>
       // Motivation off: no streak card, but the weekly sets line it carried keeps a card of its own.
       : S.homeMuscleSets === true && <div className="card wsets-solo"><WeeklySetsHomeLine S={S} onOpen={() => nav('/stats?section=lifts')} /></div>}
+    {S.homeMuscleSets === true && !on('motivation') && <div className="card wsets-solo"><WeeklySetsHomeLine S={S} onOpen={() => nav('/stats?section=lifts')} /></div>}
   </div>
 }
