@@ -274,6 +274,140 @@ button,.chip,.tile,.item,.wday,.cal-d,.swatch,.hm-c,.lrow,.seg button,.stp butto
    and would otherwise win on source order. */
 .nocap,.tag.nocap,.chip.nocap{text-transform:none}
 
+/* ============================================================================
+   Aura Gym · Visual refinement
+   A softer editorial surface system: blue remains the signature, while cards,
+   weekly planning and data summaries gain separation and breathing room.
+   This layer is intentionally presentation-only; interaction and data stay intact.
+   ========================================================================== */
+:root {
+  --bg: #080d16;
+  --bg-el: #101827;
+  --surface: #141f30;
+  --surface-2: #1b2a3e;
+  --surface-3: #253750;
+  --surface-raised: #1c2a3e;
+  --raised-line: rgba(160,190,230,.14);
+  --sep: rgba(148,174,211,.18);
+  --sep-op: rgba(148,174,211,.12);
+  --acc: #3b91ff;
+  --acc-2: #0060df;
+  --acc-ink: #68adff;
+  --acc-soft: rgba(59,145,255,.13);
+  --acc-line: rgba(89,165,255,.3);
+  --r-card: 19px;
+}
+:root[data-theme="light"] {
+  --bg: #f4f7fc;
+  --bg-el: #fbfcff;
+  --surface: #ffffff;
+  --surface-2: #f0f5fc;
+  --surface-3: #e6eef9;
+  --surface-raised: #ffffff;
+  --raised-line: rgba(30,75,135,.11);
+  --sep: rgba(52,79,117,.17);
+  --sep-op: rgba(52,79,117,.11);
+  --acc: #1675ed;
+  --acc-2: #0060df;
+  --acc-ink: #0062cc;
+  --acc-soft: rgba(22,117,237,.09);
+  --acc-line: rgba(22,117,237,.22);
+  --r-card: 19px;
+}
+/* Quiet depth instead of a flat black canvas. */
+html, body { background: var(--bg); }
+body {
+  background:
+    radial-gradient(ellipse at 50% -18%, color-mix(in srgb, var(--acc) 11%, transparent), transparent 54%),
+    var(--bg);
+}
+#app { max-width: 620px; }
+.card {
+  background: linear-gradient(145deg,
+    color-mix(in srgb, var(--surface) 96%, white 4%),
+    var(--surface));
+  border: 1px solid var(--raised-line);
+  box-shadow: 0 10px 30px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.025);
+  border-radius: var(--r-card);
+}
+.card .big { letter-spacing: -.04em; }
+.hdr { margin-bottom: 19px; }
+.hdr h1 { letter-spacing: -.035em; font-weight: 650; }
+.hdr .sub { margin-top: 3px; }
+.iconbtn {
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  border: 1px solid var(--raised-line);
+  border-radius: 13px;
+}
+.today-row {
+  background: linear-gradient(120deg, var(--acc-soft), color-mix(in srgb, var(--surface-2) 75%, transparent));
+  border: 1px solid color-mix(in srgb, var(--acc) 20%, transparent);
+  border-radius: 15px;
+  padding: 14px;
+}
+.wday {
+  border: 1px solid transparent;
+  border-radius: 13px;
+  padding: 9px 3px 10px;
+}
+.wday.today {
+  background: var(--acc-soft);
+  border-color: var(--acc-line);
+}
+.wday.today .lbl, .wday.today .num { color: var(--acc-ink); }
+.wday .num { font-weight: 600; }
+.wday .dot { width: 5px; height: 5px; }
+.wday .dot.plan { background: color-mix(in srgb, var(--acc) 46%, var(--label-3)); }
+.plan .plan-week {
+  gap: 7px;
+}
+.plan .plan-day {
+  min-height: 70px;
+  padding: 11px 13px;
+  border: 1px solid var(--raised-line);
+  background: linear-gradient(145deg, var(--surface), color-mix(in srgb, var(--surface) 92%, var(--acc) 8%));
+}
+.plan .plan-day[data-day] .plan-day-n.today {
+  background: var(--acc-soft);
+  color: var(--acc-ink);
+  border-radius: 9px;
+  padding: 5px 6px;
+  margin-inline: -5px;
+}
+.plan .plan-day .lrow-i.rest {
+  background: color-mix(in srgb, var(--surface-3) 54%, transparent);
+  color: var(--label-2);
+  border: 1px solid var(--raised-line);
+}
+.plan .plan-day:has(.lrow-i.rest) {
+  background: color-mix(in srgb, var(--surface) 92%, var(--bg) 8%);
+  border-style: dashed;
+  border-color: var(--sep-op);
+}
+.plan .plan-day:has(.lrow-i.rest) .tt { color: var(--label-2); font-weight: 500; }
+.plan .plan-day:has(.lrow-i.rest) .ss { opacity: .78; }
+.item {
+  border: 1px solid var(--raised-line);
+}
+.stats-sect-h { letter-spacing: -.03em; }
+.stats-sect .card, .stats-sect .item {
+  border: 1px solid var(--raised-line);
+}
+.chart { border-radius: 14px; }
+@media (max-width: 390px) {
+  :root { --r-card: 16px; }
+  .card { padding: 14px; }
+  .plan .plan-day { min-height: 66px; padding: 9px 10px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card, .item, .plan .plan-day, .wday {
+    transition: background-color var(--med) var(--ease), border-color var(--med) var(--ease), box-shadow var(--med) var(--ease);
+  }
+}
+@media (prefers-contrast: more) {
+  .card, .item, .plan .plan-day { border-color: var(--sep); }
+}
+
 /* ---------------------------------------------------------------- layout -- */
 #app{
   padding:calc(var(--sat) + var(--conn) + 8px) var(--pad) calc(88px + var(--sab));
