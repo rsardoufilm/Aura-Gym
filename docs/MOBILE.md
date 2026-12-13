@@ -236,9 +236,12 @@ that.
   one weigh-in removes its record; removing a day removes all of them. A workout without a real start and end is left
   out rather than given made-up times. `src/lib/health-connect.js` works this out; its tests
   pin it.
-- **Permissions.** The manifest declares `WRITE_EXERCISE`, `WRITE_WEIGHT` and, since v1.4.3,
-  `READ_HEART_RATE` and `READ_WEIGHT` (see "Reading back" below). Each is asked for only when its
-  switch is turned on. No background and no history permission.
+- **Permissions.** The manifest declares `WRITE_EXERCISE`, `WRITE_WEIGHT`, `READ_HEART_RATE`
+  and `READ_WEIGHT`. Each is requested only when its corresponding switch is turned on. Reading
+  happens only in the foreground; no background-read permission is requested. On Android versions
+  of Health Connect that support it, the optional `READ_HEALTH_DATA_HISTORY` permission can extend
+  the first weight import from 30 days to one year. If that permission is unavailable or declined,
+  the regular 30-day import still works.
 - **No duplicates.** Every record carries openGym's own id as its `clientRecordId`
   (`opengym-w-<workout id>`, `opengym-bw-<day>`), so writing it again replaces it. An edited workout
   or weigh-in is written again; a deleted one is removed from Health Connect.
@@ -284,8 +287,9 @@ default, each independent of writing and of the other:
   the same hub (Garmin and Fitbit sync late) and never when `src` is `'watch'`. Re-read at most
   every 10 minutes (2 after coming back to the foreground) until the 24 hours are over.
 - **Weigh-ins from other apps.** `HC.readWeights({ since })` → `{ records: [{ t, kg, id, origin,
-  clientId }] }`: 30 days back the first time (what Health Connect gives without the history
-  permission), afterwards from the newest seen minus two days. `lib/health-read.js` `mergeWeighIns`
+  clientId }] }`: 30 days back the first time by default, or up to one year when the optional
+  Health Connect history permission is available and granted; afterwards from the newest seen
+  minus two days. `lib/health-read.js` `mergeWeighIns`
   keeps every sample with its time as a weigh-in of its day (#859, `lib/weigh-ins.js`), under an id
   made from the hub's own record id, so two phones reading the same sample add it once. It skips
   openGym's own records (`clientRecordId` `opengym-*`, origin `ch.duartesantos.opengym*`), a sample
