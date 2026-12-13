@@ -109,15 +109,29 @@ export default function Login() {
         <div style={{ height: 10 }} />
         {pwOn && <><Button icon="key" onClick={() => openPasswordSignIn()}>{t('Sign in with password')}</Button><div style={{ height: 10 }} /></>}
         <Button icon="plusCircle" onClick={register}>{t('Create new profile')}</Button>
-        {/* Already signed in on another device: a code from there gives this one a passkey
-           tied to the same account, without a name or password. */}
-        <Button icon="link" onClick={() => openDeviceLinkRedeem()}>{t('Add this device to an existing profile')}</Button>
-      </> : <>
-        <Button variant="primary" icon="plusCircle" onClick={register}>{t('Create new profile')}</Button>
-        {pwOn && <><div style={{ height: 10 }} /><Button icon="key" onClick={() => openPasswordSignIn()}>{t('Sign in with password')}</Button></>}
-      </>}
-      {canGuest && <div style={{ marginTop: 18 }}><Button variant="ghost" onClick={() => setGuest(true)}>{t('Continue without an account')}</Button></div>}
-      <div className="dim small" style={{ marginTop: 26 }}>{t('Sign-in is protected by your device.')}</div>
+        {/* Already signed in on another device: a code from there gives this one a passkey of
+            its own (#95), instead of a new, empty profile. */}
+        <div style={{ height: 10 }} />
+        <Button variant="ghost" className="dim" icon="qr" onClick={openDeviceLinkRedeem}>{t('Use a code from your other device')}</Button>
+        {/* No device signs you in any more (#584): what to try, and where a recovery code goes. */}
+        <Button variant="ghost" className="dim" onClick={openLostAccess}>{t('Lost access?')}</Button>
+        {canGuest && <div style={{ height: 4 }} />}
+      </> : pwOn ? <>
+        {/* Plain http on a LAN address, or a browser without passkey support: the password is
+            the way in, and the only way to create a profile from here. */}
+        <div className="card small muted" style={{ textAlign: 'start', marginBottom: 14 }}>{t("This browser doesn't support passkeys. Sign in with your name and password instead.")}</div>
+        <Button variant="primary" icon="key" onClick={() => openPasswordSignIn()}>{t('Sign in with password')}</Button>
+        <div style={{ height: 10 }} />
+        <Button icon="plusCircle" onClick={register}>{t('Create new profile')}</Button>
+        <Button variant="ghost" className="dim" onClick={openLostAccess}>{t('Lost access?')}</Button>
+        {canGuest && <div style={{ height: 10 }} />}
+      </> : <div className="card small muted" style={{ textAlign: 'start' }}>{canGuest
+        ? t("This browser doesn't do passkeys, but you can still use Aura Gym locally on this device.")
+        // Without passkeys and without the guest entrance there is no way in from this browser,
+        // so say that plainly instead of offering a local profile that cannot be created.
+        : t("This browser doesn't support passkeys, and this instance requires an account. Try a browser or device with passkey support.")}</div>}
+      {canGuest && <Button variant="ghost" className="dim" onClick={() => setGuest(true)}>{t('Continue without account')}</Button>}
+      <div className="dim small" style={{ marginTop: 26, lineHeight: 1.5 }}>{pwOn ? t('Passkeys use {0}. A password works too, where passkeys do not.', bio()) : t('Passkeys use {0}. No passwords to remember.', bio())}<br />{t('Each profile keeps its own plan, workouts & body weight.')}</div>
     </div>
   )
 }

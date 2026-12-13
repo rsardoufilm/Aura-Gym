@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-// Seasonal themes (lib/seasonal.js): date windows, opt-in choices, colours and once-a-day state.
+// Seasonal themes (lib/seasonal.js): the date window, the choice, the opt-in colours, once a day.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { THEMES, inSeason, seasonChoice, themeOn, activeSeason, seasonAccent, seasonInWorkout, onceToday, doneToday } from './seasonal.js'
 
@@ -61,7 +61,7 @@ describe('the choice', () => {
   })
   it('the colours stand in for the accent only while the theme shows, and only when chosen', () => {
     expect(seasonAccent({}, oct)).toBe(null)
-    expect(seasonAccent({ seasonal: { halloweenColors: true } }, oct)).toBe(null)
+    expect(seasonAccent({ seasonal: { halloween: 'auto', halloweenColors: true } }, oct)).toBe('orange')
     expect(seasonAccent({ seasonal: { halloweenColors: true } }, may)).toBe(null)
     expect(seasonAccent({ seasonal: { halloween: 'off', halloweenColors: true } }, oct)).toBe(null)
   })
@@ -69,9 +69,8 @@ describe('the choice', () => {
 
 describe('during workouts', () => {
   const oct = local(2026, 10, 25), may = local(2026, 5, 3)
-  it('off by default; explicit Auto decorates only inside its window', () => {
-    expect(seasonInWorkout({}, oct)).toBe(false)
-    expect(seasonInWorkout({ seasonal: { halloween: 'auto' } }, oct)).toBe(true)
+  it('on by default while the theme shows, off when switched off, never out of season', () => {
+    expect(seasonInWorkout({}, oct)).toBe(true)
     expect(seasonInWorkout({ seasonal: { halloweenWorkout: false } }, oct)).toBe(false)
     expect(seasonInWorkout({}, may)).toBe(false)
     expect(seasonInWorkout({ seasonal: { halloween: 'off' } }, oct)).toBe(false)
@@ -111,38 +110,50 @@ describe('the Christmas window', () => {
     expect(inSeason('christmas', local(2026, 12, 24, 18))).toBe(true)
     expect(inSeason('christmas', local(2026, 12, 31, 23, 59))).toBe(true)
     expect(inSeason('christmas', local(2027, 1, 1, 0, 0))).toBe(false)
+    // and back the next year
     expect(inSeason('christmas', local(2027, 12, 1, 0, 0))).toBe(true)
   })
 
-  it('follows the clock on the wall', () => {
+  it('follows the clock on the wall: the same instant is December in one place and not in another', () => {
     const was = process.env.TZ
     try {
-      const start = new Date(Date.UTC(2026, 10, 30, 12, 30))
-      process.env.TZ = 'Pacific/Kiritimati'
+      const start = new Date(Date.UTC(2026, 10, 30, 12, 30))   // 30 Nov 12:30 UTC
+      process.env.TZ = 'Pacific/Kiritimati'                     // UTC+14: 1 Dec, 02:30
       expect(inSeason('christmas', new Date(start))).toBe(true)
-      process.env.TZ = 'Europe/Zurich'
+      process.env.TZ = 'Europe/Zurich'                          // 30 Nov, 13:30
       expect(inSeason('christmas', new Date(start))).toBe(false)
-      const end = new Date(Date.UTC(2026, 11, 31, 23, 30))
-      process.env.TZ = 'America/New_York'
+      const end = new Date(Date.UTC(2026, 11, 31, 23, 30))      // 31 Dec 23:30 UTC
+      process.env.TZ = 'America/New_York'                       // 31 Dec, 18:30: still on
       expect(inSeason('christmas', new Date(end))).toBe(true)
-      process.env.TZ = 'Asia/Tokyo'
+      process.env.TZ = 'Asia/Tokyo'                             // 1 Jan 2027, 08:30: over
       expect(inSeason('christmas', new Date(end))).toBe(false)
     } finally {
       if (was === undefined) delete process.env.TZ; else process.env.TZ = was
     }
   })
 
-  it('active seasonal effects require explicit Auto or On', () => {
+  it('takes over from Halloween with nothing in between, and the two never overlap', () => {
+    for (let m = 1; m <= 12; m++) for (const d of [1, 15, 28]) {
+      const on = THEMES.filter(th => inSeason(th, local(2026, m, d)))
+      expect(on.length, `${m}/${d}`).toBeLessThanOrEqual(1)
+    }
+    expect(activeSeason({ seasonal: { halloween: 'auto' } }, local(2026, 10, 31, 23, 59))).toBe('halloween')
+    expect(activeSeason({}, local(2026, 11, 15))).toBe(null)
+    expect(activeSeason({ seasonal: { christmas: 'auto' } }, local(2026, 12, 1, 0, 0))).toBe('christmas')
+    expect(activeSeason({}, local(2027, 1, 1, 0, 0))).toBe(null)
+  })
+
+  it('Auto, On and Off, and the festive colours only when chosen', () => {
     const dec = local(2026, 12, 5), jul = local(2027, 7, 4)
-    expect(activeSeason({}, dec)).toBe(null)
     expect(themeOn({}, 'christmas', dec)).toBe(false)
     expect(themeOn({ seasonal: { christmas: 'auto' } }, 'christmas', dec)).toBe(true)
     expect(themeOn({ seasonal: { christmas: 'off' } }, 'christmas', dec)).toBe(false)
+    expect(activeSeason({ seasonal: { christmas: 'off' } }, dec)).toBe(null)
     expect(themeOn({ seasonal: { christmas: 'on' } }, 'christmas', jul)).toBe(true)
     expect(seasonAccent({}, dec)).toBe(null)
-    expect(seasonAccent({ seasonal: { christmasColors: true } }, dec)).toBe(null)
     expect(seasonAccent({ seasonal: { christmas: 'auto', christmasColors: true } }, dec)).toBe('red')
     expect(seasonAccent({ seasonal: { christmasColors: true } }, jul)).toBe(null)
+    // Halloween's colours chosen in October do not leak into December
     expect(seasonAccent({ seasonal: { halloweenColors: true } }, dec)).toBe(null)
     expect(seasonInWorkout({}, dec)).toBe(false)
     expect(seasonInWorkout({ seasonal: { christmas: 'auto' } }, dec)).toBe(true)
