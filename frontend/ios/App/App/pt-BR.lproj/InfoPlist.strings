@@ -1,0 +1,3 @@
+/* Descrições de uso do HealthKit exibidas pelo iOS em português do Brasil. */
+"NSHealthShareUsageDescription" = "O Aura Gym usa esses dados para mostrar sua frequência cardíaca durante os treinos e, quando você ativa a opção, importar a frequência cardíaca registrada pelo relógio e as pesagens feitas por outros aplicativos.";
+"NSHealthUpdateUsageDescription" = "O Aura Gym salva seus treinos concluídos e pesagens no Apple Health quando você ativa essa opção.";

@@ -2,6 +2,8 @@ name: Aura Gym · main manual validation
 
 # Execução exclusivamente manual na branch única main.
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
