@@ -96,3 +96,9 @@ export function onceToday(what, now = new Date()) {
   if (doneToday(what, now)) return false
   try { localStorage.setItem(DONE_KEY + ':' + what, dayOf(now)); return true } catch { return false }
 }
+
+
+/** Respect the device's reduced-motion preference in seasonal and recap animations. */
+export const reducedMotion = () => {
+  try { return !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches } catch { return false }
+}
