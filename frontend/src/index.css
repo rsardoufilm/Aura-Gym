@@ -362,6 +362,7 @@ body { background:var(--bg); }
 .home-hero-cta .icn { width:15px; height:15px; }
 .home-hero .bm-mini { --bm-ink:rgba(255,255,255,.9); opacity:.9; }
 .home-metrics-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.home-metrics-grid:has(> :only-child) { grid-template-columns:1fr; }
 .home-metric-card { min-width:0; min-height:154px; display:flex; flex-direction:column; padding:15px; border-radius:20px; background:var(--surface); box-shadow:0 5px 22px rgba(26,45,75,.045); }
 .home-metric-head { display:flex; align-items:center; gap:7px; color:var(--label-2); font-size:12px; font-weight:600; }
 .home-metric-icon { display:grid; place-items:center; width:27px; height:27px; border-radius:9px; background:var(--acc-soft); color:var(--acc-ink); }
