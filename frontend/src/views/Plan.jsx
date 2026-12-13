@@ -354,7 +354,7 @@ function Schedule({ S, update, nav, mode }) {
           <Button size="sm" variant="tinted" icon="calendar" onClick={e => { e.stopPropagation(); dayAssignSheet(selectedDay) }}>{dayRoutines(selectedDay).length ? t('Edit day') : t('Set workout')}</Button>
         </div>
       </section>
-    </>} : <div className="rotation">
+    </> : <div className="rotation">
       <div className="row between plan-sec-h">
         <h4 className="sec">{t('The loop')}{external && <span className="tag" style={{ marginInlineStart: 8 }}>{t('Externally managed')}</span>}</h4>
         {/* A coach's own queue is read-only here: the one way to change what it holds is to
