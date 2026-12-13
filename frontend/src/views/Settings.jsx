@@ -1853,7 +1853,7 @@ const HEALTH_COPY = {
     footer: t('Workouts and weigh-ins go to Apple Health when you finish or change them.'),
     on: t('Writing to Apple Health'), denied: t('Apple Health permission not granted'), failed: t('Could not write to Apple Health'),
     removeFailed: t('Could not remove it from Apple Health'), stop: t('Stop writing to Apple Health?'),
-    stopSub: t('What Aura Gym already wrote can stay in Apple Health as your data, or be removed from it.'),
+    stopSub: t('What openGym already wrote can stay in Apple Health as your data, or be removed from it.'),
   }),
 }
 
