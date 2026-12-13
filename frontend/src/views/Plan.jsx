@@ -278,6 +278,7 @@ function Schedule({ S, update, nav, mode }) {
 
   const ws = weekStartOf(S)
   const todayDow = new Date().getDay()
+  const [selectedDay, setSelectedDay] = useState(todayDow)
   const routineOf = id => S.routines.find(x => x.id === id)
   const dayRoutines = d => [].concat(S.week[d] || []).map(routineOf).filter(Boolean)
   // One weekday: what is on it at a glance, and a tap to change it (dayAssignSheet picks one
@@ -332,10 +333,28 @@ function Schedule({ S, update, nav, mode }) {
     </div>}
 
     {mode === 'week' ? <>
-      <h4 className="sec">{t('This week')}</h4>
-      <div className="list plan-week" data-tour="plan-week">{weekOrder(ws).map(d => dayRow(d))}</div>
-      <p className="sect-f">{t('Want two routines on one day? Tap the day and pick both.')}</p>
-    </> : <div className="rotation">
+      <section className="plan-day-picker" aria-label={t('Choose a day')}>
+        <div className="plan-day-picker-head"><span>{t('Weekly schedule')}</span><span>{t(DAYN[selectedDay])}</span></div>
+        <div className="plan-day-picker-strip">
+          {weekOrder(ws).map(d => {
+            const rs = dayRoutines(d)
+            const chosen = d === selectedDay
+            return <button key={d} type="button" className={'plan-day-choice' + (chosen ? ' selected' : '') + (d === todayDow ? ' is-today' : '')}
+              aria-pressed={chosen} aria-label={t(DAYN[d]) + (rs.length ? ': ' + deriveSessionName(rs.map(r => r.name)) : ': ' + t('Rest day'))}
+              onClick={() => setSelectedDay(d)}>
+              <span>{t(DAYS[d]).slice(0, 1)}</span><i className={rs.length ? 'has-routine' : ''} />
+            </button>
+          })}
+        </div>
+      </section>
+      <section className="plan-selected-day" data-tour="plan-week">
+        {dayRow(selectedDay)}
+        <div className="plan-selected-actions">
+          <span className="small dim">{dayRoutines(selectedDay).length ? t('Tap to edit this day') : t('No workout planned for this day')}</span>
+          <Button size="sm" variant="tinted" icon="calendar" onClick={() => dayAssignSheet(selectedDay)}>{dayRoutines(selectedDay).length ? t('Edit day') : t('Set workout')}</Button>
+        </div>
+      </section>
+    </>} : <div className="rotation">
       <div className="row between plan-sec-h">
         <h4 className="sec">{t('The loop')}{external && <span className="tag" style={{ marginInlineStart: 8 }}>{t('Externally managed')}</span>}</h4>
         {/* A coach's own queue is read-only here: the one way to change what it holds is to
