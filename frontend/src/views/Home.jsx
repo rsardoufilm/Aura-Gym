@@ -186,12 +186,13 @@ export default function Home() {
       </section>
       </section>}
 
-      <section className="home-metric-card home-streak-metric">
+      {on('motivation') && (      <section className="home-metric-card home-streak-metric">
         <div className="home-metric-head"><span className="home-metric-icon streak"><StreakFlame lit={streak.current > 0} /></span><span>{t('Consistency')}</span></div>
         <div className="home-metric-value">{streak.current}<small> {t('weeks')}</small></div>
         <div className="home-metric-meta">{doneThisWeek} / {weeklyGoal} {t('this week')}</div>
         <button className="home-metric-action" onClick={() => calendarSheet()}><Icon name="calendar" /> {t('View history')}</button>
       </section>
+      )}
     </div>
 
     {progChip && <button type="button" className="prog-strip" onClick={() => nav('/plan/programmes')}><Icon name="calendar" /><span className="grow">{progChip}</span><Icon name="chevronRight" /></button>}
