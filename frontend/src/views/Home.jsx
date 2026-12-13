@@ -175,7 +175,7 @@ export default function Home() {
       </div>
     </section>
 
-    <div className="home-metrics-grid">
+    {(on('body') && S.showWeightCard !== false || on('motivation')) && <div className="home-metrics-grid">
       {on('body') && S.showWeightCard !== false && <section className="home-metric-card home-weight-card">
         <div className="home-metric-head"><span className="home-metric-icon"><Icon name="scale" /></span><span>{t('Body weight')}</span></div>
         {bw ? <><div className="home-metric-value">{fmtNum(bw.w)} <small>{S.unit}</small></div>
@@ -202,6 +202,6 @@ export default function Home() {
     {on('health') && <RecoveryHint S={S} />}
     <ChallengesCard S={S} />
 
-    {S.homeMuscleSets === true && !on('motivation') && <div className="card wsets-solo"><WeeklySetsHomeLine S={S} onOpen={() => nav('/stats?section=lifts')} /></div>}
+    {S.homeMuscleSets === true && <div className="card wsets-solo"><WeeklySetsHomeLine S={S} onOpen={() => nav('/stats?section=lifts')} /></div>}
   </div>
 }
