@@ -166,7 +166,7 @@ export default function Home() {
       <div className="home-hero-glow" aria-hidden="true" />
       <div className="home-hero-content">
         <div className="home-hero-top"><span>{t('TODAY')}</span>{doneToday && !S.active ? <span className="home-hero-status"><Icon name="checkCircle" /> {t('Done')}</span> : S.active ? <span className="home-hero-status">{editingSaved ? t('Edit') : t('Resume')}</span> : null}</div>
-        <div className="home-hero-title">{S.active ? (editingSaved ? S.active.name : t('{0} (in progress)', S.active.name)) : doneToday ? (doneToday.name ? t('{0} (done)', doneToday.name) : t('Workout done')) : routine ? todayName : t('Rest day')}</div>
+        <div className="home-hero-title">{S.active ? (editingSaved ? S.active.name : t('{0} (in progress)', S.active.name)) : doneToday ? (doneToday.name ? t('{0} (done)', doneToday.name) : t('Workout done'))  : routine ? todayName : !S.routines.length ? t('Start your plan') : t('Rest day')}</div>
         <div className="home-hero-sub">{routine ? exCount(routine.ex.length) : next && !doneToday ? t('Next session: {0}, {1}', t(DAYN[next.weekday]), next.routine.name) : t('Choose a workout or set up your weekly plan.')}</div>
         <div className="home-hero-bottom">
           <span className="home-hero-cta">{S.active ? t('Resume workout') : doneToday ? t('View workout') : routine ? t('Start workout') : t('Choose workout')} <Icon name="arrowRight" /></span>
