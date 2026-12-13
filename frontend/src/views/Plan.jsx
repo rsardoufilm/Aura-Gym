@@ -351,7 +351,7 @@ function Schedule({ S, update, nav, mode }) {
         {dayRow(selectedDay)}
         <div className="plan-selected-actions">
           <span className="small dim">{dayRoutines(selectedDay).length ? t('Tap to edit this day') : t('No workout planned for this day')}</span>
-          <Button size="sm" variant="tinted" icon="calendar" onClick={() => dayAssignSheet(selectedDay)}>{dayRoutines(selectedDay).length ? t('Edit day') : t('Set workout')}</Button>
+          <Button size="sm" variant="tinted" icon="calendar" onClick={e => { e.stopPropagation(); dayAssignSheet(selectedDay) }}>{dayRoutines(selectedDay).length ? t('Edit day') : t('Set workout')}</Button>
         </div>
       </section>
     </>} : <div className="rotation">
