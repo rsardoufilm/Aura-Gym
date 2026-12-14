@@ -114,11 +114,17 @@ export async function firebaseGoogleSignIn() {
   requireFirebase()
   const provider = new GoogleAuthProvider()
   provider.setCustomParameters({ prompt: 'select_account' })
+  // Mobile browsers behave more reliably with a full-page redirect than a popup.
+  const mobileBrowser = /Android|iPhone|iPad|iPod/i.test(globalThis.navigator?.userAgent || '')
+  if (mobileBrowser) {
+    await signInWithRedirect(auth, provider)
+    return null
+  }
   try {
     const result = await signInWithPopup(auth, provider)
     return firebaseUser(result.user)
   } catch (error) {
-    // Popup blockers and mobile browsers often require a full-page redirect.
+    // Popup blockers and restricted environments fall back to a full-page redirect.
     if (['auth/popup-blocked', 'auth/operation-not-supported-in-this-environment'].includes(error?.code)) {
       await signInWithRedirect(auth, provider)
       return null
