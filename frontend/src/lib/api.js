@@ -3,7 +3,7 @@ import { t } from './i18n-core.js'
 import { MOBILE } from './mobile.js'
 import { appBase } from './app-base.js'
 import { nativeFetch } from './capacitor-fetch.js'
-import { FIREBASE_WEB_PLATFORM, FIREBASE_WEB_CONFIGURED, currentFirebaseUser, firebaseSignOut } from './firebase-client.js'
+import { FIREBASE_WEB_PLATFORM, FIREBASE_WEB_READY, currentFirebaseUser, firebaseSignOut } from './firebase-client.js'
 import { readFirebaseState, writeFirebaseState } from './firebase-sync.js'
 
 export const IS_APPLE = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)
@@ -65,7 +65,7 @@ export async function api(path, opts) {
   // instead of silently issuing broken /api requests to Cloudflare Pages. Capacitor keeps its
   // paired-server transport below, unchanged.
   if (FIREBASE_WEB_PLATFORM) {
-    if (!FIREBASE_WEB_CONFIGURED) {
+    if (!FIREBASE_WEB_READY) {
       throw failure(t('Firebase não está configurado neste site. Seus dados continuam salvos neste aparelho.'), 'firebase-not-configured', 503)
     }
     const method = String(init.method || 'GET').toUpperCase()
