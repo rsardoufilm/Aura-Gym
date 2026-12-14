@@ -505,20 +505,32 @@ export function bestWeightFor(S, exId, as) {
  * other days. Once the session is done the pin is fulfilled and the day reads as if unpinned.
  */
 export function effectiveRoutineIds(S, iso, today = todayISO()) {
-  const ov = S.dayPlan[iso]
+  // These readers are also used while a profile is being restored. Treat a partial Firestore
+  // partition or an old local copy as an empty container, never as a render-time exception.
+  const source = S && typeof S === 'object' ? S : {}
+  const routines = Array.isArray(source.routines) ? source.routines.filter(r => r && typeof r === 'object') : []
+  const state = {
+    ...source,
+    routines,
+    week: source.week && typeof source.week === 'object' && !Array.isArray(source.week) ? source.week : {},
+    dayPlan: source.dayPlan && typeof source.dayPlan === 'object' && !Array.isArray(source.dayPlan) ? source.dayPlan : {},
+  }
+  const ov = state.dayPlan[iso]
   if (ov === 'rest') return []
-  const pin = pinState(S, ov)
-  if (!pin && ov && S.routines.some(r => r.id === ov)) return [ov]
+  const pin = pinState(state, ov)
+  if (!pin && ov && routines.some(r => r.id === ov)) return [ov]
   const wd = new Date(iso + 'T12:00:00').getDay()
-  const weekday = [].concat(S.week[wd] || []).filter(id => S.routines.some(r => r.id === id))
-  const q = pin === 'open' ? ov : queueNext(S, iso, today)
+  const weekday = [].concat(state.week[wd] || []).filter(id => routines.some(r => r.id === id))
+  const q = pin === 'open' ? ov : queueNext(state, iso, today)
   // The planner's weekday pointers stay hidden on the queue's day even when it has no session for
   // it (every remaining one pinned to another day): those sessions have their days.
-  const own = q || queueLiveOn(S, iso, today) ? weekday.filter(id => !S.queue.ids.includes(id)) : weekday
+  const queueIds = Array.isArray(state.queue?.ids) ? state.queue.ids : []
+  const own = q || queueLiveOn(state, iso, today) ? weekday.filter(id => !queueIds.includes(id)) : weekday
   return q ? [q, ...own] : own
 }
 export function effectiveRoutines(S, iso) {
-  return effectiveRoutineIds(S, iso).map(id => S.routines.find(r => r.id === id)).filter(Boolean)
+  const routines = Array.isArray(S?.routines) ? S.routines : []
+  return effectiveRoutineIds(S, iso).map(id => routines.find(r => r?.id === id)).filter(Boolean)
 }
 export const effectiveRoutineId = (S, iso) => effectiveRoutineIds(S, iso)[0] ?? null
 export const effectiveRoutine = (S, iso) => effectiveRoutines(S, iso)[0] ?? null
