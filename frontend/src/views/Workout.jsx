@@ -284,28 +284,36 @@ function ExerciseBlock({ entryIdx, compact, dense, editing, onToggle, onToggleSi
   // O histórico é somente leitura; a aplicação afeta apenas as séries ainda abertas de hoje.
   const smartSuggestion = !editing && !S.active.backfill && entry.sets.some(row => !row.done && !isWarmupRow(row)) ? smartProgressionFor(H, entry) : null
   const applySmartSuggestion = () => {
-    update(s => inEntryUnit(s, entryIdx, current => {
-      const suggestion = smartSuggestion
-      if (!suggestion) return
-      current.sets = current.sets.map(row => {
-        if (row.done || isWarmupRow(row)) return row
-        if (isSideSet(row)) {
-          const sides = Object.fromEntries(['L', 'R'].map(side => [side, {
-            ...row.sides[side],
+    let applied = false
+    try {
+      update(s => inEntryUnit(s, entryIdx, current => {
+        if (!current || current.id !== entry.id || !current.sets.some(row => !row.done && !isWarmupRow(row))) return
+        const suggestion = smartSuggestion
+        if (!suggestion) return
+        current.sets = current.sets.map(row => {
+          if (row.done || isWarmupRow(row)) return row
+          if (isSideSet(row)) {
+            const sides = Object.fromEntries(['L', 'R'].map(side => [side, {
+              ...row.sides[side],
+              ...(suggestion.apply.weight != null ? { w: suggestion.apply.weight } : {}),
+              ...(suggestion.apply.reps != null ? { r: suggestion.apply.reps / 2 } : {}),
+            }]))
+            return syncSideAggregate({ ...row, sides })
+          }
+          return {
+            ...row,
             ...(suggestion.apply.weight != null ? { w: suggestion.apply.weight } : {}),
-            ...(suggestion.apply.reps != null ? { r: suggestion.apply.reps / 2 } : {}),
-          }]))
-          return syncSideAggregate({ ...row, sides })
-        }
-        return {
-          ...row,
-          ...(suggestion.apply.weight != null ? { w: suggestion.apply.weight } : {}),
-          ...(suggestion.apply.reps != null ? { r: suggestion.apply.reps } : {}),
-        }
-      })
-      current.target = { ...(current.target || {}), ...suggestion.apply }
-    }), true)
-    useUI.getState().toast(t('Suggestion applied to open sets'))
+            ...(suggestion.apply.reps != null ? { r: suggestion.apply.reps } : {}),
+          }
+        })
+        current.target = { ...(current.target || {}), ...suggestion.apply }
+        applied = true
+      }), true)
+      useUI.getState().toast(t(applied ? 'Suggestion applied to open sets' : 'No open sets to update'))
+    } catch (error) {
+      console.error('[Aura Gym] Could not apply progression suggestion', error)
+      useUI.getState().toast(t('Could not apply suggestion. Please try again.'))
+    }
   }
   // The plan this exercise was built from (issue #275), on one quiet line in every view — the
   // routine's "2 × 10" is the thing the rows are measured against. When today's rows open
