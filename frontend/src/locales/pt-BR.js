@@ -2540,27 +2540,6 @@ const PT_BR_LANGUAGE_CLEANUP = {
   'Not heard from yet': 'Ainda não houve contato',
   'In the Zepp app, open the openGym watch app’s settings and type in this address and code. The code lasts ten minutes.': 'No aplicativo Zepp, abra as configurações do app Aura Gym no relógio e informe este endereço e o código. O código vale por dez minutos.',
   'Amazfit and other Zepp OS watches talk to openGym through this server. Pair one and your workouts show up on your wrist.': 'Relógios Amazfit e outros modelos com Zepp OS se conectam ao Aura Gym por meio deste servidor. Pareie um relógio para acompanhar seus treinos no pulso.',
-  // --- Conta e nuvem Firebase ---
-  'Nuvem conectada (Firebase)': 'Nuvem conectada (Firebase)',
-  'Modo local (sem configuração de nuvem)': 'Modo local (sem configuração de nuvem)',
-  'Firebase Authentication e Cloud Firestore estão inicializados neste site.': 'Firebase Authentication e Cloud Firestore estão inicializados neste site.',
-  'Configure as seis variáveis VITE_FIREBASE_* no Cloudflare Pages e publique novamente para ativar a nuvem.': 'Configure as seis variáveis VITE_FIREBASE_* no Cloudflare Pages e publique novamente para ativar a nuvem.',
-  'Modo local: a nuvem Firebase não está configurada neste deploy. Configure as seis variáveis VITE_FIREBASE_* no Cloudflare Pages e publique novamente para ativar o login.': 'Modo local: o Firebase não está configurado neste deploy. Cadastre as seis variáveis VITE_FIREBASE_* no Cloudflare Pages e publique novamente para ativar o login.',
-  'Entrar com Google': 'Entrar com Google',
-  'ou use seu e-mail': 'ou use seu e-mail',
-  'E-mail': 'E-mail',
-  'Senha': 'Senha',
-  'Criar conta': 'Criar conta',
-  'Criar conta com e-mail e senha': 'Criar conta com e-mail e senha',
-  'Já tenho uma conta. Entrar': 'Já tenho uma conta. Entrar',
-  'Continuar como visitante (local no aparelho)': 'Continuar como visitante (local no aparelho)',
-  'Conta Aura Gym': 'Conta Aura Gym',
-  'Conta conectada': 'Conta conectada',
-  'Sincronização na nuvem': 'Sincronização na nuvem',
-  'Seus treinos, rotinas, plano e preferências são sincronizados com segurança.': 'Seus treinos, rotinas, plano e preferências são sincronizados com segurança.',
-  'Seus dados ficam salvos apenas neste aparelho.': 'Seus dados ficam salvos apenas neste aparelho.',
-  'Atalhos de treino': 'Atalhos de treino',
-  'Atalhos NFC pessoais para iniciar um treino ou abrir um exercício.': 'Atalhos NFC pessoais para iniciar um treino ou abrir um exercício.',
 }
 
 const brandName = value => value.replace(/(^|[^A-Za-z0-9/.-])openGym(?=$|[^A-Za-z0-9./:-])/gi, '$1Aura Gym')
