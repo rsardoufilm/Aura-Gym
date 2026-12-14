@@ -1888,15 +1888,15 @@ function FirebaseAccountPage({ user, nav }) {
             disabled={busy || !FIREBASE_WEB_READY} minLength={6} required />
           {message && <p className="small" role="alert" style={{ color: 'var(--red)' }}>{message}</p>}
           <div style={{ height: 10 }} />
-          <Button block type="submit" variant="primary" disabled={busy || !FIREBASE_WEB_READY}>
+          <Button style={{ width: '100%' }} type="submit" variant="primary" disabled={busy || !FIREBASE_WEB_READY}>
             {busy ? t('Aguarde...') : mode === 'register' ? t('Criar conta') : t('Entrar')}
           </Button>
         </form>
-        <Button block variant="ghost" disabled={busy || !FIREBASE_WEB_READY}
+        <Button style={{ width: '100%' }} variant="ghost" disabled={busy || !FIREBASE_WEB_READY}
           onClick={() => { setMode(value => value === 'signin' ? 'register' : 'signin'); setMessage('') }}>
           {mode === 'register' ? t('Já tenho uma conta. Entrar') : t('Criar conta com e-mail e senha')}
         </Button>
-        <Button block variant="ghost" className="dim" icon="play" disabled={busy}
+        <Button style={{ width: '100%' }} variant="ghost" className="dim" icon="play" disabled={busy}
           onClick={() => { setGuest(true); nav('/home') }}>
           {'Continuar como visitante (local no aparelho)'}
         </Button>
