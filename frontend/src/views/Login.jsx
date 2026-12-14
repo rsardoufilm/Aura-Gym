@@ -99,8 +99,15 @@ export default function Login() {
     // setUser marks the current local copy for adoption. adoptProfile uses the store's existing
     // merge/conflict logic, so workouts and routines are never blindly overwritten.
     setUser(user, { adopt: true })
-    await adoptProfile(askAddDeviceData)
-    useUI.getState().toast(t('Conta conectada. Seus dados foram sincronizados.'))
+    try {
+      await adoptProfile(askAddDeviceData)
+      useUI.getState().toast(t('Conta conectada. Seus dados foram sincronizados.'))
+    } catch (error) {
+      // The account remains signed in and the adoption stays held for a later retry. The
+      // local visitor copy is never cleared because a network request failed.
+      console.warn('[Aura Gym] Sincronização inicial pendente:', error?.code || error)
+      useUI.getState().toast(t('Conta conectada. A sincronização está pendente; seus dados locais foram preservados.'))
+    }
   }
   const signInGoogle = async () => {
     if (firebaseBusy) return
