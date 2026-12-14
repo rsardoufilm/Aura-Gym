@@ -13,6 +13,10 @@ import { askAddDeviceData } from '../sheets.jsx'
 import { passwordOn, PasswordRegisterForm, openPasswordSignIn } from '../components/PasswordAuth.jsx'
 import { openDeviceLinkRedeem } from '../components/Passkeys.jsx'
 import { openLostAccess } from '../components/LostAccess.jsx'
+import {
+  FIREBASE_WEB_PLATFORM, FIREBASE_WEB_CONFIGURED, firebaseGoogleSignIn,
+  firebaseEmailSignIn, firebaseEmailRegister, firebaseError,
+} from '../lib/firebase-client.js'
 
 function RegisterSheet({ close }) {
   const { setUser, pushState, pullState, loadConfig } = useStore()
@@ -69,6 +73,11 @@ function RegisterSheet({ close }) {
 
 export default function Login() {
   const { setUser, adoptProfile, setGuest } = useStore()
+  const [firebaseEmail, setFirebaseEmail] = useState('')
+  const [firebasePassword, setFirebasePassword] = useState('')
+  const [firebaseMode, setFirebaseMode] = useState('signin')
+  const [firebaseBusy, setFirebaseBusy] = useState(false)
+  const [firebaseMessage, setFirebaseMessage] = useState('')
   const config = useStore(s => s.config)
   const canGuest = guestAllowed(config)
   const pwOn = passwordOn(config)
@@ -84,6 +93,85 @@ export default function Login() {
     <h1 className="t-large" style={{ fontWeight: 700, margin: '10px 0 4px' }}>Aura Gym</h1>
   </>
   const wrap = { display: 'flex', flexDirection: 'column', justifyContent: 'center', minHeight: '78vh', textAlign: 'center' }
+
+  const finishFirebaseSignIn = async user => {
+    if (!user) return
+    // setUser marks the current local copy for adoption. adoptProfile uses the store's existing
+    // merge/conflict logic, so workouts and routines are never blindly overwritten.
+    setUser(user, { adopt: true })
+    await adoptProfile(askAddDeviceData)
+    useUI.getState().toast(t('Conta conectada. Seus dados foram sincronizados.'))
+  }
+  const signInGoogle = async () => {
+    if (firebaseBusy) return
+    setFirebaseBusy(true); setFirebaseMessage('')
+    try {
+      const user = await firebaseGoogleSignIn()
+      // A redirect returns null; boot() completes adoption after Firebase restores the session.
+      if (user) await finishFirebaseSignIn(user)
+    } catch (error) { setFirebaseMessage(firebaseError(error)) }
+    finally { setFirebaseBusy(false) }
+  }
+  const submitFirebaseEmail = async event => {
+    event.preventDefault()
+    if (firebaseBusy) return
+    const email = firebaseEmail.trim()
+    if (!email || !email.includes('@')) { setFirebaseMessage(t('Digite um e-mail válido.')); return }
+    if (firebasePassword.length < 6) { setFirebaseMessage(t('A senha precisa ter pelo menos 6 caracteres.')); return }
+    setFirebaseBusy(true); setFirebaseMessage('')
+    try {
+      const user = firebaseMode === 'register'
+        ? await firebaseEmailRegister(email, firebasePassword)
+        : await firebaseEmailSignIn(email, firebasePassword)
+      await finishFirebaseSignIn(user)
+    } catch (error) { setFirebaseMessage(firebaseError(error)) }
+    finally { setFirebaseBusy(false) }
+  }
+
+  // The public Cloudflare Pages build uses Firebase on the web only. Without its six public
+  // configuration values, the app deliberately remains local and never calls a missing /api.
+  if (FIREBASE_WEB_PLATFORM && !DEMO) return (
+    <div className="narrow" style={wrap}>
+      {head}
+      <div className="muted" style={{ marginBottom: 24 }}>{t('Seu treino fica salvo neste aparelho. Entre para sincronizar seus dados entre dispositivos.')}</div>
+      {FIREBASE_WEB_CONFIGURED ? <>
+        <Button variant="primary" icon="google" disabled={firebaseBusy} onClick={signInGoogle}>
+          {t('Entrar com Google')}
+        </Button>
+        <div style={{ height: 18 }} />
+        <div className="muted small" style={{ marginBottom: 10 }}>{t('ou use seu e-mail')}</div>
+        <form onSubmit={submitFirebaseEmail} noValidate>
+          <input className="input" type="email" name="email" autoComplete="email" inputMode="email"
+            placeholder={t('E-mail')} value={firebaseEmail} onChange={event => setFirebaseEmail(event.target.value)}
+            required style={{ textAlign: 'start' }} />
+          <div style={{ height: 10 }} />
+          <input className="input" type="password" name="password"
+            autoComplete={firebaseMode === 'register' ? 'new-password' : 'current-password'}
+            placeholder={t('Senha')} value={firebasePassword}
+            onChange={event => setFirebasePassword(event.target.value)} required minLength={6}
+            style={{ textAlign: 'start' }} />
+          {firebaseMessage && <div className="small" role="alert" style={{ color: 'var(--red)', textAlign: 'start', marginTop: 10 }}>{firebaseMessage}</div>}
+          <div style={{ height: 12 }} />
+          <Button type="submit" variant="primary" disabled={firebaseBusy}>
+            {firebaseBusy ? t('Aguarde...') : firebaseMode === 'register' ? t('Criar conta') : t('Entrar')}
+          </Button>
+        </form>
+        <Button variant="ghost" className="dim" disabled={firebaseBusy}
+          onClick={() => { setFirebaseMode(v => v === 'signin' ? 'register' : 'signin'); setFirebaseMessage('') }}>
+          {firebaseMode === 'register' ? t('Já tenho uma conta. Entrar') : t('Criar conta com e-mail e senha')}
+        </Button>
+      </> : <div className="card small muted" role="status" style={{ textAlign: 'start', marginBottom: 14 }}>
+        {t('A sincronização na nuvem ainda não foi configurada neste site. Você pode usar o Aura Gym normalmente no modo visitante.')}
+      </div>}
+      <div style={{ height: 10 }} />
+      <Button variant="ghost" className="dim" icon="play" onClick={() => setGuest(true)}>
+        {t('Continuar como visitante')}
+      </Button>
+      <div className="dim small" style={{ marginTop: 22, lineHeight: 1.5 }}>
+        {t('No modo visitante, seus dados ficam apenas neste aparelho.')}
+      </div>
+    </div>
+  )
 
   // Demo build: no backend to sign in against — the only way in is the local guest profile.
   if (DEMO) return (
