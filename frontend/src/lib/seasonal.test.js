@@ -46,10 +46,11 @@ describe('the Halloween window', () => {
 
 describe('the choice', () => {
   const oct = local(2026, 10, 25), may = local(2026, 5, 3)
-  it('absent, or a value it does not know, reads as Off; Auto is explicit', () => {
-    expect(seasonChoice({}, 'halloween')).toBe('off')
+  it('missing preferences read as Auto; unknown values fail safely to Off', () => {
+    expect(seasonChoice({}, 'halloween')).toBe('auto')
     expect(seasonChoice({ seasonal: { halloween: 'spooky' } }, 'halloween')).toBe('off')
-    expect(themeOn({}, 'halloween', oct)).toBe(false)
+    expect(themeOn({}, 'halloween', oct)).toBe(true)
+    expect(themeOn({}, 'halloween', may)).toBe(false)
     expect(themeOn({ seasonal: { halloween: 'auto' } }, 'halloween', oct)).toBe(true)
     expect(themeOn({ seasonal: { halloween: 'auto' } }, 'halloween', may)).toBe(false)
   })
@@ -145,7 +146,7 @@ describe('the Christmas window', () => {
 
   it('Auto, On and Off, and the festive colours only when chosen', () => {
     const dec = local(2026, 12, 5), jul = local(2027, 7, 4)
-    expect(themeOn({}, 'christmas', dec)).toBe(false)
+    expect(themeOn({}, 'christmas', dec)).toBe(true)
     expect(themeOn({ seasonal: { christmas: 'auto' } }, 'christmas', dec)).toBe(true)
     expect(themeOn({ seasonal: { christmas: 'off' } }, 'christmas', dec)).toBe(false)
     expect(activeSeason({ seasonal: { christmas: 'off' } }, dec)).toBe(null)
