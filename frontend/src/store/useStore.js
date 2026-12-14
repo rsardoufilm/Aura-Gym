@@ -316,13 +316,8 @@ export function draftOf(prev) {
 // rather than English; the boot script in index.html mirrors this check for the
 // pre-paint direction. The choice is persisted like any other setting once the user
 // picks a language.
-const detectedLang = () => {
-  try {
-    const base = (navigator.language || '').toLowerCase().split('-')[0]
-    if (RTL_LANGS.has(base)) return base
-  } catch (e) { /* ignore */ }
-  return 'pt-BR'
-}
+// Aura Gym's product default is Brazilian Portuguese, regardless of browser language.
+const detectedLang = () => 'pt-BR'
 
 // A copy started from nothing on this device. `langAuto` marks its language as one nobody has
 // picked yet, so the instance's DEFAULT_LANG or the browser's language may set it
