@@ -26,7 +26,7 @@ import { sampleCue } from '../lib/spoken-cues.js'
 import { muscleTargetsSheet } from '../components/WeeklySets.jsx'
 import { aboutYouSheet } from '../components/StrengthLevel.jsx'
 import { api, webauthnOK, passkeyRegister, passkeyError, IS_ANDROID } from '../lib/api.js'
-import { FIREBASE_WEB_PLATFORM, FIREBASE_WEB_READY, firebaseSignOut } from '../lib/firebase-client.js'
+import { FIREBASE_WEB_PLATFORM, FIREBASE_WEB_READY, firebaseSignOut, firebaseGoogleSignIn, firebaseEmailSignIn, firebaseEmailRegister, firebaseError } from '../lib/firebase-client.js'
 import { pushSupported, enablePush, disablePush, sendTestPush, syncPushSubscription } from '../lib/push.js'
 import { wakeLockSupported } from '../lib/wakelock.js'
 import { t, tn, LANGS, INSTR_LANGS, EXERCISE_NAME_LANGS, baseLang, dateLocale } from '../lib/i18n.js'
@@ -1805,9 +1805,13 @@ function AccountIdRow({ id }) {
 
 /** Conta Firebase no navegador. O logout preserva a cópia local para o modo visitante. */
 function FirebaseAccountPage({ user, nav }) {
-  const { setUser, setGuest } = useStore()
+  const { setUser, setGuest, adoptProfile } = useStore()
   const toast = useUI(s => s.toast)
   const [busy, setBusy] = useState(false)
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [mode, setMode] = useState('signin')
+  const [message, setMessage] = useState('')
   const leave = async () => {
     if (busy) return
     setBusy(true)
@@ -1821,9 +1825,45 @@ function FirebaseAccountPage({ user, nav }) {
       toast(error?.message || t('Não foi possível sair da conta. Tente novamente.'))
     } finally { setBusy(false) }
   }
-  const enter = () => { setGuest(false); nav('/home') }
+  const finishSignIn = async account => {
+    if (!account) return
+    setUser(account, { adopt: true })
+    setGuest(false)
+    try {
+      await adoptProfile()
+      toast(t('Conta conectada. Seus dados foram sincronizados.'))
+    } catch (error) {
+      console.warn('[Aura Gym] Sincronização inicial pendente:', error?.code || error)
+      toast(t('Conta conectada. A sincronização está pendente; seus dados locais foram preservados.'))
+    }
+    setPassword('')
+  }
+  const google = async () => {
+    if (busy || !FIREBASE_WEB_READY) return
+    setBusy(true); setMessage('')
+    try { await finishSignIn(await firebaseGoogleSignIn()) }
+    catch (error) { setMessage(firebaseError(error)) }
+    finally { setBusy(false) }
+  }
+  const submit = async event => {
+    event.preventDefault()
+    if (busy || !FIREBASE_WEB_READY) return
+    if (!email.trim() || !email.includes('@')) { setMessage(t('Digite um e-mail válido.')); return }
+    if (password.length < 6) { setMessage(t('A senha precisa ter pelo menos 6 caracteres.')); return }
+    setBusy(true); setMessage('')
+    try {
+      const account = mode === 'register'
+        ? await firebaseEmailRegister(email, password)
+        : await firebaseEmailSignIn(email, password)
+      await finishSignIn(account)
+    } catch (error) { setMessage(firebaseError(error)) }
+    finally { setBusy(false) }
+  }
   return <>
     <Section title={t('Conta Aura Gym')}>
+      <Row icon="cloud" iconTint={FIREBASE_WEB_READY ? "var(--green)" : "var(--grey)"}
+        title={FIREBASE_WEB_READY ? t('Nuvem conectada (Firebase)') : t('Modo local (sem configuração de nuvem)')}
+        subtitle={FIREBASE_WEB_READY ? t('Firebase Authentication e Cloud Firestore estão inicializados neste site.') : t('Configure as seis variáveis VITE_FIREBASE_* no Cloudflare Pages e publique novamente para ativar a nuvem.')} />
       {user ? <>
         <Row icon="personCircle" iconTint="var(--blue)" title={user.name || t('Conta conectada')}
           subtitle={user.email || t('Conta Google')} />
@@ -1832,10 +1872,33 @@ function FirebaseAccountPage({ user, nav }) {
       </> : <>
         <Row icon="personCircle" iconTint="var(--grey)" title={t('Modo visitante')}
           subtitle={t('Seus dados ficam salvos apenas neste aparelho.')} />
-        {FIREBASE_WEB_READY && <Row icon="cloud" iconTint="var(--blue)" title={t('Entrar ou criar conta')}
-          subtitle={t('Sincronize seus dados entre dispositivos.')} accessory="chevron" onClick={enter} />}
-        {!FIREBASE_WEB_READY && <Row icon="info" iconTint="var(--grey)" title={t('Sincronização não configurada')}
-          subtitle={t('O app continua funcionando offline.')} />}
+        <Button variant="primary" icon="google" disabled={busy || !FIREBASE_WEB_READY} onClick={google}>
+          {t('Entrar com Google')}
+        </Button>
+        <div className="small muted" style={{ textAlign: 'center', margin: '10px 0' }}>{t('ou use seu e-mail')}</div>
+        <form onSubmit={submit} noValidate>
+          <input className="input" type="email" autoComplete="email" inputMode="email"
+            placeholder={t('E-mail')} value={email} onChange={event => setEmail(event.target.value)}
+            disabled={busy || !FIREBASE_WEB_READY} required />
+          <div style={{ height: 8 }} />
+          <input className="input" type="password"
+            autoComplete={mode === 'register' ? 'new-password' : 'current-password'}
+            placeholder={t('Senha')} value={password} onChange={event => setPassword(event.target.value)}
+            disabled={busy || !FIREBASE_WEB_READY} minLength={6} required />
+          {message && <p className="small" role="alert" style={{ color: 'var(--red)' }}>{message}</p>}
+          <div style={{ height: 10 }} />
+          <Button block type="submit" variant="primary" disabled={busy || !FIREBASE_WEB_READY}>
+            {busy ? t('Aguarde...') : mode === 'register' ? t('Criar conta') : t('Entrar')}
+          </Button>
+        </form>
+        <Button block variant="ghost" disabled={busy || !FIREBASE_WEB_READY}
+          onClick={() => { setMode(value => value === 'signin' ? 'register' : 'signin'); setMessage('') }}>
+          {mode === 'register' ? t('Já tenho uma conta. Entrar') : t('Criar conta com e-mail e senha')}
+        </Button>
+        <Button block variant="ghost" className="dim" icon="play" disabled={busy}
+          onClick={() => { setGuest(true); nav('/home') }}>
+          {t('Continuar como visitante (local no aparelho)')}
+        </Button>
       </>}
     </Section>
     {user && <Section>
