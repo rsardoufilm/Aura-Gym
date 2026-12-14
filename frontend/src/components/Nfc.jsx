@@ -75,11 +75,12 @@ export function WriteSticker({ url, close }) {
 
 function StickerSetup({ close }) {
   const S = useStore(s => s.S)
-  const cards = S.checkIn !== false && Array.isArray(S.gymCards) ? S.gymCards : []
+  // NFC tags are personal workout shortcuts only; membership/check-in codes are no longer offered.
+  const cards = []
   const [mode, setMode] = useState('start')
   const [card, setCard] = useState(() => (cards.some(c => c.id === S.lastGymCardId) ? S.lastGymCardId : cards[0]?.id) || null)
   const checkin = mode === 'checkin' && cards.length > 0
-  const url = tagUrl({ kind: 'checkin', start: !checkin, card: checkin && cards.length > 1 ? card : null })
+  const url = tagUrl({ kind: 'checkin', start: true, card: null })
   return <>
     <h3>{t('Set up an NFC sticker')}</h3>
     <div className="small muted" style={{ marginBottom: 10 }}>{t('Put it on your locker, your bag or the gym door. One tap with your phone and you’re in.')}</div>
