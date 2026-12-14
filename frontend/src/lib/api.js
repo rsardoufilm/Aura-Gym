@@ -3,6 +3,8 @@ import { t } from './i18n-core.js'
 import { MOBILE } from './mobile.js'
 import { appBase } from './app-base.js'
 import { nativeFetch } from './capacitor-fetch.js'
+import { FIREBASE_WEB_PLATFORM, FIREBASE_WEB_CONFIGURED, currentFirebaseUser, firebaseSignOut } from './firebase-client.js'
+import { readFirebaseState, writeFirebaseState } from './firebase-sync.js'
 
 export const IS_APPLE = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)
 export const IS_ANDROID = /Android/.test(navigator.userAgent)
@@ -59,6 +61,34 @@ function refusal(status, body) {
 
 export async function api(path, opts) {
   const { timeout, ...init } = opts || {}
+  // Browser deployments use Firebase exclusively. Unknown legacy endpoints are refused locally
+  // instead of silently issuing broken /api requests to Cloudflare Pages. Capacitor keeps its
+  // paired-server transport below, unchanged.
+  if (FIREBASE_WEB_PLATFORM) {
+    if (!FIREBASE_WEB_CONFIGURED) {
+      throw failure(t('Firebase não está configurado neste site. Seus dados continuam salvos neste aparelho.'), 'firebase-not-configured', 503)
+    }
+    const method = String(init.method || 'GET').toUpperCase()
+    if (path === '/api/config' && method === 'GET') {
+      return { allow_guest: true, password_login: true, invite_only: false, firebase: true }
+    }
+    if (path === '/api/me' && method === 'GET') {
+      const user = await currentFirebaseUser()
+      if (!user) throw failure(t('Entre na sua conta para continuar.'), 'unauthenticated', 401)
+      return { user }
+    }
+    if (path === '/api/data' && method === 'GET') return readFirebaseState()
+    if (path === '/api/data' && method === 'PUT') {
+      let body
+      try { body = JSON.parse(init.body || '{}') } catch { throw failure(t('Os dados enviados são inválidos.'), 'invalid-json', 400) }
+      return writeFirebaseState(body)
+    }
+    if (path === '/api/logout' && method === 'POST') {
+      await firebaseSignOut()
+      return { ok: true }
+    }
+    throw failure(t('Este recurso ainda não está disponível na sincronização Firebase.'), 'firebase-endpoint-unsupported', 501)
+  }
   // A phone with no server to talk to: local mode, or a pairing that is gone. There is no
   // relative URL to fall back on here — the WebView's own origin is Capacitor's local asset
   // server, which answers ANY path, PUT included, with index.html and a 200, so a push "landed"
