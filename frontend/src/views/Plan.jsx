@@ -6,7 +6,7 @@ import { DAYN, DAYS, weekOrder, weekStartOf, uid, exCount, routineCount, todayIS
 import { t } from '../lib/i18n.js'
 import {
   dayAssignSheet, starterPlanSheet, confirmSheet, menuSheet,
-  planHasRoutines, exportPlanFile, printWholePlan, importPlanFile,
+  planHasRoutines, exportPlanFile, printWholePlan, importPlanFile, startFlow,
 } from '../sheets.jsx'
 import Icon from '../components/Icon.jsx'
 import EmptyState from '../components/EmptyState.jsx'
@@ -169,6 +169,13 @@ export default function Plan() {
   }
   const pickFile = ev => { const f = ev.target.files[0]; ev.target.value = ''; importPlanFile(f) }
 
+  // Criação manual usa a mesma coleção S.routines que o restante do aplicativo sincroniza.
+  const createCustomPlan = () => {
+    const routine = { id: uid(), name: t('New routine'), emoji: DEFAULT_GLYPH, ex: [], rirTarget: 2 }
+    update(s => { s.routines.push(routine) })
+    nav('/plan/r/' + routine.id)
+  }
+
   const mode = scheduleModeOf(S)
   // A running programme wrote the schedule below (lib/programmes.js); the strip says whose it is.
   const progChip = programmeChip(S)
@@ -185,6 +192,20 @@ export default function Plan() {
     <input ref={fileRef} type="file" accept="application/json,.json" onChange={pickFile} hidden />
     <Segmented className="plan-views" tour="plan-views" value={view} onChange={setView}
       options={[{ value: 'schedule', label: t('Schedule') }, { value: 'routines', label: t('Routines') }]} />
+    <section className="plan-create-bento" aria-label={t('Create or start a workout')}>
+      <button type="button" className="plan-create-card plan-create-primary" onClick={createCustomPlan}>
+        <span className="plan-create-icon"><Icon name="plus" /></span>
+        <span className="plan-create-title">{t('Create a custom plan from scratch')}</span>
+        <span className="plan-create-copy">{t('Choose your sessions, exercises, sets, reps, rest and target effort.')}</span>
+        <span className="plan-create-action">{t('Build my plan')} <Icon name="arrowRight" /></span>
+      </button>
+      <button type="button" className="plan-create-card" onClick={() => startFlow([])}>
+        <span className="plan-create-icon"><Icon name="dumbbell" /></span>
+        <span className="plan-create-title">{t('Start a one-off workout')}</span>
+        <span className="plan-create-copy">{t('Train freely today without changing your weekly plan.')}</span>
+        <span className="plan-create-action">{t('Start free workout')} <Icon name="arrowRight" /></span>
+      </button>
+    </section>
     {progChip && <button type="button" className="prog-strip" onClick={() => nav('/plan/programmes')}>
       <Icon name="calendar" /><span className="grow">{S.programmes?.[S.programme?.id]?.name || t('Programme')}</span><span className="tag acc">{progChip}</span>
     </button>}
