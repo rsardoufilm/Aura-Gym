@@ -2,7 +2,7 @@
 // State is split into bounded documents under users/{uid}/state; the root user document
 // stores only metadata. The mobile apps continue using their existing paired-server flow.
 import {
-  collection, doc, runTransaction, serverTimestamp,
+  doc, runTransaction, serverTimestamp,
 } from 'firebase/firestore'
 import { db, currentFirebaseUser } from './firebase-client.js'
 
