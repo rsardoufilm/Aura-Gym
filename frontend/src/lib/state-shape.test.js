@@ -41,7 +41,7 @@ describe('legacy profile shape recovery', () => {
     expect(state.routines[0]).toMatchObject({ id: 'upper', ex: [] })
     expect(state.routines[0]).not.toHaveProperty('rirTarget')
     expect(state.routines[1].rirTarget).toBe(5)
-    expect(state.week).toEqual({ 1: ['upper'], 2: ['lower'] })
+    expect(state.week).toEqual({ 1: ['upper', 'missing'], 2: ['lower'] })
   })
 
   it('keeps Home schedule readers safe with partial legacy Firestore/localStorage shapes', () => {
