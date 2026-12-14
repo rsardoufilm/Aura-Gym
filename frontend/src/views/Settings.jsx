@@ -1832,7 +1832,7 @@ function FirebaseAccountPage({ user, nav }) {
       </> : <>
         <Row icon="personCircle" iconTint="var(--grey)" title={t('Modo visitante')}
           subtitle={t('Seus dados ficam salvos apenas neste aparelho.')} />
-        {FIREBASE_WEB_CONFIGURED && <Row icon="cloud" iconTint="var(--blue)" title={t('Entrar ou criar conta')}
+        {FIREBASE_WEB_READY && <Row icon="cloud" iconTint="var(--blue)" title={t('Entrar ou criar conta')}
           subtitle={t('Sincronize seus dados entre dispositivos.')} accessory="chevron" onClick={enter} />}
         {!FIREBASE_WEB_READY && <Row icon="info" iconTint="var(--grey)" title={t('Sincronização não configurada')}
           subtitle={t('O app continua funcionando offline.')} />}
