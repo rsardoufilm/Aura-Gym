@@ -14,7 +14,7 @@ import { passwordOn, PasswordRegisterForm, openPasswordSignIn } from '../compone
 import { openDeviceLinkRedeem } from '../components/Passkeys.jsx'
 import { openLostAccess } from '../components/LostAccess.jsx'
 import {
-  FIREBASE_WEB_PLATFORM, FIREBASE_WEB_CONFIGURED, firebaseGoogleSignIn,
+  FIREBASE_WEB_PLATFORM, FIREBASE_WEB_READY, firebaseGoogleSignIn,
   firebaseEmailSignIn, firebaseEmailRegister, firebaseError,
 } from '../lib/firebase-client.js'
 
@@ -134,7 +134,7 @@ export default function Login() {
     <div className="narrow" style={wrap}>
       {head}
       <div className="muted" style={{ marginBottom: 24 }}>{t('Seu treino fica salvo neste aparelho. Entre para sincronizar seus dados entre dispositivos.')}</div>
-      {FIREBASE_WEB_CONFIGURED ? <>
+      {FIREBASE_WEB_READY ? <>
         <Button variant="primary" disabled={firebaseBusy} onClick={signInGoogle}>
           {t('Entrar com Google')}
         </Button>
