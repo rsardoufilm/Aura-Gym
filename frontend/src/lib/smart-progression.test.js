@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { smartProgressionFor } from './smart-progression.js'
 
-const entry = { id: 'bench', rid: 'push', target: { mode: 'reps', sets: 3, repsMin: 8, reps: 10, weight: 60 } }
+const entry = { id: '0025', rid: 'push', target: { mode: 'reps', sets: 3, repsMin: 8, reps: 10, weight: 60 } }
 const state = (sets, rirTarget = 2) => ({
   unit: 'kg',
   routines: [{ id: 'push', rirTarget }],
-  workouts: [{ id: 'w1', d: '2026-12-10', start: 1, entries: [{ id: 'bench', rid: 'push', target: entry.target, sets }] }]
+  workouts: [{ id: 'w1', d: '2026-12-10', start: 1, entries: [{ id: '0025', rid: 'push', target: entry.target, sets }] }]
 })
 const setsAt = (reps, rir = 2, weight = 60) => reps.map(r => ({ done: true, w: weight, r, rir }))
 
