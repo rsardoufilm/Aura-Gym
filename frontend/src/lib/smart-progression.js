@@ -1,9 +1,9 @@
 // Sugestão local de sobrecarga progressiva. É uma orientação derivada do histórico;
 // não altera sessões concluídas nem grava contadores próprios no estado.
-import { lastEntryFor, modeOf } from './history.js'
+import { lastEntryFor, modeOf, isBw } from './history.js'
 import { rirOf } from './effort.js'
 import { isWarmupRow } from './workout-model.js'
-import { isAssisted, isBw } from './exercises.js'
+import { isAssisted } from './exercises.js'
 import { weightIncrement, stepWeight } from './progression.js'
 
 const round = value => Math.round(Number(value) * 10) / 10
@@ -24,9 +24,12 @@ export function smartProgressionFor(S, entry) {
 
   const target = entry.target || {}
   const routine = (S.routines || []).find(item => item.id === entry.rid)
-  const top = Math.max(1, Number(target.reps) || Number(last.target?.reps) || 10)
-  const bottom = Math.max(1, Math.min(top, Number(target.repsMin) || top))
-  const expectedSets = Math.max(1, Number(target.sets) || work.length)
+  // `planned` preserves the original range even when the existing progression engine has
+  // already moved today's working target to the lower end of that range.
+  const prescription = entry.planned || target
+  const top = Math.max(1, Number(prescription.reps) || Number(target.reps) || Number(last.target?.reps) || 10)
+  const bottom = Math.max(1, Math.min(top, Number(prescription.repsMin ?? target.repsMin) || top))
+  const expectedSets = Math.max(1, Number(prescription.sets ?? target.sets) || work.length)
   const targetRir = Math.max(0, Math.min(5, Number(target.rirTarget ?? routine?.rirTarget ?? 2)))
   const reps = work.map(set => Number(set.r) || 0)
   const minimumReps = Math.min(...reps)
@@ -44,7 +47,7 @@ export function smartProgressionFor(S, entry) {
   if (averageRir != null && averageRir < targetRir) {
     return {
       kind: 'hold', last, work, weight, reps: minimumReps, averageRir, targetRir, unit,
-      why: 'O esforço ficou acima do alvo. Mantenha a carga e consolide a execução antes de subir.',
+      why: 'Effort was harder than your target. Keep the load and consolidate your form before increasing it.',
       apply: { weight, reps: minimumReps }
     }
   }
@@ -53,14 +56,14 @@ export function smartProgressionFor(S, entry) {
     if (averageRir == null) {
       return {
         kind: 'effort', last, work, weight, reps: top, averageRir, targetRir, unit,
-        why: 'Você chegou ao topo da faixa, mas não registrou o RIR. Mantenha a carga e registre o esforço antes de aumentá-la.',
+        why: 'You reached the top of the range, but did not log RIR. Keep the load and record effort before increasing it.',
         apply: { weight, reps: top }
       }
     }
     if (bodyweight) {
       return {
         kind: 'reps', last, work, weight, reps: top + 1, averageRir, targetRir, unit,
-        why: 'Você completou todas as séries com esforço adequado. Tente mais uma repetição por série.',
+        why: 'You completed every set at the target effort. Try one more rep per set.',
         apply: { weight, reps: top + 1 }
       }
     }
@@ -69,8 +72,8 @@ export function smartProgressionFor(S, entry) {
       return {
         kind: 'up', last, work, weight, reps: bottom, averageRir, targetRir, unit,
         why: assisted
-          ? 'Você chegou ao topo da faixa com esforço adequado. Reduza a assistência em {0} {1} e volte a {2} repetições.'
-          : 'Você chegou ao topo da faixa com esforço adequado. Aumente a carga em {0} {1} e volte a {2} repetições.',
+          ? 'You reached the top of the range at the target effort. Reduce assistance by {0} {1} and return to {2} reps.'
+          : 'You reached the top of the range at the target effort. Increase the load by {0} {1} and return to {2} reps.',
         whyArgs: [increment, unit, bottom],
         apply: { weight: nextWeight, reps: bottom }
       }
@@ -80,7 +83,7 @@ export function smartProgressionFor(S, entry) {
   if (averageRir == null) {
     return {
       kind: 'effort', last, work, weight, reps: Math.min(top, Math.max(bottom, minimumReps + 1)), averageRir, targetRir, unit,
-      why: 'Mantenha a carga, busque mais uma repetição quando possível e registre o RIR para orientar a próxima progressão.',
+      why: 'Keep the load, try one more rep when possible, and log RIR to guide the next step.',
       apply: { weight, reps: Math.min(top, Math.max(bottom, minimumReps + 1)) }
     }
   }
@@ -88,7 +91,7 @@ export function smartProgressionFor(S, entry) {
   const nextReps = Math.min(top, Math.max(bottom, minimumReps + 1))
   return {
     kind: 'reps', last, work, weight, reps: nextReps, averageRir, targetRir, unit,
-    why: 'Mantenha a carga e tente {0} repetições por série, sem ultrapassar o esforço desejado.',
+    why: 'Keep the load and aim for {0} reps per set without exceeding your target effort.',
     whyArgs: [nextReps],
     apply: { weight, reps: nextReps }
   }
