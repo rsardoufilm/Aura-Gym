@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { api, setRemoteAuth } from '../lib/api.js'
-import { FIREBASE_WEB_CONFIGURED } from '../lib/firebase-client.js'
+import { FIREBASE_WEB_READY } from '../lib/firebase-client.js'
 import { localTZ } from '../lib/format.js'
 import { t } from '../lib/i18n.js'
 import { registerCustom, healCustomEx } from '../lib/exercises.js'
@@ -2110,7 +2110,7 @@ export const useStore = create((set, get) => {
       }
       // Cloudflare Pages without Firebase environment values is a safe local-only installation.
       // Do not probe a missing Node /api server; visitor data remains in Zustand/localStorage.
-      if (!FIREBASE_WEB_CONFIGURED) {
+      if (!FIREBASE_WEB_READY) {
         get().setGuest(true)
         finishBoot()
         return
@@ -2137,7 +2137,7 @@ export const useStore = create((set, get) => {
         if (!me.user?.id) throw Object.assign(new Error('no user'), { status: 200, code: 'bad-response' })
         // Firebase redirect sign-ins must adopt the existing local visitor copy on first boot.
         // The native/mobile path is untouched and keeps the server's previous behavior.
-        get().setUser(me.user, !MOBILE && FIREBASE_WEB_CONFIGURED ? { adopt: true } : undefined)
+        get().setUser(me.user, !MOBILE && FIREBASE_WEB_READY ? { adopt: true } : undefined)
         // Re-stamp the reminder's timezone on every load — keeps it correct if you're travelling,
         // without needing to revisit Settings.
         const restampTz = () => {
