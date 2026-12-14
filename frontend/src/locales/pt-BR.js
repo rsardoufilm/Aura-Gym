@@ -2680,6 +2680,8 @@ const PT_BR_LANGUAGE_CLEANUP = {
   'Last session: {0}': 'Última sessão: {0}',
   'Apply suggestion': 'Aplicar sugestão',
   'Suggestion applied to open sets': 'Sugestão aplicada às séries em aberto',
+  'No open sets to update': 'Não há séries em aberto para atualizar.',
+  'Could not apply suggestion. Please try again.': 'Não foi possível aplicar a sugestão. Tente novamente.',
   'Effort was harder than your target. Keep the load and consolidate your form before increasing it.': 'O esforço ficou acima do desejado. Mantenha a carga e consolide a execução antes de aumentar.',
   'You reached the top of the range, but did not log RIR. Keep the load and record effort before increasing it.': 'Você chegou ao topo da faixa, mas não registrou o RIR. Mantenha a carga e informe o esforço antes de aumentá-la.',
   'You completed every set at the target effort. Try one more rep per set.': 'Você completou todas as séries com esforço adequado. Tente mais uma repetição em cada série.',
