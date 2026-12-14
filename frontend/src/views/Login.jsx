@@ -141,35 +141,36 @@ export default function Login() {
     <div className="narrow" style={wrap}>
       {head}
       <div className="muted" style={{ marginBottom: 24 }}>{t('Seu treino fica salvo neste aparelho. Entre para sincronizar seus dados entre dispositivos.')}</div>
-      {FIREBASE_WEB_READY ? <>
-        <Button variant="primary" disabled={firebaseBusy} onClick={signInGoogle}>
+      {!FIREBASE_WEB_READY && <div className="card small muted" role="status" style={{ textAlign: 'start', marginBottom: 14 }}>
+        {t('Modo local: a nuvem Firebase não está configurada neste deploy. Configure as seis variáveis VITE_FIREBASE_* no Cloudflare Pages e publique novamente para ativar o login.')}
+      </div>}
+      <>
+        <Button variant="primary" disabled={firebaseBusy || !FIREBASE_WEB_READY} onClick={signInGoogle}>
           {t('Entrar com Google')}
         </Button>
         <div style={{ height: 18 }} />
         <div className="muted small" style={{ marginBottom: 10 }}>{t('ou use seu e-mail')}</div>
         <form onSubmit={submitFirebaseEmail} noValidate>
-          <input className="input" type="email" name="email" autoComplete="email" inputMode="email"
+          <input className="input" type="email" name="email" autoComplete="email" inputMode="email" disabled={!FIREBASE_WEB_READY}
             placeholder={t('E-mail')} value={firebaseEmail} onChange={event => setFirebaseEmail(event.target.value)}
             required style={{ textAlign: 'start' }} />
           <div style={{ height: 10 }} />
-          <input className="input" type="password" name="password"
+          <input className="input" type="password" name="password" disabled={!FIREBASE_WEB_READY}
             autoComplete={firebaseMode === 'register' ? 'new-password' : 'current-password'}
             placeholder={t('Senha')} value={firebasePassword}
             onChange={event => setFirebasePassword(event.target.value)} required minLength={6}
             style={{ textAlign: 'start' }} />
           {firebaseMessage && <div className="small" role="alert" style={{ color: 'var(--red)', textAlign: 'start', marginTop: 10 }}>{firebaseMessage}</div>}
           <div style={{ height: 12 }} />
-          <Button type="submit" variant="primary" disabled={firebaseBusy}>
+          <Button type="submit" variant="primary" disabled={firebaseBusy || !FIREBASE_WEB_READY}>
             {firebaseBusy ? t('Aguarde...') : firebaseMode === 'register' ? t('Criar conta') : t('Entrar')}
           </Button>
         </form>
-        <Button variant="ghost" className="dim" disabled={firebaseBusy}
+        <Button variant="ghost" className="dim" disabled={firebaseBusy || !FIREBASE_WEB_READY}
           onClick={() => { setFirebaseMode(v => v === 'signin' ? 'register' : 'signin'); setFirebaseMessage('') }}>
           {firebaseMode === 'register' ? t('Já tenho uma conta. Entrar') : t('Criar conta com e-mail e senha')}
         </Button>
-      </> : <div className="card small muted" role="status" style={{ textAlign: 'start', marginBottom: 14 }}>
-        {t('A sincronização na nuvem ainda não foi configurada neste site. Você pode usar o Aura Gym normalmente no modo visitante.')}
-      </div>}
+      </>
       <div style={{ height: 10 }} />
       <Button variant="ghost" className="dim" icon="play" onClick={() => setGuest(true)}>
         {t('Continuar como visitante')}
