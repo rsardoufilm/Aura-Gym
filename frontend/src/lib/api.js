@@ -75,10 +75,10 @@ export async function api(path, opts) {
     if (path === '/api/me' && method === 'GET') {
       const user = await currentFirebaseUser()
       if (!user) throw failure(t('Entre na sua conta para continuar.'), 'unauthenticated', 401)
-      await ensureFirebaseProfile()
+      // Authentication must remain usable offline; Firestore is touched only by the data sync.
       return { user }
     }
-    if (path === '/api/data' && method === 'GET') return readFirebaseState()
+    if (path === '/api/data' && method === 'GET') { await ensureFirebaseProfile(); return readFirebaseState() }
     if (path === '/api/data' && method === 'PUT') {
       let body
       try { body = JSON.parse(init.body || '{}') } catch { throw failure(t('Os dados enviados são inválidos.'), 'invalid-json', 400) }
