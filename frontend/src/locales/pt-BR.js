@@ -2684,9 +2684,9 @@ const PT_BR_LANGUAGE_CLEANUP = {
   'Você chegou ao topo da faixa, mas não registrou o RIR. Mantenha a carga e registre o esforço antes de aumentá-la.': 'Você chegou ao topo da faixa, mas não registrou o RIR. Mantenha a carga e informe o esforço antes de aumentá-la.',
   'Você completou todas as séries com esforço adequado. Tente mais uma repetição por série.': 'Você completou todas as séries com esforço adequado. Tente mais uma repetição em cada série.',
   'Mantenha a carga, busque mais uma repetição quando possível e registre o RIR para orientar a próxima progressão.': 'Mantenha a carga, tente mais uma repetição quando possível e registre o RIR para orientar a próxima progressão.',
-  'Mantenha a carga e tente {0} repetições por série, sem ultrapassar o esforço desejado.': 'Mantenha a carga e tente {0} repetições por série, sem ultrapassar o esforço desejado.',
-  'Você chegou ao topo da faixa com esforço adequado. Reduza a assistência em {0} {1} e volte a {2} repetições.': 'Você chegou ao topo da faixa com esforço adequado. Reduza a assistência em {0} {1} e volte a {2} repetições.',
-  'Você chegou ao topo da faixa com esforço adequado. Aumente a carga em {0} {1} e volte a {2} repetições.': 'Você chegou ao topo da faixa com esforço adequado. Aumente a carga em {0} {1} e volte a {2} repetições.',
+  'Keep the load and aim for {0} reps per set without exceeding your target effort.': 'Mantenha a carga e tente {0} repetições por série, sem ultrapassar o esforço desejado.',
+  'You reached the top of the range at the target effort. Reduce assistance by {0} {1} and return to {2} reps.': 'Você chegou ao topo da faixa com esforço adequado. Reduza a assistência em {0} {1} e volte a {2} repetições.',
+  'You reached the top of the range at the target effort. Increase the load by {0} {1} and return to {2} reps.': 'Você chegou ao topo da faixa com esforço adequado. Aumente a carga em {0} {1} e volte a {2} repetições.',
 }
 
 const brandName = value => value.replace(/(^|[^A-Za-z0-9/.-])openGym(?=$|[^A-Za-z0-9./:-])/gi, '$1Aura Gym')
