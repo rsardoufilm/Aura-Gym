@@ -76,16 +76,14 @@ describe('setting up a sticker', () => {
     expect(host.textContent).toContain('Sticker ready')
   })
 
-  it('a check-in sticker carries the chosen code when there are several', async () => {
+  it('does not expose legacy membership cards when setting up a personal shortcut', async () => {
     m.S.gymCards = [{ id: 'c1', label: 'City' }, { id: 'c2', label: 'Uni' }]
     m.S.lastGymCardId = 'c2'
     nfcStickerSheet()
     await openSheet()
-    await click(button('Just check in'))
-    expect(host.textContent).toContain('Which code')
-    await click(button('City'))
-    await click(button('Write sticker'))
-    expect(writeTag).toHaveBeenCalledWith('https://opengym.ch/nfc?do=checkin&card=c1', expect.anything())
+    expect(host.textContent).toContain('Start today’s workout')
+    expect(host.textContent).not.toContain('Just check in')
+    expect(host.textContent).not.toContain('Which code')
   })
 
   it('a failed write says why and offers to try again; a cancel goes quietly back', async () => {
@@ -137,11 +135,12 @@ describe('a tapped sticker', () => {
     expect(startFlow).toHaveBeenCalledTimes(1)
   })
 
-  it('a check-in sticker opens the code screen on its card', () => {
+  it('routes a legacy membership-card sticker to the personal workout flow on web', () => {
     m.S.gymCards = [{ id: 'c1' }, { id: 'c2' }]
+    m.S.lastGymCardId = 'c1'
     handleTagLink('https://opengym.ch/nfc?do=checkin&card=c2', 1000)
-    expect(m.S.lastGymCardId).toBe('c2')
-    expect(m.navs).toEqual(['/checkin'])
+    expect(m.S.lastGymCardId).toBe('c1')
+    expect(m.navs).toEqual(['/workout'])
   })
 
   it('a machine sticker jumps to its exercise in the session', () => {
