@@ -26,7 +26,7 @@ import { sampleCue } from '../lib/spoken-cues.js'
 import { muscleTargetsSheet } from '../components/WeeklySets.jsx'
 import { aboutYouSheet } from '../components/StrengthLevel.jsx'
 import { api, webauthnOK, passkeyRegister, passkeyError, IS_ANDROID } from '../lib/api.js'
-import { FIREBASE_WEB_PLATFORM, FIREBASE_WEB_CONFIGURED, firebaseSignOut } from '../lib/firebase-client.js'
+import { FIREBASE_WEB_PLATFORM, FIREBASE_WEB_READY, firebaseSignOut } from '../lib/firebase-client.js'
 import { pushSupported, enablePush, disablePush, sendTestPush, syncPushSubscription } from '../lib/push.js'
 import { wakeLockSupported } from '../lib/wakelock.js'
 import { t, tn, LANGS, INSTR_LANGS, EXERCISE_NAME_LANGS, baseLang, dateLocale } from '../lib/i18n.js'
@@ -1834,7 +1834,7 @@ function FirebaseAccountPage({ user, nav }) {
           subtitle={t('Seus dados ficam salvos apenas neste aparelho.')} />
         {FIREBASE_WEB_CONFIGURED && <Row icon="cloud" iconTint="var(--blue)" title={t('Entrar ou criar conta')}
           subtitle={t('Sincronize seus dados entre dispositivos.')} accessory="chevron" onClick={enter} />}
-        {!FIREBASE_WEB_CONFIGURED && <Row icon="info" iconTint="var(--grey)" title={t('Sincronização não configurada')}
+        {!FIREBASE_WEB_READY && <Row icon="info" iconTint="var(--grey)" title={t('Sincronização não configurada')}
           subtitle={t('O app continua funcionando offline.')} />}
       </>}
     </Section>
