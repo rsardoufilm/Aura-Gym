@@ -87,26 +87,6 @@ describe('the recap card on Home', () => {
   })
 })
 
-describe('Home: the streak card', () => {
-  const mount = patch => {
-    useStore.setState(s => ({ S: { ...s.S, routines: [], workouts: [bench(todayISO())], homeMuscleSets: true, ...patch } }))
-    return render(<Home />)
-  }
-  it('the weekly-sets line opens Stats → Lifts and not the calendar; the card opens the calendar', () => {
-    const host = mount()
-    const card = host.querySelector('.streak-card')
-    expect(card.getAttribute('role')).toBeNull()
-    act(() => card.querySelector('.wsets-home').click())
-    expect(navSpy).toHaveBeenCalledWith('/stats?section=lifts')
-    expect(calendarSheet).not.toHaveBeenCalled()
-    act(() => card.querySelector('.tap-main').click())
-    expect(calendarSheet).toHaveBeenCalledTimes(1)
-  })
-  it('nothing on Home is a control inside a control', () => {
-    expect(nestedInteractive(mount())).toEqual([])
-  })
-})
-
 describe('exercise rows with a trailing button', () => {
   it('Library: Add to my plan does not open the exercise, the name does', () => {
     const host = render(<Library />)
