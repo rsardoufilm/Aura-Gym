@@ -80,7 +80,7 @@ export function firebaseUser(user) {
 
 export async function currentFirebaseUser() {
   if (!auth) return null
-  const restored = await authReady
+  const restored = await authReady.catch(() => null)
   // auth.currentUser is refreshed by the first onAuthStateChanged callback above.
   return firebaseUser(auth.currentUser || restored)
 }
@@ -152,6 +152,10 @@ export async function firebaseEmailRegister(email, password) {
 }
 
 export async function firebaseSignOut() {
-  requireFirebase()
+  if (!auth) {
+    const error = new Error('Firebase Authentication não está disponível neste site.')
+    error.code = 'firebase-not-configured'
+    throw error
+  }
   await signOut(auth)
 }
