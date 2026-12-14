@@ -142,7 +142,7 @@ export default function Login() {
       {head}
       <div className="muted" style={{ marginBottom: 24 }}>{t('Seu treino fica salvo neste aparelho. Entre para sincronizar seus dados entre dispositivos.')}</div>
       {!FIREBASE_WEB_READY && <div className="card small muted" role="status" style={{ textAlign: 'start', marginBottom: 14 }}>
-        {t('Modo local: a nuvem Firebase não está configurada neste deploy. Configure as seis variáveis VITE_FIREBASE_* no Cloudflare Pages e publique novamente para ativar o login.')}
+        {'Modo local: o Firebase não está configurado neste deploy. Cadastre as seis variáveis VITE_FIREBASE_* no Cloudflare Pages e publique novamente para ativar o login.'}
       </div>}
       <>
         <Button variant="primary" disabled={firebaseBusy || !FIREBASE_WEB_READY} onClick={signInGoogle}>
