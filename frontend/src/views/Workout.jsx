@@ -36,12 +36,13 @@ import { youtubeSearchUrl } from '../lib/youtube.js'
 import { openExternal } from '../components/CustomMedia.jsx'
 import { startFlow, exercisePicker, exConfigSheet, exerciseDetailSheet, finishWorkout, exitWorkoutEdit, workoutCompleteSheet, confirmSheet, exerciseNoteSheet, sessionNoteSheet, renameWorkoutSheet, swapActiveWorkoutExercise, barWeightSheet, menuSheet, effortPickerSheet, exerciseHistorySheet, addRoutineToSessionSheet, finishWorkoutSheet, finishWorkoutNow, swapActiveWorkoutToBackup, setNoteSheet } from '../sheets.jsx'
 import { afterScrollRestore, scrollRestorePending } from '../components/Modals.jsx'
-import { effortColor } from '../lib/effort.js'
+import { effortColor, rirOf } from '../lib/effort.js'
 import Elapsed from '../components/Elapsed.jsx'
 import LiveHeartRate from '../components/LiveHeartRate.jsx'
 import Icon from '../components/Icon.jsx'
 import { Button, Check, NumberField } from '../components/ui.jsx'
 import { defaultIncrement, weightIncrement, stepWeight } from '../lib/progression.js'
+import { smartProgressionFor } from '../lib/smart-progression.js'
 import { progressionGuidance } from '../lib/progression-copy.js'
 import { rpeAs } from '../lib/programmes.js'
 import { buildPlannedEntry, buildSessionEntry, plannedConfigOf, builtOutOfProgression } from '../lib/session-start.js'
@@ -279,6 +280,33 @@ function ExerciseBlock({ entryIdx, compact, dense, editing, onToggle, onToggleSi
   // the session was built so the reason matches the numbers already in the rows.
   const plan = entry.plan
   const guidance = progressionGuidance(plan)
+  // Sugestão local, explicável e opcional: considera a última sessão e o RIR registrado.
+  // O histórico é somente leitura; a aplicação afeta apenas as séries ainda abertas de hoje.
+  const smartSuggestion = !editing && !S.active.backfill ? smartProgressionFor(H, entry) : null
+  const applySmartSuggestion = () => {
+    update(s => inEntryUnit(s, entryIdx, current => {
+      const suggestion = smartProgressionFor(sessionHistory(s), current)
+      if (!suggestion) return
+      current.sets = current.sets.map(row => {
+        if (row.done || isWarmupRow(row)) return row
+        if (isSideSet(row)) {
+          const sides = Object.fromEntries(['L', 'R'].map(side => [side, {
+            ...row.sides[side],
+            ...(suggestion.apply.weight != null ? { w: suggestion.apply.weight } : {}),
+            ...(suggestion.apply.reps != null ? { r: suggestion.apply.reps / 2 } : {}),
+          }]))
+          return syncSideAggregate({ ...row, sides })
+        }
+        return {
+          ...row,
+          ...(suggestion.apply.weight != null ? { w: suggestion.apply.weight } : {}),
+          ...(suggestion.apply.reps != null ? { r: suggestion.apply.reps } : {}),
+        }
+      })
+      current.target = { ...(current.target || {}), ...suggestion.apply }
+    }), true)
+    useUI.getState().toast(t('Suggestion applied to open sets'))
+  }
   // The plan this exercise was built from (issue #275), on one quiet line in every view — the
   // routine's "2 × 10" is the thing the rows are measured against. When today's rows open
   // somewhere else, the same line says so: progression moved the sets or reps (a bodyweight
@@ -820,6 +848,16 @@ function ExerciseBlock({ entryIdx, compact, dense, editing, onToggle, onToggleSi
     {entry.note && <div className="exnote">{entry.note}</div>}
     {planLine}
     {refLine}
+    {smartSuggestion && <section className="smart-progression" aria-label={t('Smart progression suggestion')}>
+      <div className="smart-progression-head"><Icon name="sparkles" /><strong>{t('Suggestion for today')}</strong><span className="smart-progression-rir">{t('Target RIR {0}', smartSuggestion.targetRir)}</span></div>
+      <div className="smart-progression-last">{t('Last session: {0}', smartSuggestion.work.map(set => {
+        const load = Number(set.w) > 0 ? fmtNum(set.w) + ' ' + S.unit + ' × ' : ''
+        const effort = rirOf(set)
+        return load + fmtNum(set.r) + (effort == null ? '' : ' · RIR ' + fmtNum(effort))
+      }).join('  /  '))}</div>
+      <p>{t(smartSuggestion.why, ...(smartSuggestion.whyArgs || []))}</p>
+      <Button size="xs" variant="tinted" icon="check" onClick={applySmartSuggestion}>{t('Apply suggestion')}</Button>
+    </section>}
     {guidance && onProgressionSettings && <button type="button" className={'progline' + (plan.kind === 'deload' ? ' warn' : '')}
       aria-label={t('Open exercise settings')} onClick={onProgressionSettings}>
       <Icon name={plan.kind === 'up' ? 'arrowUp' : plan.kind === 'deload' || plan.prog?.deload ? 'arrowDown' : plan.kind === 'programme' ? 'calendar' : 'lightbulb'} />
