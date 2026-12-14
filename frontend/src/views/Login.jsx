@@ -135,7 +135,7 @@ export default function Login() {
       {head}
       <div className="muted" style={{ marginBottom: 24 }}>{t('Seu treino fica salvo neste aparelho. Entre para sincronizar seus dados entre dispositivos.')}</div>
       {FIREBASE_WEB_CONFIGURED ? <>
-        <Button variant="primary" icon="google" disabled={firebaseBusy} onClick={signInGoogle}>
+        <Button variant="primary" disabled={firebaseBusy} onClick={signInGoogle}>
           {t('Entrar com Google')}
         </Button>
         <div style={{ height: 18 }} />
