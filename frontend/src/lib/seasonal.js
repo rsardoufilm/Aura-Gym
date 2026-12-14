@@ -8,7 +8,7 @@
 // The choice is a Look setting like Theme and Accent color, so it syncs with the profile:
 // S.seasonal = { halloween: 'auto' | 'on' | 'off', halloweenColors: true, halloweenWorkout: false,
 //               christmas: 'auto', christmasColors: false, christmasWorkout: true }.
-// Absent reads as Off: seasonal decorations must be deliberately enabled in Settings.
+// Absent reads as Auto: seasonal decorations follow the local calendar until the user switches them off.
 // What happens once a day (the pumpkin's surprise) is per device, in localStorage below.
 
 /* One entry per theme. `from` and `to` are [month, day], 1-based and inclusive, in local time:
@@ -52,10 +52,10 @@ export function inSeason(theme, now = new Date()) {
   return a <= b ? x >= a && x <= b : x >= a || x <= b
 }
 
-/** 'auto', 'on' or 'off'; anything absent or unknown reads as Off until explicitly enabled. */
+/** 'auto', 'on' or 'off'; missing preferences default to Auto, while unknown values fail safely to Off. */
 export function seasonChoice(S, id) {
   const v = S?.seasonal?.[id]
-  return CHOICES.includes(v) ? v : 'off'
+  return v == null ? 'auto' : CHOICES.includes(v) ? v : 'off'
 }
 
 /** Whether the theme shows now: On always, Off never, Auto inside its window. */
