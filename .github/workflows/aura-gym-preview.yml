@@ -57,7 +57,7 @@ jobs:
 
       - name: Run frontend tests
         working-directory: frontend
-        run: npx vitest run src/lib/smart-progression.test.js src/components/Nfc.test.jsx src/views/Home.modules.test.jsx src/card-dismiss.test.jsx src/design-review.test.js
+        run: npx vitest run src/lib/state-shape.test.js src/store/useStore.restore.test.jsx src/lib/smart-progression.test.js src/components/Nfc.test.jsx src/views/Home.modules.test.jsx src/card-dismiss.test.jsx src/design-review.test.js
 
       - name: Build web preview
         working-directory: frontend
