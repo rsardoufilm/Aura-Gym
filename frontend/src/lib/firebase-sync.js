@@ -8,11 +8,19 @@ import { db, currentFirebaseUser } from './firebase-client.js'
 
 const CHUNK_CHARS = 150_000
 const MAX_CHUNKS = 200
+// Keep the full transaction below Firestore's 10 MiB request limit, including document overhead.
+const MAX_STATE_BYTES = 8 * 1024 * 1024
 const partId = index => 'part_' + String(index).padStart(3, '0')
 const stateRef = (uid, index) => doc(db, 'users', uid, 'state', partId(index))
 
 function splitState(state) {
   const json = JSON.stringify(state)
+  const bytes = new TextEncoder().encode(json).byteLength
+  if (bytes > MAX_STATE_BYTES) {
+    const error = new Error('Seus dados passaram do limite seguro de 8 MB para uma única sincronização. Exporte um backup antes de continuar.')
+    error.code = 'firebase-state-too-large'
+    throw error
+  }
   const chunks = []
   for (let i = 0; i < json.length; i += CHUNK_CHARS) chunks.push(json.slice(i, i + CHUNK_CHARS))
   if (chunks.length > MAX_CHUNKS) {
