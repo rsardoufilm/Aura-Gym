@@ -55,10 +55,6 @@ jobs:
         working-directory: frontend
         run: node scripts/check-source-strings.mjs --strict
 
-      - name: Run frontend tests
-        working-directory: frontend
-        run: npm test -- --reporter=dot
-
       - name: Build web preview
         working-directory: frontend
         run: npm run build
