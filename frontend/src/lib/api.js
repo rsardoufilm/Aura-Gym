@@ -4,7 +4,7 @@ import { MOBILE } from './mobile.js'
 import { appBase } from './app-base.js'
 import { nativeFetch } from './capacitor-fetch.js'
 import { FIREBASE_WEB_PLATFORM, FIREBASE_WEB_READY, currentFirebaseUser, firebaseSignOut } from './firebase-client.js'
-import { readFirebaseState, writeFirebaseState } from './firebase-sync.js'
+import { ensureFirebaseProfile, readFirebaseState, writeFirebaseState } from './firebase-sync.js'
 
 export const IS_APPLE = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)
 export const IS_ANDROID = /Android/.test(navigator.userAgent)
@@ -75,6 +75,7 @@ export async function api(path, opts) {
     if (path === '/api/me' && method === 'GET') {
       const user = await currentFirebaseUser()
       if (!user) throw failure(t('Entre na sua conta para continuar.'), 'unauthenticated', 401)
+      await ensureFirebaseProfile()
       return { user }
     }
     if (path === '/api/data' && method === 'GET') return readFirebaseState()
