@@ -126,7 +126,6 @@ export default function Home() {
 
   const weeklyGoal = Math.max(1, plannedPerWeek || 3)
   const weeklyPercent = Math.round(Math.min(1, doneThisWeek / weeklyGoal) * 100)
-  const checkinAction = on('checkin') && <button className="home-checkin" type="button" onClick={() => nav('/checkin')} aria-label={t('Check in')}><Icon name="qr" /><span>{t('Check in')}</span></button>
 
   return <div className="narrow home-dashboard">
     <header className="home-topbar">
@@ -137,7 +136,6 @@ export default function Home() {
         </div>
       </div>
       <div className="home-top-actions">
-        {checkinAction}
         <button className="iconbtn" data-tour="settings-gear" onClick={() => nav('/settings')} aria-label={trouble ? t('Settings') + ', ' + t('Connection problem') : t('Settings')}><Icon name="gear" />{trouble && <span className="tab-dot" aria-hidden="true" />}</button>
       </div>
     </header>
