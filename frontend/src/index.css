@@ -3418,3 +3418,41 @@ body { background:var(--bg); }
   .home-hero:active,.home-metric-card:active,.plan-day-choice:active { transform:scale(.985); }
 }
 
+
+ 
+/* Interaction polish: clear keyboard focus, restrained hover feedback and tactile presses. */
+.home-dashboard :is(button,[role="button"]):focus-visible,
+.plan-day-choice:focus-visible {
+  outline:3px solid var(--acc-line);
+  outline-offset:3px;
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .home-week-arrow:hover,
+  .home-checkin:hover,
+  .home-metric-action:hover {
+    filter:brightness(.96);
+  }
+  .home-metric-card:hover {
+    box-shadow:0 8px 26px rgba(26,45,75,.075);
+  }
+  .plan-day-choice:hover:not(.selected) {
+    background:var(--surface-3);
+  }
+}
+.home-dashboard button,
+.home-hero,
+.plan-day-choice {
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+@media (prefers-reduced-motion:reduce) {
+  .home-ring-value,
+  .home-hero,
+  .home-metric-card,
+  .plan-day-choice,
+  .home-week-arrow,
+  .home-checkin {
+    transition:none !important;
+    animation:none !important;
+  }
+}
