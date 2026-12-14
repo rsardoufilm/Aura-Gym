@@ -74,27 +74,18 @@ export function WriteSticker({ url, close }) {
 }
 
 function StickerSetup({ close }) {
-  const S = useStore(s => s.S)
-  // NFC tags are personal workout shortcuts only; membership/check-in codes are no longer offered.
-  const cards = []
-  const [mode, setMode] = useState('start')
-  const [card, setCard] = useState(() => (cards.some(c => c.id === S.lastGymCardId) ? S.lastGymCardId : cards[0]?.id) || null)
-  const checkin = mode === 'checkin' && cards.length > 0
+  // This sticker is now a personal shortcut to the planned workout, never a membership card.
   const url = tagUrl({ kind: 'checkin', start: true, card: null })
   return <>
     <h3>{t('Set up an NFC sticker')}</h3>
-    <div className="small muted" style={{ marginBottom: 10 }}>{t('Put it on your locker, your bag or the gym door. One tap with your phone and you’re in.')}</div>
+    <div className="small muted" style={{ marginBottom: 10 }}>
+      Cole em um local de fácil acesso. Ao aproximar o celular, o Aura Gym abre seu treino planejado ou a sessão que já estiver em andamento.
+    </div>
     <Section title={t('When you tap it')}>
       <Row icon="play" iconTint="var(--green)" title={t('Start today’s workout')}
         subtitle={t('Starts what’s planned for today, or opens the one already running.')}
-        accessory={mode === 'start' || !cards.length ? 'check' : 'none'} onClick={() => setMode('start')} />
-      {cards.length > 0 && <Row icon="qr" iconTint="var(--blue)" title={t('Just check in')}
-        subtitle={t('Shows your gym membership code, ready for the scanner.')}
-        accessory={checkin ? 'check' : 'none'} onClick={() => setMode('checkin')} />}
+        accessory="check" />
     </Section>
-    {checkin && cards.length > 1 && <Section title={t('Which code')}>
-      {cards.map(c => <Row key={c.id} title={c.label || t('Gym card')} accessory={card === c.id ? 'check' : 'none'} onClick={() => setCard(c.id)} />)}
-    </Section>}
     <WriteSticker key={url} url={url} close={close} />
   </>
 }
