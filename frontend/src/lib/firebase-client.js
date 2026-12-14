@@ -63,6 +63,7 @@ if (FIREBASE_WEB_CONFIGURED) {
 }
 
 export { app, auth, db }
+export const FIREBASE_WEB_READY = FIREBASE_WEB_CONFIGURED && !!auth && !!db
 
 export function firebaseUser(user) {
   if (!user) return null
