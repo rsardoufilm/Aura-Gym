@@ -5,6 +5,7 @@ import { rirOf } from './effort.js'
 import { isWarmupRow } from './workout-model.js'
 import { isAssisted } from './exercises.js'
 import { weightIncrement, stepWeight } from './progression.js'
+import { ownedWeightsFor, stepOwned } from './dumbbells.js'
 
 const round = value => Math.round(Number(value) * 10) / 10
 
@@ -67,14 +68,17 @@ export function smartProgressionFor(S, entry) {
         apply: { weight, reps: top + 1 }
       }
     }
-    const nextWeight = stepWeight(weight, increment, assisted ? -1 : 1)
+    const config = { ...target, id: entry.id }
+    const owned = ownedWeightsFor(S, config)
+    const nextWeight = owned ? stepOwned(owned, weight, assisted ? -1 : 1) : stepWeight(weight, increment, assisted ? -1 : 1)
+    const actualIncrement = Math.round(Math.abs(nextWeight - weight) * 100) / 100
     if (nextWeight > 0 && nextWeight !== weight) {
       return {
         kind: 'up', last, work, weight, reps: bottom, averageRir, targetRir, unit,
         why: assisted
           ? 'You reached the top of the range at the target effort. Reduce assistance by {0} {1} and return to {2} reps.'
           : 'You reached the top of the range at the target effort. Increase the load by {0} {1} and return to {2} reps.',
-        whyArgs: [increment, unit, bottom],
+        whyArgs: [actualIncrement, unit, bottom],
         apply: { weight: nextWeight, reps: bottom }
       }
     }
