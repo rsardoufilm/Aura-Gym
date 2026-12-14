@@ -36,6 +36,25 @@ describe('saved workout state sync and restore', () => {
     expect(restoredStateFor(local, { ...remote, _ts: 30 }, true)).toBeNull()
   })
 
+  it('normalizes legacy partial Firestore plan and workout containers on restore', () => {
+    const local = { ...clone(DEF), routines: [], workouts: [], bodyweight: [], customEx: [] }
+    const restored = restoredStateFor(local, {
+      _ts: 30,
+      routines: [{ id: 'upper', name: 'Upper', ex: null, rirTarget: 'invalid' }],
+      week: null,
+      dayPlan: null,
+      workouts: null,
+      bodyweight: null,
+    })
+
+    expect(restored.routines).toMatchObject([{ id: 'upper', ex: [] }])
+    expect(restored.routines[0]).not.toHaveProperty('rirTarget')
+    expect(restored.week).toEqual({})
+    expect(restored.dayPlan).toEqual({})
+    expect(restored.workouts).toEqual([])
+    expect(restored.bodyweight).toEqual([])
+  })
+
   it('overlays defaults and carries the device-local active workout', () => {
     const active = { id: 'active-1', routineId: 'local', entries: [] }
     const local = { ...clone(DEF), active }
