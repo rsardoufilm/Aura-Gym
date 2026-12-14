@@ -47,6 +47,34 @@ async function readInsideTransaction(tx, uid, root) {
   }
 }
 
+// Ensure the user's profile document exists even before their first workout or setting change.
+export async function ensureFirebaseProfile() {
+  const user = await currentFirebaseUser()
+  if (!user || !db) {
+    const error = new Error('Entre na sua conta para sincronizar.')
+    error.status = 401
+    error.code = 'unauthenticated'
+    throw error
+  }
+  const rootRef = doc(db, 'users', user.uid)
+  return runTransaction(db, async tx => {
+    const snapshot = await tx.get(rootRef)
+    const existing = snapshot.exists() ? snapshot.data() : {}
+    tx.set(rootRef, {
+      uid: user.uid,
+      email: user.email || '',
+      displayName: user.name || '',
+      photoURL: user.photoURL || '',
+      revision: Number(existing.revision) || 0,
+      chunkCount: Number(existing.chunkCount) || 0,
+      wid: existing.wid || null,
+      createdAt: existing.createdAt || serverTimestamp(),
+      updatedAt: serverTimestamp(),
+    }, { merge: true })
+    return { uid: user.uid, revision: Number(existing.revision) || 0 }
+  })
+}
+
 export async function readFirebaseState() {
   const user = await currentFirebaseUser()
   if (!user || !db) {
