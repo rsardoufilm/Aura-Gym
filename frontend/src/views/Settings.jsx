@@ -1861,18 +1861,18 @@ function FirebaseAccountPage({ user, nav }) {
     finally { setBusy(false) }
   }
   return <>
-    <Section title={t('Conta Aura Gym')}>
+    <Section title={'Conta Aura Gym'}>
       <Row icon="cloud" iconTint={FIREBASE_WEB_READY ? "var(--green)" : "var(--grey)"}
-        title={FIREBASE_WEB_READY ? t('Nuvem conectada (Firebase)') : t('Modo local (sem configuração de nuvem)')}
-        subtitle={FIREBASE_WEB_READY ? t('Firebase Authentication e Cloud Firestore estão inicializados neste site.') : t('Configure as seis variáveis VITE_FIREBASE_* no Cloudflare Pages e publique novamente para ativar a nuvem.')} />
+        title={FIREBASE_WEB_READY ? 'Nuvem conectada (Firebase)' : 'Modo local (sem configuração de nuvem)'}
+        subtitle={FIREBASE_WEB_READY ? 'Firebase Authentication e Cloud Firestore estão inicializados neste site.' : 'Configure as seis variáveis VITE_FIREBASE_* no Cloudflare Pages e publique novamente para ativar a nuvem.'} />
       {user ? <>
-        <Row icon="personCircle" iconTint="var(--blue)" title={user.name || t('Conta conectada')}
+        <Row icon="personCircle" iconTint="var(--blue)" title={user.name || 'Conta conectada'}
           subtitle={user.email || t('Conta Google')} />
         <Row icon="cloud" iconTint="var(--green)" title={t('Sincronização na nuvem')}
-          subtitle={t('Seus treinos, rotinas, plano e preferências são sincronizados com segurança.')} />
+          subtitle={'Seus treinos, rotinas, plano e preferências são sincronizados com segurança.'} />
       </> : <>
         <Row icon="personCircle" iconTint="var(--grey)" title={t('Modo visitante')}
-          subtitle={t('Seus dados ficam salvos apenas neste aparelho.')} />
+          subtitle={'Seus dados ficam salvos apenas neste aparelho.'} />
         <Button variant="primary" icon="cloud" disabled={busy || !FIREBASE_WEB_READY} onClick={google}>
           {t('Entrar com Google')}
         </Button>
@@ -1898,7 +1898,7 @@ function FirebaseAccountPage({ user, nav }) {
         </Button>
         <Button block variant="ghost" className="dim" icon="play" disabled={busy}
           onClick={() => { setGuest(true); nav('/home') }}>
-          {t('Continuar como visitante (local no aparelho)')}
+          {'Continuar como visitante (local no aparelho)'}
         </Button>
       </>}
     </Section>
