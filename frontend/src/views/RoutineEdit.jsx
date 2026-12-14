@@ -4,11 +4,11 @@ import { useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
 import { exOr } from '../lib/exercises.js'
 import { activeProfile, exAvailable } from '../lib/equipment.js'
-import { uid, exerciseNameText } from '../lib/format.js'
+import { uid, exerciseNameText, DAYN } from '../lib/format.js'
 import { t, exerciseNameFor, exerciseNameClass } from '../lib/i18n.js'
 import { supersetUnits, moveRoutineEntry, cleanupSg, exLine, pickedExerciseConfig } from '../lib/history.js'
 import { Thumb } from '../components/Media.jsx'
-import { glyphPicker, exercisePicker, exConfigSheet, confirmSheet, supersetSheet, printPlanSheet } from '../sheets.jsx'
+import { glyphPicker, exercisePicker, exConfigSheet, confirmSheet, supersetSheet, printPlanSheet, dayAssignSheet, menuSheet } from '../sheets.jsx'
 import { supersetMeta, setSupersetMeta } from '../lib/superset-meta.js'
 import { fmtRest } from '../lib/duration.js'
 import Icon from '../components/Icon.jsx'
@@ -457,6 +457,16 @@ export default function RoutineEdit() {
   const profile = activeProfile(S)
   const missingCount = profile ? r.ex.filter(e => !exAvailable(S, exOr(e.id))).length : 0
   const swipe = workoutControls(S).swipeSets
+  const assignedDays = [0, 1, 2, 3, 4, 5, 6].filter(day => [].concat(S.week?.[day] || []).includes(id))
+  const assignedDayNames = assignedDays.map(day => t(DAYN[day])).join(', ')
+  const chooseDays = () => menuSheet({
+    title: t('Choose the days for this session'),
+    items: DAYN.map((dayName, day) => ({
+      icon: 'calendar', label: t(dayName),
+      sub: assignedDays.includes(day) ? t('Already on the weekly schedule') : t('Add this session to this day'),
+      onClick: () => dayAssignSheet(day),
+    })),
+  })
 
   return <div className="narrow">
     <div className="hdr">
@@ -472,6 +482,10 @@ export default function RoutineEdit() {
       <SelectRow icon="chartLine" title={t('Progression')} sheetTitle={t('Progression')}
         value={r.prog || profileRule(S)} onChange={v => update(s => { s.routines.find(x => x.id === id).prog = v })}
         options={POLICIES_FOR.reps.map(p => ({ value: p, label: t(POLICY_NAME[p]), subtitle: t(POLICY_DESC[p]) }))} />
+      <SelectRow icon="gauge" title={t('Target effort (RIR)')} sheetTitle={t('Target effort (RIR)')}
+        value={Number(r.rirTarget ?? 2)} onChange={v => update(s => { s.routines.find(x => x.id === id).rirTarget = Number(v) })}
+        options={[0, 1, 2, 3, 4, 5].map(value => ({ value, label: t('RIR {0}', value), subtitle: t('Repetitions you want left at the end of each set.') }))} />
+      <Row icon="calendar" title={t('Training days')} subtitle={assignedDayNames || t('Not added to the weekly schedule yet')} accessory="chevron" onClick={chooseDays} />
       {/* Two controls that read alike and are not (issue #294). Progression picks how this
           routine's own targets move, and "No automatic progression" keeps them where they are.
           This switch decides whether the routine's workouts count at all: a deload routine's
