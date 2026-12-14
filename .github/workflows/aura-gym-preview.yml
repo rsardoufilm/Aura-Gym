@@ -65,5 +65,9 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add frontend/package-lock.json
             git commit -m "chore: atualizar lockfile Firebase [skip ci]"
+            # A execução pode ter começado antes de outro commit direto na main.
+            # Rebase preserva esses commits e evita rejeitar o push do lockfile.
+            git fetch origin main
+            git rebase origin/main
             git push origin HEAD:main
           fi
