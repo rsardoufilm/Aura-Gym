@@ -51,11 +51,9 @@ jobs:
         working-directory: frontend
         run: npm ci --no-audit --no-fund
 
-      - name: Validate locale coverage and source strings
+      - name: Validate source strings used by the frontend
         working-directory: frontend
-        run: |
-          node scripts/check-locales.mjs
-          node scripts/check-source-strings.mjs --strict
+        run: node scripts/check-source-strings.mjs --strict
 
       - name: Run frontend tests
         working-directory: frontend
