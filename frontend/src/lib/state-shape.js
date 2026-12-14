@@ -23,13 +23,13 @@ function normalizeRoutine(value, index) {
   return routine
 }
 
-function normalizeWeek(value, routineIds) {
+function normalizeWeek(value) {
   if (!isRecord(value)) return {}
   const week = {}
   for (let day = 0; day < 7; day++) {
     const raw = value[day]
     const ids = Array.isArray(raw) ? raw : typeof raw === 'string' ? [raw] : []
-    const valid = ids.filter(id => typeof id === 'string' && routineIds.has(id))
+    const valid = ids.filter(id => typeof id === 'string' && id.trim())
     if (valid.length) week[day] = [...new Set(valid)]
   }
   return week
@@ -47,8 +47,7 @@ export function normalizeProfileState(raw, defaults = {}) {
   state.routines = asRecords(state.routines)
     .map(normalizeRoutine)
     .filter(Boolean)
-  const routineIds = new Set(state.routines.map(routine => routine.id))
-  state.week = normalizeWeek(state.week, routineIds)
+  state.week = normalizeWeek(state.week)
   state.dayPlan = isRecord(state.dayPlan) ? state.dayPlan : {}
 
   state.workouts = asRecords(state.workouts).map(workout => ({
