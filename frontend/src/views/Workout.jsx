@@ -282,10 +282,10 @@ function ExerciseBlock({ entryIdx, compact, dense, editing, onToggle, onToggleSi
   const guidance = progressionGuidance(plan)
   // Sugestão local, explicável e opcional: considera a última sessão e o RIR registrado.
   // O histórico é somente leitura; a aplicação afeta apenas as séries ainda abertas de hoje.
-  const smartSuggestion = !editing && !S.active.backfill ? smartProgressionFor(H, entry) : null
+  const smartSuggestion = !editing && !S.active.backfill && entry.sets.some(row => !row.done && !isWarmupRow(row)) ? smartProgressionFor(H, entry) : null
   const applySmartSuggestion = () => {
     update(s => inEntryUnit(s, entryIdx, current => {
-      const suggestion = smartProgressionFor(sessionHistory(s), current)
+      const suggestion = smartSuggestion
       if (!suggestion) return
       current.sets = current.sets.map(row => {
         if (row.done || isWarmupRow(row)) return row
