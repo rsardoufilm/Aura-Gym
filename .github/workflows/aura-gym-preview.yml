@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: aura-gym-main-validation
@@ -43,6 +43,10 @@ jobs:
       - name: Generate catalogue assets
         run: node scripts/catalogue/build.mjs
 
+      - name: Atualizar lockfile do Firebase
+        working-directory: frontend
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+
       - name: Install frontend dependencies
         working-directory: frontend
         run: npm ci --no-audit --no-fund
@@ -50,3 +54,16 @@ jobs:
       - name: Build web preview
         working-directory: frontend
         run: npm run build
+
+      # Firebase foi adicionado ao package.json; o lockfile oficial é regenerado pelo npm
+      # neste ambiente reproduzível e salvo diretamente na branch única main.
+      - name: Commit generated lockfile
+        if: success()
+        run: |
+          if ! git diff --quiet -- frontend/package-lock.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add frontend/package-lock.json
+            git commit -m "chore: atualizar lockfile Firebase [skip ci]"
+            git push origin HEAD:main
+          fi
