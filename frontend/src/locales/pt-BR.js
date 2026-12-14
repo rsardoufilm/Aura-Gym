@@ -66,7 +66,7 @@ const PT_BR_SOURCE_OVERRIDES = {
   "Same muscle and exercise type. The movement may differ.": "Mesmo músculo e tipo de exercício. O movimento pode variar.",
   "Related muscles and exercise type. The movement may differ.": "Músculos relacionados e mesmo tipo de exercício. O movimento pode variar.",
   "Same muscle, different exercise type. Check suitability.": "Mesmo músculo, tipo de exercício diferente. Confira se é adequado.",
-  "No suitable suggestions with these filters. Browse below or change gym.": "Nenhuma sugestão adequada a estes filtros. Explore a lista ou mude de academia.",
+  "No suitable suggestions with these filters. Browse below or change gym.": "Nenhuma sugestão adequada a estes filtros. Explore a lista ou ajuste o perfil de equipamentos.",
   "All equipment": "Todos os equipamentos",
   "Search results": "Resultados da busca",
   "All exercises": "Todos os exercícios",
@@ -75,7 +75,7 @@ const PT_BR_SOURCE_OVERRIDES = {
   "Same movement and muscle": "Mesmo movimento e músculo",
   "All other exercises": "Todos os outros exercícios",
   "No matches. Try another search or equipment profile.": "Nenhum resultado. Tente outra busca ou perfil de equipamentos.",
-  'Just for this list. Your gym in Settings stays put.': 'Só para esta lista. Sua academia nas Configurações continua como está.',
+  'Just for this list. Your gym in Settings stays put.': 'Só para esta lista. O perfil de equipamentos salvo nas Configurações não será alterado.',
   '{0} set brings an {1} with it. Switch on Effort per set in Settings to see it.': '{0} série traz um {1} junto. Ative “Esforço por série” nas Configurações para ver.',
   'Add to this set': 'Adicionar a esta série',
   'Copy this exercise’s warm-up sets, and the rest and note from its Exercise settings, into the routine. A note added for today stays with this workout. Your workout history is kept.': 'Copia para a rotina as séries de aquecimento deste exercício, e o descanso e a anotação das Configurações do exercício dele. Uma anotação adicionada para hoje fica com este treino. Seu histórico de treinos é mantido.',
@@ -522,7 +522,7 @@ const PT_BR_SOURCE_OVERRIDES = {
   'Filter by "{0}"': 'Filtrar por “{0}”',
   'Edit profile': 'Editar perfil',
   'New equipment profile': 'Novo perfil de equipamentos',
-  'Name it after where you train (like "Home" or "Gym"), then tick what you’ve got there.': 'Dê o nome do lugar onde você treina (tipo “Casa” ou “Academia”) e marque o que tem por lá.',
+  'Name it after where you train (like "Home" or "Gym"), then tick what you’ve got there.': 'Dê um nome ao perfil e selecione os equipamentos que você tem disponíveis.',
   'Profile name': 'Nome do perfil',
   'Body-weight exercises are always available, unless they need a pull-up bar or a bench.': 'Os exercícios com o peso do corpo estão sempre disponíveis, a não ser que precisem de uma barra fixa ou de um banco.',
   'bench': 'banco',
@@ -2655,6 +2655,8 @@ const PT_BR_LANGUAGE_CLEANUP = {
   'It starts with the plates, dumbbells and bars you have set now. Change them once it’s the active gym.': 'O perfil começa com as anilhas, halteres e barras que você cadastrou. Ajuste os equipamentos ao selecionar esse perfil.',
   'Arrive here, tap a check-in sticker or start a workout here, and openGym uses this gym’s plates, dumbbells and bars.': 'Ao chegar a este local e iniciar um treino, o Aura Gym considera os equipamentos cadastrados neste perfil.',
   'The app ramps up from your work weight: more warm-up sets when it is heavy, fewer when it is light, on your gym’s plates.': 'O aplicativo calcula o aquecimento a partir da carga de trabalho: mais séries quando o peso é alto e menos quando é leve, considerando os equipamentos cadastrados.',
+  'Switch to {0}?': 'Usar o perfil {0}?',
+  'Using {0} equipment': 'Equipamentos de {0} selecionados',
 }
 
 const brandName = value => value.replace(/(^|[^A-Za-z0-9/.-])openGym(?=$|[^A-Za-z0-9./:-])/gi, '$1Aura Gym')

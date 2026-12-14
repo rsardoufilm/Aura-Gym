@@ -6,8 +6,8 @@
 // THE RULES
 //   - One source of truth: every view asks isOn(S, id), never S.modules directly.
 //   - S.modules is { [id]: boolean }, only the choices someone made. A missing key is on, so a
-//     profile from before 1.4.4 keeps every surface it had. The one exception is the gym check-in,
-//     which had a switch of its own before (S.checkIn): until Modules decides, that one does.
+//     profile from before 1.4.4 keeps every surface it had. The old S.checkIn flag is still read
+//     only as a compatibility default for the personal NFC-shortcut module.
 //   - Off hides the module's surfaces (cards, Stats parts, Settings pages and rows, search hits,
 //     notifications, widget fields) and pauses what it would send (health sync, the watch, the
 //     webhooks, scheduled Coach reviews). It never deletes anything: switched back on, it is all
@@ -71,7 +71,7 @@ const isMap = v => !!v && typeof v === 'object' && !Array.isArray(v)
 export function isOn(S, id) {
   const v = isMap(S?.modules) ? S.modules[id] : undefined
   if (typeof v === 'boolean') return v
-  // Before 1.4.4 the check-in had its own switch in Look & Home; it decides until Modules does.
+  // Older profiles used S.checkIn for the NFC shortcut feature; keep honoring that legacy preference.
   if (id === 'checkin') return S?.checkIn !== false
   return true
 }

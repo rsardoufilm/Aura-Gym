@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, forwardRef, useSyncExternalStore } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState, forwardRef, useSyncExternalStore } from 'react'
 import { useNavigate, useParams, useLocation, Navigate } from 'react-router-dom'
 import { useStore, DEF, hasData } from '../store/useStore.js'
 import { healthStatus, loadHealth, enableHealth, disableHealth, openHealthConnect, onHealthChange, enableRead, disableRead } from '../lib/health-sync.js'
@@ -8,7 +8,7 @@ import { speedUnitOf } from '../lib/speed.js'
 import { formulaOf, FORMULA_NAMES } from '../lib/onerm.js'
 import { copyText } from '../lib/clipboard.js'
 import { useUI } from '../store/useUI.js'
-import { activeGym, gymLabel, switchGym } from '../lib/gym-inventory.js'
+import { activeGym, gymLabel, switchGym } from '../lib/equipment-profiles.js'
 import { startTour, TUTORIALS, TUTORIAL_COPY, tutorialDone } from '../lib/tour.js'
 import { ACCENTS, ACCENT_NAMES, todayISO, localTZ, weekStartOf, MONDAY, SUNDAY, fmtPlate } from '../lib/format.js'
 import { inventoryFor, ownsPlates } from '../lib/plates.js'
@@ -73,7 +73,9 @@ import { isOn, presetOf } from '../lib/modules.js'
 import { presetCopy } from '../lib/modules-copy.js'
 import { reportSheet } from '../components/ReportSheet.jsx'
 import { csvExportSheet } from '../components/CsvExportSheet.jsx'
-import GymReminderPage, { GymEditPage, GymFindPage } from './GymReminder.jsx'
+const GymReminderPage = lazy(() => import('./GymReminder.jsx'))
+const GymFindPage = lazy(() => import('./GymReminder.jsx').then(m => ({ default: m.GymFindPage })))
+const GymEditPage = lazy(() => import('./GymReminder.jsx').then(m => ({ default: m.GymEditPage })))
 import { readGymConfig } from '../lib/gym-reminder.js'
 import { THEMES, inSeason, seasonChoice, activeSeason } from '../lib/seasonal.js'
 import { adventOf, adventOpenable } from '../lib/advent.js'
@@ -556,9 +558,9 @@ export default function Settings({ page = null, find = null, via = null, entryKe
     'apple-health': () => <HealthPage key="apple-health" S={S} toast={toast} android={false} />,
     'health-connect': () => <HealthPage key="health-connect" S={S} toast={toast} android />,
     zepp: () => <ZeppSettingsPage />,
-    gym: () => <GymReminderPage />,
-    'gym-find': () => <GymFindPage />,
-    'gym-edit': () => <GymEditPage />,
+    gym: () => <Suspense fallback={null}><GymReminderPage /></Suspense>,
+    'gym-find': () => <Suspense fallback={null}><GymFindPage /></Suspense>,
+    'gym-edit': () => <Suspense fallback={null}><GymEditPage /></Suspense>,
     workout: () => <>
       {/* Warm-ups that build themselves from the work weight (#156, lib/warmup-ramp.js). Off by
           default, so nothing changes until someone asks; an exercise can still pick Auto, its own
@@ -993,7 +995,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
         {/* The gym check-in's own switch moved to Settings → Modules (1.4.4, lib/modules.js). */}
         {/* NFC stickers (components/Nfc.jsx): only where the phone or the browser can write one. */}
         {nfcOK && on('checkin') && <Row icon="nfc" iconTint="var(--blue)" title={t('Set up an NFC sticker')}
-          subtitle={t('Tap it at the gym to start your workout or show your code.')} accessory="chevron" onClick={nfcStickerSheet} />}
+          subtitle={t('Starts what’s planned for today, or opens the one already running.')} accessory="chevron" onClick={nfcStickerSheet} />}
         {/* Siri & Shortcuts / Assistant (components/VoiceShortcuts.jsx): the phone app only. */}
         {MOBILE && platformNow() && <Row icon="chat" iconTint="var(--purple)" title={voiceRowTitle()}
           subtitle={platformNow() === 'android' ? t('Start a workout or log your weight from the app icon.') : t('Start a workout or log your weight by voice.')} accessory="chevron" onClick={voiceShortcutsSheet} />}
@@ -1575,9 +1577,8 @@ function PushCard({ S, update, toast }) {
   </>
 }
 
-// Equipment profiles ("Home", "Gym", ...) — each an id/name/eq-list; the active one filters
-// the Library, exercise picker, and flags routine entries that need something outside it
-// (see lib/equipment.js). Purely local/synced state — no server changes needed.
+// Personal equipment profiles — each keeps its own list and filters the exercise library,
+// picker and routine compatibility checks. The saved profile data remains unchanged.
 // What the chosen accent is called: a preset's colour name, or the user's own.
 // The theme showing right now, by name, for the row that opens them.
 function activeSeasonTitle(S) {
@@ -1685,8 +1686,8 @@ function AccentSwatches({ S, update }) {
 function EquipmentCard({ S, update }) {
   const toast = useUI(s => s.toast)
   const profiles = S.equipProfiles || []
-  // Each profile is a gym with its own plates, dumbbells, bars and stacks (#808, lib/gym-inventory.js);
-  // the rows below edit the active one's, and switching here switches all of it.
+  // Each profile keeps its own plates, dumbbells, bars and machine weights; switching profiles
+  // changes the equipment used for the next sets without rewriting the saved history.
   const gym = activeGym(S)
   const pickGym = id => {
     const g = profiles.find(p => p.id === id)
@@ -1694,7 +1695,7 @@ function EquipmentCard({ S, update }) {
     update(s => { switchGym(s, id) })
     toast(t('Using {0} equipment', gymLabel(g)))
   }
-  // Removing the active gym makes the next one active, with its own lists.
+  // Removing the active profile selects the next available profile and its equipment lists.
   const remove = p => confirmSheet({
     title: t('Delete profile?'), message: t('"{0}" and its equipment list will be removed.', p.name),
     confirmText: t('Delete'), danger: true,
@@ -1722,9 +1723,9 @@ function EquipmentCard({ S, update }) {
     ? ownBars.map(eq => { const n = t(eq); return n.charAt(0).toLocaleUpperCase() + n.slice(1) + ' ' + fmtPlate(ownBarDefault(S, eq)) + ' ' + unit }).join(' · ')
     : t('Standard bars. Tap if yours are lighter.')
   return <>
-  {profiles.length > 0 && <Section title={t('Your gym')} footer={t('Plates, dumbbells, bars and machine stacks are kept per gym. Switch gyms and all of it switches.')}>
-    <SelectRow icon="house" iconTint="var(--blue)" title={t('Active gym')} value={gym?.id || ''} onChange={pickGym}
-      options={[...(gym ? [] : [{ value: '', label: t('Pick a gym') }]), ...profiles.map(p => ({ value: p.id, label: gymLabel(p) }))]} />
+  {profiles.length > 0 && <Section title={t('Equipment')}>
+    <SelectRow icon="house" iconTint="var(--blue)" title={t('Active profile')} value={gym?.id || ''} onChange={pickGym}
+      options={[...(gym ? [] : [{ value: '', label: t('Active profile') }]), ...profiles.map(p => ({ value: p.id, label: gymLabel(p) }))]} />
   </Section>}
   <Section title={gym ? t('Equipment at {0}', gymLabel(gym)) : t('Equipment')} footer={t('Filters the exercise library and picker, and flags routine exercises that need something you don’t have in the active profile.')}>
     <Row icon="plate" iconTint="var(--orange)" title={t('Plates')} subtitle={plateSummary} accessory="chevron" onClick={() => plateInventorySheet()} />
@@ -1742,7 +1743,7 @@ function EquipmentCard({ S, update }) {
     ))}
     <Row icon="plus" iconTint="var(--acc)" title={t('Add equipment profile')} accessory="chevron" onClick={() => equipmentProfileSheet(null)} />
   </Section>
-  {!profiles.length && <p className="sect-f">{t('Train in more than one place? Add a profile for each gym and each keeps its own plates, dumbbells and bars.')}</p>}
+
   </>
 }
 

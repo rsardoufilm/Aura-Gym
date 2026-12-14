@@ -11,7 +11,7 @@ import { nav, navToWorkout } from '../lib/nav.js'
 import { platformNow } from '../lib/platform-now.js'
 import { tagUrl, parseTagUrl, routeTag, tagDebouncer } from '../lib/nfc-tags.js'
 import { nfcSupport, writeTag, cancelWrite, onTagLink } from '../lib/nfc.js'
-import { autoGymHere } from '../lib/gym-auto.js'
+import { MOBILE } from '../lib/mobile.js'
 import { freestyleConfig, pickedExerciseConfig, supersetUnits } from '../lib/history.js'
 import { insertionIndexAfterCurrentUnit } from '../lib/supersetFlow.js'
 import { buildSessionEntry, builtOutOfProgression } from '../lib/session-start.js'
@@ -79,7 +79,7 @@ function StickerSetup({ close }) {
   return <>
     <h3>{t('Set up an NFC sticker')}</h3>
     <div className="small muted" style={{ marginBottom: 10 }}>
-      Cole em um local de fácil acesso. Ao aproximar o celular, o Aura Gym abre seu treino planejado ou a sessão que já estiver em andamento.
+      {t('Starts what’s planned for today, or opens the one already running.')}
     </div>
     <Section title={t('When you tap it')}>
       <Row icon="play" iconTint="var(--green)" title={t('Start today’s workout')}
@@ -139,10 +139,13 @@ export function handleTagLink(url, now = Date.now()) {
   if (!tag) return false
   if (now < quietUntil || !fresh(url, now)) return true
   const S = useStore.getState().S
-  const r = routeTag(S, tag, { today: todayISO(), hasExercise: id => !!EXIDX[id] })
-  // A check-in sticker at a place linked to an equipment profile switches to that gym (#808). A
-  // start sticker gets there through beginWorkout, which does the same.
-  if (tag.kind === 'checkin' && r.do !== 'start') autoGymHere()
+  let r = routeTag(S, tag, { today: todayISO(), hasExercise: id => !!EXIDX[id] })
+  // Older membership-card stickers must never open a card screen in the browser. Treat them as
+  // personal workout shortcuts on web; the saved legacy values remain untouched in the profile.
+  if (!MOBILE && r.do === 'checkin') { toWorkout(); return true }
+  // Only the native app monitors arrival and switches the active equipment profile.
+  if (MOBILE && tag.kind === 'checkin' && r.do !== 'start')
+    import('../lib/gym-auto.js').then(m => m.autoGymHere()).catch(() => {})
   switch (r.do) {
     case 'start': startFlow(r.ids); break
     case 'open-workout':

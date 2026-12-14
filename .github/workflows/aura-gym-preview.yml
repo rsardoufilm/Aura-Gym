@@ -55,6 +55,14 @@ jobs:
         working-directory: frontend
         run: node scripts/check-source-strings.mjs --strict
 
+      - name: Validate locale consistency
+        working-directory: frontend
+        run: node scripts/check-locales.mjs
+
+      - name: Run frontend tests
+        working-directory: frontend
+        run: npm test
+
       - name: Build web preview
         working-directory: frontend
         run: npm run build

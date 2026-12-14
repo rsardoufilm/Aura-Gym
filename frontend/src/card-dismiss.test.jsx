@@ -87,7 +87,7 @@ describe('the recap card on Home', () => {
   })
 })
 
-describe('Home: the streak card and check-in', () => {
+describe('Home: the streak card', () => {
   const mount = patch => {
     useStore.setState(s => ({ S: { ...s.S, routines: [], workouts: [bench(todayISO())], homeMuscleSets: true, ...patch } }))
     return render(<Home />)
@@ -101,13 +101,6 @@ describe('Home: the streak card and check-in', () => {
     expect(calendarSheet).not.toHaveBeenCalled()
     act(() => card.querySelector('.tap-main').click())
     expect(calendarSheet).toHaveBeenCalledTimes(1)
-  })
-  it('check-in opens from its text, a real button', () => {
-    const host = mount()
-    const main = host.querySelector('.checkin-card .tap-main')
-    expect(nameOf(main)).toBe('Check in')
-    act(() => main.click())
-    expect(navSpy).toHaveBeenCalledWith('/checkin')
   })
   it('nothing on Home is a control inside a control', () => {
     expect(nestedInteractive(mount())).toEqual([])

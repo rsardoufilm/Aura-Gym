@@ -12,8 +12,6 @@ import { effectiveLang } from './lib/default-lang.js'
 import { setPlayOnSilent, setVibrate, setAlarmBuzzer, setNativeBuzzer } from './lib/sound.js'
 import { buzzAsAlarm } from './lib/rest-alert.js'
 import { setNav, notePath, keyBefore, navToWorkout, nav } from './lib/nav.js'
-import { onGymReminderOpen } from './lib/gym-reminder.js'
-import { autoGymHere } from './lib/gym-auto.js'
 import { workoutVolume } from './lib/history.js'
 import { setSystemBarsLight } from './lib/system-bars.js'
 import { initBackButton } from './lib/back.js'
@@ -84,7 +82,8 @@ const StructuralBalance = lazyView(() => import('./views/StructuralBalance.jsx')
 const ProgressPhotos = lazyView(() => import('./views/ProgressPhotos.jsx'))
 // The tabs and screens past Home (Stats, History, the Library, Settings, ...) as well: a start
 // only needs Home, and these are fetched right behind it the same way.
-const CheckIn = lazyView(() => import('./views/CheckIn.jsx'))
+// Membership-card codes are a legacy, phone-only feature. Never ship or prefetch this screen on web.
+const CheckIn = MOBILE ? lazyView(() => import('./views/CheckIn.jsx')) : null
 const RoutineEdit = lazyView(() => import('./views/RoutineEdit.jsx'))
 const Programmes = lazyView(() => import('./views/Programmes.jsx'))
 const ProgrammeEdit = lazyView(() => import('./views/Programmes.jsx').then(m => ({ default: m.ProgrammeEdit })))
@@ -334,6 +333,7 @@ function Shell() {
   const view = l => (!authed ? <Login /> : needsMobileOnboarding ? <MobileOnboarding /> : permSteps ? <PermissionSteps /> : (
     <Routes location={l}>
       <Route path="/home" element={<Home />} />
+      {MOBILE && <Route path="/checkin" element={<CheckIn />} />}
       {/* A module switched off (Settings → Modules, lib/modules.js) takes its screens with it: the
           route falls through to the catch-all redirect below. The data stays where it is. */}
       <Route path="/plan" element={<Plan />} />
@@ -499,15 +499,19 @@ export default function App() {
       .then(fn => { if (gone) fn(); else stop = fn }).catch(() => {})
     return () => { gone = true; stop?.() }
   }, [])
-  // Phone app: a tap on the gym reminder (lib/gym-reminder.js) opens the Start screen, or the
-  // workout already running. Nothing on the web. A place linked to an equipment profile makes that
-  // gym the active one on the way (lib/gym-auto.js, #808).
+  // Native arrival reminders are loaded only by the mobile app. The web build never imports
+  // the location-monitoring service or its native UI dependencies.
   useEffect(() => {
     if (!MOBILE) return
-    return onGymReminderOpen(() => {
-      if (!String(window.location.hash || '').startsWith('#/workout')) navToWorkout()
-      autoGymHere()
-    })
+    let stop = null, gone = false
+    import('./lib/gym-reminder.js').then(({ onGymReminderOpen }) => {
+      if (gone) return
+      stop = onGymReminderOpen(() => {
+        if (!String(window.location.hash || '').startsWith('#/workout')) navToWorkout()
+        import('./lib/gym-auto.js').then(m => m.autoGymHere()).catch(() => {})
+      })
+    }).catch(() => {})
+    return () => { gone = true; stop?.() }
   }, [])
   return <HashRouter><Shell /></HashRouter>
 }
