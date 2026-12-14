@@ -8,9 +8,10 @@ import {
 } from 'firebase/auth'
 import { getFirestore } from 'firebase/firestore'
 import { MOBILE } from './mobile.js'
+import { DEMO } from './demo.js'
 
 const env = import.meta.env || {}
-export const FIREBASE_WEB_PLATFORM = !MOBILE
+export const FIREBASE_WEB_PLATFORM = !MOBILE && !DEMO
 const required = [
   'VITE_FIREBASE_API_KEY', 'VITE_FIREBASE_AUTH_DOMAIN', 'VITE_FIREBASE_PROJECT_ID',
   'VITE_FIREBASE_STORAGE_BUCKET', 'VITE_FIREBASE_MESSAGING_SENDER_ID', 'VITE_FIREBASE_APP_ID',
