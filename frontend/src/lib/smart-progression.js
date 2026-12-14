@@ -5,6 +5,7 @@ import { rirOf } from './effort.js'
 import { isWarmupRow } from './workout-model.js'
 import { isAssisted } from './exercises.js'
 import { weightIncrement, stepWeight } from './progression.js'
+import { isPyramid } from './pyramid.js'
 import { ownedWeightsFor, stepOwned } from './dumbbells.js'
 
 const round = value => Math.round(Number(value) * 10) / 10
@@ -15,7 +16,7 @@ const round = value => Math.round(Number(value) * 10) / 10
  * que a carga pode subir: mantém a carga e pede um registro de esforço.
  */
 export function smartProgressionFor(S, entry) {
-  if (!S || !entry?.id || modeOf({ ...(entry.target || {}), id: entry.id }) !== 'reps') return null
+  if (!S || !entry?.id || modeOf({ ...(entry.target || {}), id: entry.id }) !== 'reps' || isPyramid(entry.target || {})) return null
 
   const last = lastEntryFor(S, entry.id, entry.rid)
   if (!last?.sets?.length) return null
