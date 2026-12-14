@@ -1830,7 +1830,8 @@ function FirebaseAccountPage({ user, nav }) {
     setUser(account, { adopt: true })
     setGuest(false)
     try {
-      await adoptProfile()
+      const { askAddDeviceData } = await import('../sheets.jsx')
+      await adoptProfile(askAddDeviceData)
       toast(t('Conta conectada. Seus dados foram sincronizados.'))
     } catch (error) {
       console.warn('[Aura Gym] Sincronização inicial pendente:', error?.code || error)
@@ -1872,7 +1873,7 @@ function FirebaseAccountPage({ user, nav }) {
       </> : <>
         <Row icon="personCircle" iconTint="var(--grey)" title={t('Modo visitante')}
           subtitle={t('Seus dados ficam salvos apenas neste aparelho.')} />
-        <Button variant="primary" icon="google" disabled={busy || !FIREBASE_WEB_READY} onClick={google}>
+        <Button variant="primary" icon="cloud" disabled={busy || !FIREBASE_WEB_READY} onClick={google}>
           {t('Entrar com Google')}
         </Button>
         <div className="small muted" style={{ textAlign: 'center', margin: '10px 0' }}>{t('ou use seu e-mail')}</div>
