@@ -57,6 +57,11 @@ describe('legacy profile shape recovery', () => {
     expect(state.workouts[0].entries).toEqual([])
   })
 
+  it('keeps the schedule reader safe even before the store normalizer runs', () => {
+    expect(effectiveRoutineIds({ routines: null, week: null, dayPlan: null, queue: null }, '2026-12-14')).toEqual([])
+    expect(effectiveRoutines({ routines: null, week: null, dayPlan: null }, '2026-12-14')).toEqual([])
+  })
+
   it('falls back to an empty, renderable profile when the saved root is not an object', () => {
     const state = normalizeProfileState(null, defaults)
     expect(state.routines).toEqual([])
