@@ -83,7 +83,9 @@ export async function writeFirebaseState({ state, baseRev, baseWid, stamped = tr
     const root = await tx.get(rootRef)
     const { meta, state: latestState } = await readInsideTransaction(tx, user.uid, root)
     const revision = Number(meta.revision) || 0
-    if (baseRev != null && Number(baseRev) !== revision) {
+    // A criação inicial também é protegida: sem revisão-base, só aceitamos gravar se o perfil
+    // ainda estiver vazio. Isso impede que dois primeiros logins se sobrescrevam.
+    if ((baseRev == null && revision > 0) || (baseRev != null && Number(baseRev) !== revision)) {
       const error = new Error('Outro dispositivo sincronizou alterações antes deste aparelho.')
       error.status = 409
       error.code = 'revision-conflict'
