@@ -26,6 +26,7 @@ import { sampleCue } from '../lib/spoken-cues.js'
 import { muscleTargetsSheet } from '../components/WeeklySets.jsx'
 import { aboutYouSheet } from '../components/StrengthLevel.jsx'
 import { api, webauthnOK, passkeyRegister, passkeyError, IS_ANDROID } from '../lib/api.js'
+import { FIREBASE_WEB_PLATFORM, FIREBASE_WEB_CONFIGURED, firebaseSignOut } from '../lib/firebase-client.js'
 import { pushSupported, enablePush, disablePush, sendTestPush, syncPushSubscription } from '../lib/push.js'
 import { wakeLockSupported } from '../lib/wakelock.js'
 import { t, tn, LANGS, INSTR_LANGS, EXERCISE_NAME_LANGS, baseLang, dateLocale } from '../lib/i18n.js'
@@ -1186,7 +1187,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
       </div>
     </>,
 
-    account: () => <>
+    account: () => FIREBASE_WEB_PLATFORM ? <FirebaseAccountPage user={user} nav={nav} /> : <>
       {/* The server: which one, which account, how that stands, "Sync now". A paired phone's
           Admin and Disconnect sit in the same block; a browser's account rows follow in their own. */}
       {user && !DEMO && <ServerSyncSection>
@@ -1800,6 +1801,48 @@ function AccountIdRow({ id }) {
   if (!id) return null
   const copy = async () => { if (await copyText(id)) toast(t('Account ID copied')) }
   return <Row icon="personCircle" iconTint="var(--grey)" title={t('Account ID')} subtitle={<span className="acct-id">{id}</span>} onClick={copy} />
+}
+
+/** Conta Firebase no navegador. O logout preserva a cópia local para o modo visitante. */
+function FirebaseAccountPage({ user, nav }) {
+  const { setUser, setGuest } = useStore()
+  const toast = useUI(s => s.toast)
+  const [busy, setBusy] = useState(false)
+  const leave = async () => {
+    if (busy) return
+    setBusy(true)
+    try {
+      await firebaseSignOut()
+      setUser(null)
+      setGuest(true)
+      nav('/home')
+      toast(t('Você saiu da conta. Seus dados continuam neste aparelho.'))
+    } catch (error) {
+      toast(error?.message || t('Não foi possível sair da conta. Tente novamente.'))
+    } finally { setBusy(false) }
+  }
+  const enter = () => { setGuest(false); nav('/home') }
+  return <>
+    <Section title={t('Conta Aura Gym')}>
+      {user ? <>
+        <Row icon="personCircle" iconTint="var(--blue)" title={user.name || t('Conta conectada')}
+          subtitle={user.email || t('Conta Google')} />
+        <Row icon="cloud" iconTint="var(--green)" title={t('Sincronização na nuvem')}
+          subtitle={t('Seus treinos, rotinas, plano e preferências são sincronizados com segurança.')} />
+      </> : <>
+        <Row icon="personCircle" iconTint="var(--grey)" title={t('Modo visitante')}
+          subtitle={t('Seus dados ficam salvos apenas neste aparelho.')} />
+        {FIREBASE_WEB_CONFIGURED && <Row icon="cloud" iconTint="var(--blue)" title={t('Entrar ou criar conta')}
+          subtitle={t('Sincronize seus dados entre dispositivos.')} accessory="chevron" onClick={enter} />}
+        {!FIREBASE_WEB_CONFIGURED && <Row icon="info" iconTint="var(--grey)" title={t('Sincronização não configurada')}
+          subtitle={t('O app continua funcionando offline.')} />}
+      </>}
+    </Section>
+    {user && <Section>
+      <Row icon="signOut" iconTint="var(--red)" title={busy ? t('Saindo...') : t('Sair')}
+        subtitle={t('Seus dados locais serão mantidos neste aparelho.')} danger onClick={leave} />
+    </Section>}
+  </>
 }
 
 // The same registration as the sign-in screen's, reached from Settings instead. It asks for
