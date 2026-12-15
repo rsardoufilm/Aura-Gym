@@ -226,6 +226,7 @@ describe('brand display copy', () => {
     expect(t('Made with openGym')).toBe('Made with Aura Gym')
     expect(t('Reload openGym')).toBe('Reload Aura Gym')
     expect(t('Documents/openGym')).toBe('Documents/openGym')
+    expect(t('The old openGym.')).toBe('The old Aura Gym.')
     _setLangState('pt-BR', { 'Made with openGym': 'Feito com openGym' }, null, null)
     expect(t('Made with openGym')).toBe('Feito com Aura Gym')
     _setLangState('en', {}, null, null)
