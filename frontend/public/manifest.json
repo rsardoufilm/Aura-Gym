@@ -1,7 +1,7 @@
 {
-  "name": "Aura Gym",
-  "short_name": "Aura Gym",
-  "description": "Aura Gym — Treine com inteligência e acompanhe sua evolução.",
+  "name": "WakeUp Muscle",
+  "short_name": "WakeUp Muscle",
+  "description": "WakeUp Muscle — Treine com inteligência e acompanhe sua evolução.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
