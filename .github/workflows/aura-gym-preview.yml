@@ -1,6 +1,5 @@
-name: Aura Gym · main manual validation
+name: WakeUp Muscle · main validation and Android debug
 
-# Execução exclusivamente manual na branch única main.
 on:
   push:
     branches: [main]
@@ -10,21 +9,19 @@ permissions:
   contents: write
 
 concurrency:
-  group: aura-gym-main-validation
+  group: wakeup-muscle-main-validation
   cancel-in-progress: true
 
 jobs:
   validate-and-build:
-    # Segurança: nenhum job é executado se o dispatch não vier da main.
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 45
     steps:
       - name: Checkout main
         uses: actions/checkout@v4
         with:
           ref: main
-
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -33,28 +30,41 @@ jobs:
           cache-dependency-path: |
             package-lock.json
             frontend/package-lock.json
-
       - name: Install catalogue tooling
         run: npm ci --no-audit --no-fund
-
       - name: Validate catalogue
         run: node scripts/catalogue/validate.mjs
-
       - name: Generate catalogue assets
         run: node scripts/catalogue/build.mjs
-
-      - name: Atualizar lockfile do Firebase
+      - name: Update Firebase and Capacitor Authentication lockfile
         working-directory: frontend
         run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
-
       - name: Install frontend dependencies
         working-directory: frontend
         run: npm ci --no-audit --no-fund
-
+      - name: Validate Firebase build secrets
+        shell: bash
+        env:
+          VITE_FIREBASE_API_KEY: \${{ secrets.VITE_FIREBASE_API_KEY }}
+          VITE_FIREBASE_AUTH_DOMAIN: \${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
+          VITE_FIREBASE_PROJECT_ID: \${{ secrets.VITE_FIREBASE_PROJECT_ID }}
+          VITE_FIREBASE_STORAGE_BUCKET: \${{ secrets.VITE_FIREBASE_STORAGE_BUCKET }}
+          VITE_FIREBASE_MESSAGING_SENDER_ID: \${{ secrets.VITE_FIREBASE_MESSAGING_SENDER_ID }}
+          VITE_FIREBASE_APP_ID: \${{ secrets.VITE_FIREBASE_APP_ID }}
+        run: |
+          missing=()
+          for key in VITE_FIREBASE_API_KEY VITE_FIREBASE_AUTH_DOMAIN VITE_FIREBASE_PROJECT_ID VITE_FIREBASE_STORAGE_BUCKET VITE_FIREBASE_MESSAGING_SENDER_ID VITE_FIREBASE_APP_ID; do
+            if [[ -z "\${!key}" ]]; then missing+=("$key"); fi
+          done
+          if (( \${#missing[@]} )); then
+            printf 'Missing GitHub Actions secrets:\\n'
+            printf ' - %s\\n' "\${missing[@]}"
+            exit 1
+          fi
+          echo "All six Firebase build secrets are configured."
       - name: Validate source strings used by the frontend
         working-directory: frontend
         run: node scripts/check-source-strings.mjs --strict
-
       - name: Run frontend regression tests
         working-directory: frontend
         run: >-
@@ -73,11 +83,16 @@ jobs:
           src/lib/plan-share.test.js
           src/lib/api.pair-probe.test.js
           src/lib/voice-strings.test.js
-
       - name: Build web preview
         working-directory: frontend
+        env:
+          VITE_FIREBASE_API_KEY: \${{ secrets.VITE_FIREBASE_API_KEY }}
+          VITE_FIREBASE_AUTH_DOMAIN: \${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
+          VITE_FIREBASE_PROJECT_ID: \${{ secrets.VITE_FIREBASE_PROJECT_ID }}
+          VITE_FIREBASE_STORAGE_BUCKET: \${{ secrets.VITE_FIREBASE_STORAGE_BUCKET }}
+          VITE_FIREBASE_MESSAGING_SENDER_ID: \${{ secrets.VITE_FIREBASE_MESSAGING_SENDER_ID }}
+          VITE_FIREBASE_APP_ID: \${{ secrets.VITE_FIREBASE_APP_ID }}
         run: npm run build
-
       - name: Set up Java for Android
         uses: actions/setup-java@v4
         with:
@@ -85,39 +100,41 @@ jobs:
           java-version: '21'
           cache: gradle
           cache-dependency-path: frontend/android/gradle/wrapper/gradle-wrapper.properties
-
-      # Capacitor precisa do bundle mobile e de cap sync antes do Gradle.
-      # Mantém o applicationId/namespace nativo legado; o flavor sideload é o APK instalável
-      # para teste fora da Play Store e o sufixo .test permite coexistir com a versão de produção.
-      - name: Build Android debug APK
+      - name: Build WakeUp Muscle Android debug APK
         working-directory: frontend
+        env:
+          VITE_FIREBASE_API_KEY: \${{ secrets.VITE_FIREBASE_API_KEY }}
+          VITE_FIREBASE_AUTH_DOMAIN: \${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
+          VITE_FIREBASE_PROJECT_ID: \${{ secrets.VITE_FIREBASE_PROJECT_ID }}
+          VITE_FIREBASE_STORAGE_BUCKET: \${{ secrets.VITE_FIREBASE_STORAGE_BUCKET }}
+          VITE_FIREBASE_MESSAGING_SENDER_ID: \${{ secrets.VITE_FIREBASE_MESSAGING_SENDER_ID }}
+          VITE_FIREBASE_APP_ID: \${{ secrets.VITE_FIREBASE_APP_ID }}
         run: |
           npm run build:mobile
           cd android
           chmod +x gradlew
           ./gradlew --no-daemon :app:assembleSideloadDebug
-
-      - name: Upload Android debug APK
+          echo "Debug signing certificate SHA-1:"
+          keytool -list -v -keystore "$HOME/.android/debug.keystore" -alias androiddebugkey -storepass android -keypass android | grep -E 'SHA1:|SHA-1:'
+          SHA1="$(keytool -list -v -keystore "$HOME/.android/debug.keystore" -alias androiddebugkey -storepass android -keypass android | awk -F': ' '/SHA1:|SHA-1:/ {print $2; exit}')"
+          if [[ -z "$SHA1" ]]; then echo "::error::Could not read the debug certificate SHA-1"; exit 1; fi
+          echo "WakeUp Muscle debug SHA-1: $SHA1" >> "$GITHUB_STEP_SUMMARY"
+          echo "::notice title=WakeUp Muscle debug SHA-1::$SHA1"
+      - name: Upload WakeUp Muscle Android debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: aura-gym-android-debug
+          name: wakeup-muscle-android-debug
           path: frontend/android/app/build/outputs/apk/sideload/debug/*.apk
           if-no-files-found: error
           retention-days: 14
-
-
-      # Firebase foi adicionado ao package.json; o lockfile oficial é regenerado pelo npm
-      # neste ambiente reproduzível e salvo diretamente na branch única main.
       - name: Commit generated lockfile
         if: success()
         run: |
           if ! git diff --quiet -- frontend/package-lock.json; then
             git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git config user.email "41898282+users.noreply.github.com"
             git add frontend/package-lock.json
-            git commit -m "chore: atualizar lockfile Firebase [skip ci]"
-            # A execução pode ter começado antes de outro commit direto na main.
-            # Rebase preserva esses commits e evita rejeitar o push do lockfile.
+            git commit -m "chore: update Firebase Capacitor lockfile [skip ci]"
             git fetch origin main
             git -c rebase.autoStash=true rebase origin/main
             git push origin HEAD:main
