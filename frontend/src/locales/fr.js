@@ -1,5 +1,7 @@
 // French UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "That address answers, but a login page or proxy rule replied instead of Aura Gym. Let /api/ through to Aura Gym unchanged. See “Phone app and CORS” in docs/SELF_HOSTING.md.": "L’adresse répond, mais une page de connexion ou une règle du proxy a répondu à la place d’Aura Gym. Laisse passer /api/ sans modification. Voir « Phone app and CORS » dans docs/SELF_HOSTING.md.",
+
   "Same muscle and exercise type. The movement may differ.": "Même muscle et même type d’exercice. Le mouvement peut différer.",
   "Related muscles and exercise type. The movement may differ.": "Muscles associés et même type d’exercice. Le mouvement peut différer.",
   "Same muscle, different exercise type. Check suitability.": "Même muscle, type d’exercice différent. Vérifiez si cela convient.",
