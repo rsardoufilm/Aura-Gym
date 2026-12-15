@@ -2697,4 +2697,6 @@ const brandPack = pack => Object.fromEntries(Object.entries(pack).map(([key, val
 ]))
 
 export const PT_BR_OVERRIDES = brandPack({ ...PT_BR_SOURCE_OVERRIDES, ...PT_BR_LANGUAGE_CLEANUP })
-export default { ...brandPack(pt), ...PT_BR_OVERRIDES }
+export default {
+  "That address answers, but a login page or proxy rule replied instead of Aura Gym. Let /api/ through to Aura Gym unchanged. See “Phone app and CORS” in docs/SELF_HOSTING.md.": "Esse endereço responde, mas uma página de login ou regra do proxy respondeu no lugar do Aura Gym. Libere o acesso a /api/ sem alterações. Consulte “Phone app and CORS” em docs/SELF_HOSTING.md.",
+ ...brandPack(pt), ...PT_BR_OVERRIDES }
