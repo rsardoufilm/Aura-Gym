@@ -1,4 +1,6 @@
 ext {
+    // Google Identity SDK for native Firebase Authentication.
+    rgcfaIncludeGoogle = true
     minSdkVersion = 24
     compileSdkVersion = 36
     targetSdkVersion = 36
