@@ -77,6 +77,8 @@ export const PRINT_CSS = `
     --ink: #15171c; --ink-2: #3b404b; --muted: #6b7180; --faint: #9aa0ad;
     --rule: #e3e6ec; --rule-soft: #eff1f5; --tint: #f6f7f9;
     --blue: #0060DF; --blue-ink: #0047A8; --blue-soft: #EAF2FF;
+    /* Legacy custom print fragments still use these semantic names. */
+    --lime: var(--blue); --lime-ink: var(--blue-ink); --lime-soft: var(--blue-soft);
   }
   * { box-sizing: border-box; }
   html { color-scheme: light; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
