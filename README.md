@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/aura-gym-banner.svg" alt="Aura Gym — Seu treino, seus dados, sob seu controle." width="100%" />
+  <img src="assets/aura-gym-banner.svg" alt="WakeUp Muscle — Seu treino, seus dados, sob seu controle." width="100%" />
 </p>
 
-# Aura Gym
+# WakeUp Muscle
 
 Aplicativo de musculação e acompanhamento de treinos, mantido neste repositório para desenvolvimento, testes e uso pessoal/local.
 
