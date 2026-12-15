@@ -1,5 +1,5 @@
 /**
- * Logo oficial do Aura Gym.
+ * Logo oficial do WakeUp Muscle.
  *
  * O caminho relativo a BASE_URL funciona na raiz, em subdiretórios e nos builds
  * mobile. Se a imagem oficial falhar, tenta o ícone já incluído no app. Se os
@@ -8,7 +8,7 @@
 const LOGO_SRC = `${import.meta.env.BASE_URL}aura_gym_logo_circular_512.png`
 const FALLBACK_SRC = `${import.meta.env.BASE_URL}icon-512.png`
 
-export default function BrandLogo({ size = 48, alt = 'Aura Gym', className, style = {} }) {
+export default function BrandLogo({ size = 48, alt = 'WakeUp Muscle', className, style = {} }) {
   const handleError = event => {
     const image = event.currentTarget
     if (image.dataset.fallbackApplied !== 'true') {
