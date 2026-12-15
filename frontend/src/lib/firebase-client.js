@@ -45,7 +45,11 @@ if (FIREBASE_WEB_CONFIGURED) {
       try { auth = initializeAuth(app, { persistence: indexedDBLocalPersistence }) }
       catch (error) {
         if (error?.code === 'auth/already-initialized') auth = getAuth(app)
-        else throw error
+        else {
+          // A WebView without IndexedDB must still be able to authenticate with Firebase.
+          console.warn('[WakeUp Muscle] IndexedDB persistence unavailable; using Firebase default persistence:', error?.code || error)
+          auth = getAuth(app)
+        }
       }
     } else {
       auth = getAuth(app)
