@@ -2693,7 +2693,7 @@ const PT_BR_LANGUAGE_CLEANUP = {
   'You reached the top of the range at the target effort. Increase the load by {0} {1} and return to {2} reps.': 'Você chegou ao topo da faixa com esforço adequado. Aumente a carga em {0} {1} e volte a {2} repetições.',
 }
 
-const brandName = value => value.replace(/(^|[^A-Za-z0-9/.-])(?:openGym|Aura Gym|AuraGym|OpenGymTest)(?=$|[^A-Za-z0-9/:.-])/gi, '$1WakeUp Muscle')
+const brandName = value => value.replace(/(^|[^A-Za-z0-9/.-])(?:openGym|Aura Gym|AuraGym|OpenGymTest)(?=$|[^A-Za-z0-9/:.-]|[.!?](?=$|[\\s\"')\\]}]))/gi, '$1WakeUp Muscle')
 const brandPack = pack => Object.fromEntries(Object.entries(pack).map(([key, value]) => [
   key, typeof value === 'string' ? brandName(value) : value,
 ]))
