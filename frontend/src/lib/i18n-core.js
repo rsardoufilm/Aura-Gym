@@ -76,7 +76,7 @@ export const getVersion = () => version
 
 // Brand rendered copy centrally without renaming translation keys or persisted identifiers.
 // Slash/dot exclusions deliberately preserve paths, URLs and technical identifiers.
-const brandName = value => value.replace(/(^|[^A-Za-z0-9/.-])(?:openGym|Aura Gym|AuraGym|OpenGymTest)(?=$|[^A-Za-z0-9/:.-])/gi, '$1WakeUp Muscle')
+const brandName = value => value.replace(/(^|[^A-Za-z0-9/.-])(?:openGym|Aura Gym|AuraGym|OpenGymTest)(?=$|[^A-Za-z0-9/:.-]|[.!?](?=$|[\\s\"')\\]}]))/gi, '$1WakeUp Muscle')
 
 // Translate a source string; {0},{1}… are replaced with args (also on the English fallback).
 export function t(s, ...args) {
