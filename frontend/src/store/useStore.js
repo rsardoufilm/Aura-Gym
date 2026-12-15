@@ -2018,7 +2018,19 @@ export const useStore = create((set, get) => {
       // localStorage may have been evicted since the last run) and go straight in. Unless this
       // device was paired to a server ("connect to my server" mode, lib/remote.js), in which
       // case it behaves exactly like the signed-in web flow below, straight from here.
-      if (MOBILE) {
+      if (MOBILE && FIREBASE_WEB_READY) {
+        // Restore the local-first Zustand state before the shared Firebase adoption.
+        // A failed login/network request must never discard the guest's local training log.
+        set({ coachLocal: coachDeviceSettings(await loadCoachDevice()) })
+        const saved = await nativeLoad()
+        const current = get().S
+        if (saved && (!hasData(current) || (saved._ts || 0) >= (current._ts || 0))) {
+          persist(sanitizeAccent(Object.assign(clone(DEF), saved)), false, false)
+        } else if (hasData(current)) {
+          nativePersist(true)
+        }
+      }
+      if (MOBILE && !FIREBASE_WEB_READY) {
         const remote = await loadRemote()
         // Before the first request: a server behind Cloudflare Access answers nothing without it.
         await loadCfAccess({ pairedBase: remote?.mode === 'remote' ? remote.base : '' })
@@ -2128,7 +2140,7 @@ export const useStore = create((set, get) => {
         if (!me.user?.id) throw Object.assign(new Error('no user'), { status: 200, code: 'bad-response' })
         // Firebase redirect sign-ins must adopt the existing local visitor copy on first boot.
         // The native/mobile path is untouched and keeps the server's previous behavior.
-        get().setUser(me.user, !MOBILE && FIREBASE_WEB_READY ? { adopt: true } : undefined)
+        get().setUser(me.user, FIREBASE_WEB_READY ? { adopt: true } : undefined)
         // Re-stamp the reminder's timezone on every load — keeps it correct if you're travelling,
         // without needing to revisit Settings.
         const restampTz = () => {
