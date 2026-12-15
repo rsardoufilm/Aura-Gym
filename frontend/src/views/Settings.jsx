@@ -766,7 +766,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
         {/* The buzz at the end of a rest or a hold and on a set tick, on its own switch like the
             sound (Discord, asierlama). iOS has no navigator.vibrate: the row stays, greyed out,
             and says so, instead of an iPhone user looking for a setting that is not there. */}
-        <Section footer={!canVibrate && iPhone ? t('iPhone doesn’t let Aura Gym vibrate. A sound or a flash does the job.') : null}>
+        <Section footer={!canVibrate && iPhone ? t('iPhone doesn’t let WakeUp Muscle vibrate. A sound or a flash does the job.') : null}>
           <Row icon="vibrate" iconTint="var(--indigo)" title={t('Vibrate')} className={canVibrate ? '' : 'dis'}
             subtitle={canVibrate ? null : iPhone ? t('Not on iPhone') : t('Not supported in this browser.')}>
             <Switch checked={canVibrate && S.vibrate !== false} disabled={!canVibrate} onChange={v => update(s => { s.vibrate = v })} />
@@ -1124,7 +1124,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
           subtitle={MOBILE && selfUpdate ? t('{0} APK, animations at {1} px', VARIANT_NAMES[APK_VARIANT], BUILTIN_PX) : undefined} />
         {MOBILE
           ? selfUpdate && <Row icon="download" iconTint="var(--green)"
-              title={updateInfo?.hasUpdate ? t('Update to Aura Gym v{0}', updateInfo.latestVersion) : t('Check for updates')}
+              title={updateInfo?.hasUpdate ? t('Update to WakeUp Muscle v{0}', updateInfo.latestVersion) : t('Check for updates')}
               subtitle={checking ? t('Checking…') : t('You have v{0}', __APP_VERSION__)}
               accessory="chevron"
               onClick={() => (updateInfo?.hasUpdate ? onUpdateRowClick() : checkNow())} />
@@ -1181,11 +1181,11 @@ export default function Settings({ page = null, find = null, via = null, entryKe
           build there is no address bar and no about box, so without this there is no way to tell
           which build you are running, or whether an update actually installed. */}
       <div className="dim small sp-version">
-        Aura Gym v{__APP_VERSION__} · {t('free & open source (AGPL v3)')}<br />
+        WakeUp Muscle v{__APP_VERSION__} · {t('free & open source (AGPL v3)')}<br />
         <a href="https://github.com/rsardoufilm/Aura-Gym" target="_blank" rel="noopener">{t('Source code')}</a><br />
         {/* Attribution the media licence asks for word for word (agreement §8c), so it is not translated */}
         Exercise media © Aliaksandr Makatserchyk, <a href="https://gymvisual.com/" target="_blank" rel="noopener">Gym visual</a>, gymvisual.com.
-        Media licensed for use in Aura Gym only; see <a href="https://github.com/rsardoufilm/Aura-Gym/blob/main/NOTICE.md" target="_blank" rel="noopener">NOTICE.md</a>
+        Media licensed for use in WakeUp Muscle only; see <a href="https://github.com/rsardoufilm/Aura-Gym/blob/main/NOTICE.md" target="_blank" rel="noopener">NOTICE.md</a>
       </div>
     </>,
 
@@ -1333,7 +1333,7 @@ function SettingsRoot({ ctx, preview, open, user, sync, home, go, entryKey }) {
             value={t('Admin')} accessory="chevron" onClick={() => nav('/admin', { state: { section: 'coach' } })} className="sp-root-row" />}
         </Section>
       ))}
-      <div className="dim small sp-version">Aura Gym v{__APP_VERSION__}</div>
+      <div className="dim small sp-version">WakeUp Muscle v{__APP_VERSION__}</div>
     </>}
   </div>
 }
@@ -1835,7 +1835,7 @@ function FirebaseAccountPage({ user, nav }) {
       await adoptProfile(askAddDeviceData)
       toast(t('Conta conectada. Seus dados foram sincronizados.'))
     } catch (error) {
-      console.warn('[Aura Gym] Sincronização inicial pendente:', error?.code || error)
+      console.warn('[WakeUp Muscle] Sincronização inicial pendente:', error?.code || error)
       toast(t('Conta conectada. A sincronização está pendente; seus dados locais foram preservados.'))
     }
     setPassword('')
@@ -1862,7 +1862,7 @@ function FirebaseAccountPage({ user, nav }) {
     finally { setBusy(false) }
   }
   return <>
-    <Section title={'Conta Aura Gym'}>
+    <Section title={'Conta WakeUp Muscle'}>
       <Row icon="cloud" iconTint={FIREBASE_WEB_READY ? "var(--green)" : "var(--grey)"}
         title={FIREBASE_WEB_READY ? 'Nuvem conectada (Firebase)' : 'Modo local (sem configuração de nuvem)'}
         subtitle={FIREBASE_WEB_READY ? 'Firebase Authentication e Cloud Firestore estão inicializados neste site.' : 'Configure as seis variáveis VITE_FIREBASE_* no Cloudflare Pages e publique novamente para ativar a nuvem.'} />
