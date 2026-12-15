@@ -1,5 +1,7 @@
 // Turkish UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "That address answers, but a login page or proxy rule replied instead of Aura Gym. Let /api/ through to Aura Gym unchanged. See “Phone app and CORS” in docs/SELF_HOSTING.md.": "Adres yanıt veriyor ancak Aura Gym yerine bir oturum açma sayfası veya proxy kuralı yanıt verdi. /api/ yolunun değiştirilmeden geçmesine izin verin. docs/SELF_HOSTING.md içindeki “Phone app and CORS” bölümüne bakın.",
+
   "Same muscle and exercise type. The movement may differ.": "Aynı kas ve egzersiz türü. Hareket farklı olabilir.",
   "Related muscles and exercise type. The movement may differ.": "İlgili kaslar ve aynı egzersiz türü. Hareket farklı olabilir.",
   "Same muscle, different exercise type. Check suitability.": "Aynı kas, farklı egzersiz türü. Uygunluğunu kontrol edin.",
