@@ -1,4 +1,4 @@
-# Regras de trabalho do Aura Gym
+# Regras de trabalho do WakeUp Muscle
 
 ## 1. Git e branches
 - **Branch única:** trabalhe exclusivamente na branch `main`.
@@ -22,6 +22,13 @@
 - Não inclua aconselhamento médico.
 
 ## 4. Interface e identidade
-- Mantenha a identidade visual Aura Gym com tema azul Apple como acento padrão, sem reintroduzir marcas ou referências do projeto anterior.
+- Mantenha a identidade visual WakeUp Muscle. Preserve acessibilidade, legibilidade, responsividade e consistência entre PWA e Capacitor.
 - Preserve acessibilidade, legibilidade, responsividade e consistência entre telas.
 - Não declare testes, builds ou homologações que não tenham sido executados.
+
+
+## 5. Arquitetura PWA + Android
+- PWA e Capacitor usam a mesma autenticação Firebase e o adaptador Firestore `users/{uid}/state/part_*`.
+- O modo visitante permanece offline-first com Zustand, `gym_state_v1` em `localStorage` e espelho nativo. Não renomeie chaves/arquivos de estado sem migração retrocompatível.
+- O build Android exige os seis secrets `VITE_FIREBASE_*` documentados em `docs/UNIFIED_ARCHITECTURE.md`.
+- Leia `docs/UNIFIED_ARCHITECTURE.md` antes de alterar autenticação, sincronização ou onboarding.
