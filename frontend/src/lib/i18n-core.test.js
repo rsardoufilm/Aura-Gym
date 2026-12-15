@@ -221,14 +221,14 @@ describe('English-name switches with every exercise-name pack', () => {
 
 
 describe('brand display copy', () => {
-  it('renders Aura Gym without renaming translation keys or legacy paths', () => {
+  it('renders WakeUp Muscle without renaming translation keys or legacy paths', () => {
     _setLangState('en', {}, null, null)
-    expect(t('Made with openGym')).toBe('Made with Aura Gym')
-    expect(t('Reload openGym')).toBe('Reload Aura Gym')
+    expect(t('Made with openGym')).toBe('Made with WakeUp Muscle')
+    expect(t('Reload openGym')).toBe('Reload WakeUp Muscle')
     expect(t('Documents/openGym')).toBe('Documents/openGym')
-    expect(t('The old openGym.')).toBe('The old Aura Gym.')
+    expect(t('The old openGym.')).toBe('The old WakeUp Muscle.')
     _setLangState('pt-BR', { 'Made with openGym': 'Feito com openGym' }, null, null)
-    expect(t('Made with openGym')).toBe('Feito com Aura Gym')
+    expect(t('Made with openGym')).toBe('Feito com WakeUp Muscle')
     _setLangState('en', {}, null, null)
   })
 })
