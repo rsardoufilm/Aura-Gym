@@ -74,6 +74,10 @@ export const getLang = () => lang
 export const dateLocale = () => DATE_LOCALES[lang] || 'en-GB'
 export const getVersion = () => version
 
+// Brand rendered copy centrally without renaming translation keys or persisted identifiers.
+// Slash/dot exclusions deliberately preserve paths, URLs and technical identifiers.
+const brandName = value => value.replace(/(^|[^A-Za-z0-9/.-])openGym(?=$|[^A-Za-z0-9./:-])/gi, '$1Aura Gym')
+
 // Translate a source string; {0},{1}… are replaced with args (also on the English fallback).
 export function t(s, ...args) {
   let v = dict[s] || s
@@ -84,7 +88,7 @@ export function t(s, ...args) {
     v = (typeof args[0] === 'number' && forms[pluralCategory(args[0])]) || forms.other || forms.many || forms.one || s
   }
   for (let i = 0; i < args.length; i++) v = v.replaceAll('{' + i + '}', args[i])
-  return v
+  return brandName(v)
 }
 
 /* ------------------------------------------------------------------ plurals --
@@ -121,7 +125,7 @@ export function tn(one, other, n, ...rest) {
       let v = form
       const args = [n, ...rest]
       for (let i = 0; i < args.length; i++) v = v.replaceAll('{' + i + '}', args[i])
-      return v
+      return brandName(v)
     }
   }
   return t(n === 1 ? one : other, n, ...rest)
