@@ -38,4 +38,28 @@ describe('Home personal experience', () => {
     expect(host.querySelector('.checkin-card')).toBeNull()
     expect(host.textContent).not.toMatch(/check in|membership card/i)
   })
+
+  it.each([
+    ['a routine with exercises', [{ id: '0025' }]],
+    ['an empty routine', []],
+  ])('renders Home for %s without a missing exCount reference', (_label, exercises) => {
+    const weekday = new Date().getDay()
+    useStore.setState(state => ({
+      S: {
+        ...state.S,
+        routines: [{ id: 'home-regression', name: 'Rotina de teste', emoji: null, ex: exercises }],
+        week: { ...state.S.week, [weekday]: ['home-regression'] },
+        dayPlan: {},
+        workouts: [],
+        bodyweight: [],
+        active: null,
+      },
+    }))
+
+    // React would throw the ReferenceError here before the formatter import was fixed.
+    act(() => root.render(<Home />))
+    expect(host.querySelector('.home-hero')).not.toBeNull()
+    expect(host.querySelector('.home-hero-sub')?.textContent).toBeTruthy()
+    expect(host.textContent).toContain('Rotina de teste')
+  })
 })
