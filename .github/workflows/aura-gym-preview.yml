@@ -18,7 +18,7 @@ jobs:
     # Segurança: nenhum job é executado se o dispatch não vier da main.
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 35
     steps:
       - name: Checkout main
         uses: actions/checkout@v4
@@ -77,6 +77,34 @@ jobs:
       - name: Build web preview
         working-directory: frontend
         run: npm run build
+
+      - name: Set up Java for Android
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+          cache-dependency-path: frontend/android/gradle/wrapper/gradle-wrapper.properties
+
+      # Capacitor precisa do bundle mobile e de cap sync antes do Gradle.
+      # Mantém o applicationId/namespace nativo legado; o flavor sideload é o APK instalável
+      # para teste fora da Play Store e o sufixo .test permite coexistir com a versão de produção.
+      - name: Build Android debug APK
+        working-directory: frontend
+        run: |
+          npm run build:mobile
+          cd android
+          chmod +x gradlew
+          ./gradlew --no-daemon :app:assembleSideloadDebug
+
+      - name: Upload Android debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: aura-gym-android-debug
+          path: frontend/android/app/build/outputs/apk/sideload/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
+
 
       # Firebase foi adicionado ao package.json; o lockfile oficial é regenerado pelo npm
       # neste ambiente reproduzível e salvo diretamente na branch única main.
