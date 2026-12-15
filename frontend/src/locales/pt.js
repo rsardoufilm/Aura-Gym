@@ -1,5 +1,7 @@
 // Portuguese UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Streaks, challenges, badges, recaps and your year in Aura Gym.": "Sequências, desafios, emblemas, resumos e o teu ano com o Aura Gym.",
+
   "That address answers, but a login page or proxy rule replied instead of Aura Gym. Let /api/ through to Aura Gym unchanged. See “Phone app and CORS” in docs/SELF_HOSTING.md.": "Esse endereço responde, mas uma página de início de sessão ou regra do proxy respondeu em vez do Aura Gym. Deixa o /api/ passar sem alterações. Consulta “Phone app and CORS” em docs/SELF_HOSTING.md.",
 
   "Same muscle and exercise type. The movement may differ.": "Mesmo músculo e tipo de exercício. O movimento pode variar.",
