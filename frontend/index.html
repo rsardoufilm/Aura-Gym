@@ -47,27 +47,27 @@
     }
     window.addEventListener('error', function (e) {
       var t = e && e.target;
-      if (t && t.tagName === 'SCRIPT') return fail('Aura Gym não conseguiu iniciar neste navegador.', 'Não foi possível carregar ' + (t.src || 'um script'));
+      if (t && t.tagName === 'SCRIPT') return fail('WakeUp Muscle não conseguiu iniciar neste navegador.', 'Não foi possível carregar ' + (t.src || 'um script'));
       if (!e || !e.message) return;
       last = e.message + (e.filename ? ' em ' + e.filename.split('/').pop() + ':' + e.lineno : '');
-      if (/SyntaxError|Unexpected|Invalid regular expression/i.test(e.message)) fail('Aura Gym não conseguiu iniciar neste navegador.', last);
+      if (/SyntaxError|Unexpected|Invalid regular expression/i.test(e.message)) fail('WakeUp Muscle não conseguiu iniciar neste navegador.', last);
     }, true);
     window.addEventListener('unhandledrejection', function (e) {
       var r = e && e.reason;
       if (r) last = String((r && r.message) || r);
     });
     setTimeout(function () {
-      fail(last ? 'Aura Gym não conseguiu iniciar neste navegador.' : 'O Aura Gym está demorando para iniciar.', last);
+      fail(last ? 'WakeUp Muscle não conseguiu iniciar neste navegador.' : 'O WakeUp Muscle está demorando para iniciar.', last);
     }, 10000);
   })();
 </script>
-<title>Aura Gym</title>
-<meta name="description" content="Aura Gym — Treine com inteligência e acompanhe sua evolução.">
+<title>WakeUp Muscle</title>
+<meta name="description" content="WakeUp Muscle — Treine com inteligência e acompanhe sua evolução.">
 <meta name="theme-color" content="#0a84ff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Aura Gym">
+<meta name="apple-mobile-web-app-title" content="WakeUp Muscle">
 <!-- use-credentials: browsers fetch the manifest without cookies, even same-origin; behind an auth
      proxy (Authelia, Cloudflare Access, Teleport…) that fetch is a login redirect and the Home Screen
      icon comes out generic. iOS 26 reads the icon from the manifest, so this is where it shows. -->
@@ -78,7 +78,7 @@
 <body>
 <!-- The boot screen: painted with the HTML, before any script runs, so the gap between the
      native splash and the first real screen is the logo loading its plates instead of a black
-     page. Same dark background and blue accent as the Aura Gym visual identity. lib/boot.js takes it away the moment the
+     page. Same dark background and blue accent as the WakeUp Muscle visual identity. lib/boot.js takes it away the moment the
      app can draw, so it never adds a wait. -->
 <style>
   #boot{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:#0c0e12;transition:opacity .22s ease-out}
@@ -97,7 +97,7 @@
 <div id="boot" aria-hidden="true">
   <img class="brand-logo" src="aura_gym_logo_circular_512.png" alt="" width="512" height="512"
     onerror="this.hidden=true;this.nextElementSibling.hidden=false">
-  <div class="brand-fallback" hidden>AURA GYM</div>
+  <div class="brand-fallback" hidden>WAKEUP MUSCLE</div>
 </div>
 <div id="root"></div>
 <script type="module" src="/src/main.jsx"></script>
