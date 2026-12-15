@@ -45,7 +45,7 @@ describe('VoiceIntents.swift and its strings', () => {
 })
 
 describe('Settings → Siri & Shortcuts', () => {
-  const rows = { '“Start my workout in Aura Gym”': 'Start my workout in {app}', '“Log my weight in Aura Gym”': 'Log my weight in {app}', '“What’s my workout today in Aura Gym”': "What's my workout today in {app}", '“How’s my streak in Aura Gym”': "How's my streak in {app}" }
+  const rows = { '“Start my workout in openGym”': 'Start my workout in {app}', '“Log my weight in openGym”': 'Log my weight in {app}', '“What’s my workout today in openGym”': "What's my workout today in {app}", '“How’s my streak in openGym”': "How's my streak in {app}" }
   const bare = s => s.replace(/^[“„«「”]\s?|\s?[”“»」]$/g, '')
 
   it('shows the phrases Siri listens for, in the page’s language', async () => {
