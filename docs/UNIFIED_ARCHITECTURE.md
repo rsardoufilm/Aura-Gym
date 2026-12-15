@@ -86,10 +86,20 @@ O APK é de debug, não é assinatura de release/Play Store. O application ID, n
 
 Nome visível do produto: **WakeUp Muscle**. O rebranding não renomeia IDs de pacote, namespaces Java, deep links, nomes de arquivos de estado nem chaves de armazenamento legadas.
 
-Arquivos de imagem para substituir quando a nova logo for fornecida:
-- Web/PWA: `frontend/public/aura_gym_logo_circular_512.png`, `frontend/public/icon-180.png`, `frontend/public/icon-512.png`.
-- Fonte de geração dos ícones Capacitor: `frontend/resources/icon.svg` (e `frontend/resources/icon.png`, se existir).
-- Ícones alternativos: `frontend/resources/icons/*.svg` e `frontend/public/app-icons/*.png`.
-- Android launcher: `frontend/android/app/src/main/res/mipmap-*/ic_launcher*.png` e recursos adaptive icon em `mipmap-anydpi-v26/`.
+Arquivos exatos para substituir quando a nova logo for fornecida:
 
-O manifesto PWA e o HTML ainda apontam para `aura_gym_logo_circular_512.png`; substitua esse arquivo e atualize os apontamentos somente depois de receber a logo nova. Mantenha o fallback até validar o build.
+**Web / PWA**
+- `frontend/public/aura_gym_logo_circular_512.png` — logo atualmente referenciada pelo HTML e pelo manifesto.
+- `frontend/public/icon-180.png` — ícone de instalação/touch.
+- `frontend/public/icon-512.png` — ícone PWA de alta resolução.
+- `frontend/public/app-icons/default.png` e variantes `christmas.png`, `halloween.png`, `light.png`, `mono.png`, `neon.png`, `orange.png`, `pink.png`, `sky.png`, `violet.png`.
+
+**Fonte Capacitor**
+- `frontend/resources/icon.svg` — fonte principal para geração dos ícones.
+- `frontend/resources/icons/christmas.svg`, `halloween.svg`, `light.svg`, `mono.svg`, `neon.svg`, `orange.svg`, `pink.svg`, `sky.svg`, `violet.svg` — variações.
+
+**Android launcher**
+- Adaptive icons: `frontend/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml` e `frontend/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml`.
+- Em cada uma das pastas `mipmap-ldpi`, `mipmap-mdpi`, `mipmap-hdpi`, `mipmap-xhdpi`, `mipmap-xxhdpi` e `mipmap-xxxhdpi`: `ic_launcher.png`, `ic_launcher_round.png`, `ic_launcher_foreground.png` e `ic_launcher_background.png`.
+
+O manifesto PWA e o HTML ainda apontam para `aura_gym_logo_circular_512.png`; substitua o arquivo e revise os apontamentos quando a nova logo for recebida. Mantenha o fallback até validar PWA, Android e o build final.
