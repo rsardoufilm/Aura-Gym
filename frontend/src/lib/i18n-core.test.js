@@ -218,3 +218,16 @@ describe('English-name switches with every exercise-name pack', () => {
     _setLangState('en', {}, null, null)
   })
 })
+
+
+describe('brand display copy', () => {
+  it('renders Aura Gym without renaming translation keys or legacy paths', () => {
+    _setLangState('en', {}, null, null)
+    expect(t('Made with openGym')).toBe('Made with Aura Gym')
+    expect(t('Reload openGym')).toBe('Reload Aura Gym')
+    expect(t('Documents/openGym')).toBe('Documents/openGym')
+    _setLangState('pt-BR', { 'Made with openGym': 'Feito com openGym' }, null, null)
+    expect(t('Made with openGym')).toBe('Feito com Aura Gym')
+    _setLangState('en', {}, null, null)
+  })
+})
