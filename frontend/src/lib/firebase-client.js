@@ -1,17 +1,19 @@
-// Firebase web client. The native Capacitor apps deliberately keep their existing
-// paired-server authentication; this module is only active in the browser build.
+// Shared Firebase client for PWA and Capacitor.
+// Native Google consent uses Credential Manager; its ID token is exchanged into this JS Auth
+// instance so Firestore and the PWA use the same Firebase user and persistence.
 import { initializeApp, getApps } from 'firebase/app'
 import {
-  getAuth, onAuthStateChanged, setPersistence, browserLocalPersistence,
-  GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
+  getAuth, initializeAuth, indexedDBLocalPersistence, onAuthStateChanged,
+  setPersistence, browserLocalPersistence, GoogleAuthProvider, signInWithCredential,
+  signInWithPopup, signInWithRedirect, getRedirectResult,
   signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, signOut,
 } from 'firebase/auth'
 import { getFirestore } from 'firebase/firestore'
-import { MOBILE } from './mobile.js'
+import { Capacitor } from '@capacitor/core'
 import { DEMO } from './demo.js'
 
 const env = import.meta.env || {}
-export const FIREBASE_WEB_PLATFORM = !MOBILE && !DEMO
+export const FIREBASE_WEB_PLATFORM = !DEMO
 const required = [
   'VITE_FIREBASE_API_KEY', 'VITE_FIREBASE_AUTH_DOMAIN', 'VITE_FIREBASE_PROJECT_ID',
   'VITE_FIREBASE_STORAGE_BUCKET', 'VITE_FIREBASE_MESSAGING_SENDER_ID', 'VITE_FIREBASE_APP_ID',
@@ -19,6 +21,9 @@ const required = [
 const missing = required.filter(key => !env[key])
 export const FIREBASE_WEB_CONFIGURED = FIREBASE_WEB_PLATFORM && missing.length === 0
 export const FIREBASE_MISSING_CONFIG = missing
+export const FIREBASE_NATIVE = (() => {
+  try { return Capacitor.isNativePlatform() } catch { return false }
+})()
 
 let app = null
 let auth = null
@@ -36,27 +41,37 @@ if (FIREBASE_WEB_CONFIGURED) {
       appId: env.VITE_FIREBASE_APP_ID,
     }
     app = getApps().length ? getApps()[0] : initializeApp(config)
-    auth = getAuth(app)
+    if (FIREBASE_NATIVE) {
+      try { auth = initializeAuth(app, { persistence: indexedDBLocalPersistence }) }
+      catch (error) {
+        if (error?.code === 'auth/already-initialized') auth = getAuth(app)
+        else throw error
+      }
+    } else {
+      auth = getAuth(app)
+    }
     db = getFirestore(app)
     authReady = (async () => {
-      await setPersistence(auth, browserLocalPersistence)
-      // Complete a pending Google redirect before the store asks who is signed in.
-      try { await getRedirectResult(auth) } catch (error) {
-        console.warn('[Aura Gym] Não foi possível concluir o retorno do Google:', error?.code || error)
+      if (!FIREBASE_NATIVE) {
+        await setPersistence(auth, browserLocalPersistence)
+        try { await getRedirectResult(auth) } catch (error) {
+          console.warn('[WakeUp Muscle] Google redirect could not be completed:', error?.code || error)
+        }
       }
       return await new Promise(resolve => {
-        const unsubscribe = onAuthStateChanged(auth, user => {
+        let unsubscribe = () => {}
+        unsubscribe = onAuthStateChanged(auth, user => {
           unsubscribe()
           resolve(user || null)
         }, error => {
           unsubscribe()
-          console.error('[Aura Gym] Falha ao restaurar a sessão Firebase:', error)
+          console.error('[WakeUp Muscle] Firebase session restore failed:', error)
           resolve(null)
         })
       })
     })()
   } catch (error) {
-    console.error('[Aura Gym] Firebase não pôde ser inicializado:', error)
+    console.error('[WakeUp Muscle] Firebase initialization failed:', error)
     app = auth = db = null
     authReady = Promise.resolve(null)
   }
@@ -68,20 +83,16 @@ export const FIREBASE_WEB_READY = FIREBASE_WEB_CONFIGURED && !!auth && !!db
 export function firebaseUser(user) {
   if (!user) return null
   return {
-    id: user.uid,
-    uid: user.uid,
-    name: user.displayName || user.email?.split('@')[0] || 'Usuário Aura Gym',
-    email: user.email || '',
-    photoURL: user.photoURL || null,
-    provider: user.providerData?.[0]?.providerId || 'password',
-    admin: false,
+    id: user.uid, uid: user.uid,
+    name: user.displayName || user.email?.split('@')[0] || 'Usuário WakeUp Muscle',
+    email: user.email || '', photoURL: user.photoURL || null,
+    provider: user.providerData?.[0]?.providerId || 'password', admin: false,
   }
 }
 
 export async function currentFirebaseUser() {
   if (!auth) return null
   const restored = await authReady.catch(() => null)
-  // auth.currentUser is refreshed by the first onAuthStateChanged callback above.
   return firebaseUser(auth.currentUser || restored)
 }
 
@@ -100,13 +111,15 @@ export function firebaseError(error) {
     'auth/popup-blocked': 'O navegador bloqueou a janela de login. Tente novamente.',
     'auth/unauthorized-domain': 'Este domínio não está autorizado no Firebase Authentication.',
     'auth/operation-not-allowed': 'Este método de login ainda não está ativado no Firebase.',
+    'SIGN_IN_CANCELED': 'Login cancelado.',
+    'CREDENTIAL_NOT_AVAILABLE': 'Nenhuma conta Google disponível neste aparelho. Adicione uma conta Google e tente novamente.',
   }
-  return messages[error?.code] || 'Não foi possível entrar agora. Tente novamente.'
+  return messages[error?.code] || error?.message || 'Não foi possível entrar agora. Tente novamente.'
 }
 
 function requireFirebase() {
   if (!auth || !db) {
-    const error = new Error('Firebase não configurado para este site.')
+    const error = new Error('Firebase não está configurado neste aplicativo.')
     error.code = 'firebase-not-configured'
     throw error
   }
@@ -114,9 +127,21 @@ function requireFirebase() {
 
 export async function firebaseGoogleSignIn() {
   requireFirebase()
+  if (FIREBASE_NATIVE) {
+    const { FirebaseAuthentication } = await import('@capacitor-firebase/authentication')
+    const result = await FirebaseAuthentication.signInWithGoogle({ skipNativeAuth: true })
+    const idToken = result?.credential?.idToken
+    if (!idToken) {
+      const error = new Error('O Google não retornou um token de autenticação válido.')
+      error.code = 'google-id-token-missing'
+      throw error
+    }
+    const credential = GoogleAuthProvider.credential(idToken)
+    const signed = await signInWithCredential(auth, credential)
+    return firebaseUser(signed.user)
+  }
   const provider = new GoogleAuthProvider()
   provider.setCustomParameters({ prompt: 'select_account' })
-  // Mobile browsers behave more reliably with a full-page redirect than a popup.
   const mobileBrowser = /Android|iPhone|iPad|iPod/i.test(globalThis.navigator?.userAgent || '')
   if (mobileBrowser) {
     await signInWithRedirect(auth, provider)
@@ -126,7 +151,6 @@ export async function firebaseGoogleSignIn() {
     const result = await signInWithPopup(auth, provider)
     return firebaseUser(result.user)
   } catch (error) {
-    // Popup blockers and restricted environments fall back to a full-page redirect.
     if (['auth/popup-blocked', 'auth/operation-not-supported-in-this-environment'].includes(error?.code)) {
       await signInWithRedirect(auth, provider)
       return null
@@ -144,16 +168,16 @@ export async function firebaseEmailSignIn(email, password) {
 export async function firebaseEmailRegister(email, password) {
   requireFirebase()
   const result = await createUserWithEmailAndPassword(auth, email.trim(), password)
-  const displayName = email.trim().split('@')[0] || 'Usuário Aura Gym'
+  const displayName = email.trim().split('@')[0] || 'Usuário WakeUp Muscle'
   try { await updateProfile(result.user, { displayName }) } catch (error) {
-    console.warn('[Aura Gym] A conta foi criada, mas o nome de perfil não pôde ser salvo:', error)
+    console.warn('[WakeUp Muscle] Account created, but display name could not be saved:', error?.code || error)
   }
   return firebaseUser(result.user)
 }
 
 export async function firebaseSignOut() {
   if (!auth) {
-    const error = new Error('Firebase Authentication não está disponível neste site.')
+    const error = new Error('Firebase Authentication is not available.')
     error.code = 'firebase-not-configured'
     throw error
   }
