@@ -4,6 +4,8 @@
 import pt from './pt.js'
 
 const PT_BR_SOURCE_OVERRIDES = {
+  "Streaks, challenges, badges, recaps and your year in Aura Gym.": "Sequências, desafios, emblemas, retrospectivas e seu ano com o Aura Gym.",
+
   // --- Home dashboard: keep every visible label natural in Brazilian Portuguese ---
   'Your consistency': 'Sua consistência',
   'TODAY': 'HOJE',
