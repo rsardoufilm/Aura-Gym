@@ -1,6 +1,5 @@
-// Cloud Firestore adapter for the web app's existing revision-based state sync.
-// State is split into bounded documents under users/{uid}/state; the root user document
-// stores only metadata. The mobile apps continue using their existing paired-server flow.
+// Shared Firestore adapter for PWA and Capacitor using the existing revision-based state sync.
+// State is split into bounded documents under users/{uid}/state; the root user document stores metadata.
 import {
   doc, runTransaction, serverTimestamp,
 } from 'firebase/firestore'
@@ -138,7 +137,7 @@ export async function writeFirebaseState({ state, baseRev, baseWid, stamped = tr
     tx.set(rootRef, {
       uid: user.uid,
       email: user.email || '',
-      displayName: user.displayName || '',
+      displayName: user.name || '',
       photoURL: user.photoURL || '',
       revision: nextRevision,
       chunkCount: chunks.length,
