@@ -1,6 +1,6 @@
 {
   "appId": "ch.duartesantos.opengym",
-  "appName": "Aura Gym",
+  "appName": "WakeUp Muscle",
   "webDir": "dist",
   "backgroundColor": "#0c0e12",
   "android": {
@@ -16,6 +16,12 @@
       "launchFadeOutDuration": 180,
       "backgroundColor": "#0c0e12",
       "showSpinner": false
+    },
+    "FirebaseAuthentication": {
+      "providers": [
+        "google.com"
+      ],
+      "skipNativeAuth": true
     }
   }
 }
