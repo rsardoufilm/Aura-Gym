@@ -29,8 +29,8 @@ describe('print-doc', () => {
   it('a page: logo, title, facts, owner and date, right to left in Arabic', () => {
     const html = printShell({ title: 'Leg <day>', kicker: 'Routine', facts: ['3 exercises', '', 'x'], owner: 'Ana', date: '2026-10-15', body: '<p>b</p>' })
     expect(html).toContain(LOGO_SVG)
-    expect(html).toContain('<span>Aura Gym</span>')
-    expect(html).toContain('Made with Aura Gym · Aura Gym')
+    expect(html).toContain('<span>WakeUp Muscle</span>')
+    expect(html).toContain('Made with WakeUp Muscle · WakeUp Muscle')
     expect(html).not.toContain('openGym')
     expect(html).not.toContain('opengym.ch')
     expect(html).toContain('<title>Leg &lt;day&gt;</title>')
