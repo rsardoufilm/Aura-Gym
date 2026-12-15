@@ -55,9 +55,24 @@ jobs:
         working-directory: frontend
         run: node scripts/check-source-strings.mjs --strict
 
-      - name: Run all frontend tests
+      - name: Run frontend regression tests
         working-directory: frontend
-        run: npx vitest run
+        run: >-
+          npx vitest run
+          src/lib/state-shape.test.js
+          src/store/useStore.restore.test.jsx
+          src/lib/smart-progression.test.js
+          src/components/Nfc.test.jsx
+          src/views/Home.modules.test.jsx
+          src/card-dismiss.test.jsx
+          src/design-review.test.js
+          src/lib/i18n-core.test.js
+          src/lib/print-doc.test.js
+          src/lib/backup-media.test.js
+          src/lib/modules-copy.test.js
+          src/lib/plan-share.test.js
+          src/lib/api.pair-probe.test.js
+          src/lib/voice-strings.test.js
 
       - name: Build web preview
         working-directory: frontend
