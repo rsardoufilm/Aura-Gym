@@ -1,5 +1,7 @@
 // Simplified Chinese UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "That address answers, but a login page or proxy rule replied instead of Aura Gym. Let /api/ through to Aura Gym unchanged. See “Phone app and CORS” in docs/SELF_HOSTING.md.": "该地址有响应，但实际返回的是登录页或代理规则，而不是 Aura Gym。请允许 /api/ 请求原样通过。参见 docs/SELF_HOSTING.md 中的“Phone app and CORS”。",
+
   "Same muscle and exercise type. The movement may differ.": "相同肌群和动作类型。运动方式可能不同。",
   "Related muscles and exercise type. The movement may differ.": "相关肌群和相同动作类型。运动方式可能不同。",
   "Same muscle, different exercise type. Check suitability.": "相同肌群，不同动作类型。请确认是否合适。",
