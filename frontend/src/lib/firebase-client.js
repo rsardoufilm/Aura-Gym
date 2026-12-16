@@ -137,30 +137,26 @@ export async function currentFirebaseUser() {
 
 // Return a stable code for UI messaging without conflating native bridge lookup with
 // Firebase/OAuth failures. Capacitor can use UNIMPLEMENTED for method-level failures too.
+// Keep native bridge lookup failures separate from Firebase/OAuth method failures.
 export function firebaseErrorCode(error) {
   const code = String(error?.code || error?.errorCode || '')
   if (code !== 'UNIMPLEMENTED') return code
   const message = String(error?.message || '')
   const method = String(error?.methodName || error?.data?.methodName || '')
-  return /plugin.*(not implemented|not found|not registered)|FirebaseAuthentication.*(not implemented|not found|not registered)/i.test(message)
-    && (!method || method === 'signInWithGoogle')
+  const looksLikeMissingPlugin = /plugin.*(not implemented|not found|not registered)|FirebaseAuthentication.*(not implemented|not found|not registered)/i.test(message)
+  return looksLikeMissingPlugin && (!method || method === 'signInWithGoogle')
     ? 'firebase-authentication-plugin-unavailable'
     : 'native-auth-error'
 }
 
 export function firebaseError(error) {
-  // Capacitor wraps native exceptions with a plugin/method context. Keep that context so an
-  // OAuth/configuration failure is never reported as a missing native module.
-  const nativeCode = String(error?.code || error?.errorCode || '')
-  const nativeMessage = String(error?.message || '')
-  const effectiveCode = firebaseErrorCode(error)
-  const isBridgeUnimplemented = effectiveCode === 'firebase-authentication-plugin-unavailable'
+  const code = firebaseErrorCode(error)
   const messages = {
     'auth/invalid-email': 'Confira o endereço de e-mail.',
     'auth/user-disabled': 'Esta conta foi desativada.',
     'auth/user-not-found': 'Não encontramos uma conta com esse e-mail.',
     'auth/wrong-password': 'A senha não confere.',
-    'auth/invalid-credential': 'E-mail ou senha incorretos.',
+    'auth/invalid-credential': 'A credencial Google não foi aceita pelo Firebase. Confira o SHA-1/SHA-256 e o cliente OAuth Android cadastrado no projeto.',
     'auth/email-already-in-use': 'Este e-mail já está cadastrado. Entre na sua conta.',
     'auth/weak-password': 'Escolha uma senha com pelo menos 6 caracteres.',
     'auth/too-many-requests': 'Muitas tentativas. Aguarde um pouco e tente novamente.',
@@ -171,24 +167,14 @@ export function firebaseError(error) {
     'auth/popup-closed-by-user': 'A janela de login foi fechada antes da conclusão.',
     'auth/popup-blocked': 'O navegador bloqueou a janela de login. Tente novamente.',
     'auth/unauthorized-domain': 'Este domínio não está autorizado no Firebase Authentication.',
-    'auth/operation-not-allowed': 'Este método de login ainda não está ativado no Firebase.',
+    'auth/operation-not-allowed': 'O provedor Google não está habilitado no Firebase Authentication.',
     'SIGN_IN_CANCELED': 'Login cancelado.',
     'CREDENTIAL_NOT_AVAILABLE': 'Nenhuma conta Google disponível neste aparelho. Adicione uma conta Google e tente novamente.',
     'firebase-authentication-plugin-unavailable': 'O bridge Android não registrou FirebaseAuthentication.signInWithGoogle neste APK. Reinstale a versão mais recente.',
-    'native-auth-error': 'O login Google nativo retornou uma operação não disponível (UNIMPLEMENTED). Confira a configuração do provedor Google e dos serviços Google no Android.',
     'google-id-token-missing': 'O Google não retornou o token necessário para concluir o login.',
-    'native-auth-error': 'O login Google nativo retornou uma operação não disponível. Detalhes: UNIMPLEMENTED. Confira os serviços Google e a configuração OAuth do aplicativo.',
-    'auth/invalid-credential': 'A credencial Google não foi aceita pelo Firebase. Confira o SHA-1/SHA-256 e o cliente OAuth Android cadastrado no projeto.',
-    'auth/operation-not-allowed': 'O provedor Google não está habilitado no Firebase Authentication.',
-    'auth/network-request-failed': 'Sem conexão. Confira sua internet e tente novamente.',
+    'native-auth-error': 'O login Google nativo retornou uma operação não disponível (UNIMPLEMENTED). Confira a configuração do provedor Google e dos serviços Google no Android.',
   }
-  if (isBridgeUnimplemented) {
-    return 'O bridge Android não disponibilizou o método FirebaseAuthentication.signInWithGoogle. Reinstale o APK gerado após a sincronização nativa.'
-  }
-  if (effectiveCode === 'native-auth-error') {
-    return messages[effectiveCode]
-  }
-  return messages[effectiveCode] || nativeMessage || 'Não foi possível entrar agora. Tente novamente.'
+  return messages[code] || error?.message || 'Não foi possível entrar agora. Tente novamente.'
 }
 
 function requireFirebase() {
