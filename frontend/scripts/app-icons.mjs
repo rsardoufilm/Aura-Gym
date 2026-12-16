@@ -1,23 +1,15 @@
 #!/usr/bin/env node
-/* The alternate home-screen icons (Settings → Look & Home → App icon), drawn from
- * src/lib/app-icon-variants.js and the official brand assets.
+/* The home-screen icon aliases use the official WakeUp Muscle artwork.
  *
- * The official WakeUp Muscle artwork is copied from the branding directory (4x4 to 8x8 samples per pixel for the
- * edges) and writes the PNGs with node:zlib: no sharp or resvg to install, and the same bytes on
- * every machine, which the test checks. A variant with `art` (Halloween) is a hand-made SVG
- * instead, drawn by the small renderer below (rect, circle, line, polyline, polygon, one radial
- * gradient). Written per variant:
- *   resources/icons/<id>.svg                                  the source (the glyph ones only)
- *   public/app-icons/<id>.png                                 112 px preview for the settings row
- *   ios/App/App/Assets.xcassets/AppIcon-<Name>.appiconset/    1024 px, opaque (Apple refuses alpha)
- *   android/app/src/main/res/mipmap-<dpi>/ic_launcher_<id>{,_round,_foreground}.png
- *   android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_<id>{,_round}.xml
- *   android/app/src/main/res/values/app_icons.xml             the adaptive icons' background colours
- * The default icon keeps the files @capacitor/assets made for it (docs/MOBILE.md); only its
- * preview comes from here.
+ * PWA previews and Android launcher resources are copied byte-for-byte from
+ * public/branding/wakeupmuscle/:
+ *   06_icone_app_512.png       PWA preview and launcher tile
+ *   04_simbolo_isolado_2400.png Android adaptive foreground
+ *   05_icone_app.svg           editable vector source for future tooling
  *
- * Usage: node scripts/app-icons.mjs            write everything
- *        node scripts/app-icons.mjs --check    exit 1 when a committed file differs from a fresh draw */
+ * Usage: node scripts/app-icons.mjs       write generated previews and Android variants
+ *        node scripts/app-icons.mjs --check compare committed outputs with official assets
+ */
 import { deflateSync } from 'node:zlib'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
