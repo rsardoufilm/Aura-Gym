@@ -1,4 +1,6 @@
 apply plugin: 'com.android.application'
+// Creates Firebase Android resources for the sideloadDebug applicationId variant.
+apply plugin: 'com.google.gms.google-services'
 
 android {
     namespace = "ch.duartesantos.opengym"
