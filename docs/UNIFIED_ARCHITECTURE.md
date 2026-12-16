@@ -103,3 +103,42 @@ Arquivos exatos para substituir quando a nova logo for fornecida:
 - Em cada uma das pastas `mipmap-ldpi`, `mipmap-mdpi`, `mipmap-hdpi`, `mipmap-xhdpi`, `mipmap-xxhdpi` e `mipmap-xxxhdpi`: `ic_launcher.png`, `ic_launcher_round.png`, `ic_launcher_foreground.png` e `ic_launcher_background.png`.
 
 O manifesto PWA e o HTML ainda apontam para `aura_gym_logo_circular_512.png`; substitua o arquivo e revise os apontamentos quando a nova logo for recebida. Mantenha o fallback até validar PWA, Android e o build final.
+
+
+## Branding WakeUp Muscle — diretório oficial
+
+Suba os arquivos oficiais em `frontend/public/branding/wakeupmuscle/`. A pasta é publicada como
+`/branding/wakeupmuscle/` no PWA e no bundle Capacitor. `BrandLogo.jsx` procura, nesta ordem,
+`logo-principal.png`, `logo.png`, `logo-principal.svg`, `logo.svg`, `logo-circular.png`
+e `logo-quadrada.png`; se nenhum existir, mantém o fallback legado
+`/aura_gym_logo_circular_512.png` e depois `/icon-512.png`. Use também estes nomes recomendados
+para o material de identidade que ainda não é exibido automaticamente: `icone-quadrado.png`,
+`icone-circular.png`, `banner.png`, `banner-16x9.png` e `arte-apoio-<nome>.<ext>`.
+
+### Inventário de ativos visuais existentes (não apagar até receber os novos arquivos)
+
+- Login e componentes que usam `BrandLogo`: `frontend/src/components/BrandLogo.jsx`; ponto atual
+  de origem/fallback `frontend/public/aura_gym_logo_circular_512.png` e `frontend/public/icon-512.png`.
+- HTML inicial, favicon e ícone Apple Touch: `frontend/index.html` (referencia
+  `aura_gym_logo_circular_512.png`).
+- Ícone PWA: `frontend/public/manifest.json` (src `aura_gym_logo_circular_512.png`).
+- Ícones Android padrão e variante redonda: `frontend/android/app/src/main/res/mipmap-*/ic_launcher*.png`
+  e `mipmap-anydpi-v26/ic_launcher.xml` / `ic_launcher_round.xml`.
+- Fontes dos ícones gerados: `frontend/resources/icon.svg` e
+  `frontend/resources/icons/*.svg`; rasterização/instalação em
+  `frontend/scripts/app-icons.mjs` (verifique também `scripts/app-icons.mjs` na raiz do frontend).
+- Variantes Android do seletor: `mipmap-anydpi-v26/ic_launcher_<variant>.xml`, seus PNGs
+  `ic_launcher_<variant>*` em cada densidade `mipmap-ldpi` a `mipmap-xxxhdpi`, bem como
+  aliases `Icon<Variant>` no `AndroidManifest.xml`. A opção Christmas foi retirada do seletor;
+  arquivos antigos natalinos permanecem inertes no repositório até a substituição completa.
+- A logo nativa usada na tela de login é `BrandLogo.jsx`; a splash inicial também usa o logo em
+  `frontend/index.html`. Ao receber os arquivos, substituir também esses pontos, o manifesto,
+  os recursos Android e executar o gerador de ícones antes de publicar.
+
+### Compatibilidade Android / Firebase Authentication
+
+O plugin JS `@capacitor-firebase/authentication` deve estar incluído em
+`frontend/android/capacitor.settings.gradle` e `frontend/android/app/capacitor.build.gradle`,
+e registrado em `MainActivity.java`. `npm run build:mobile` executa `cap sync` para regenerar
+as referências de plugin. A autenticação Google nativa usa `skipNativeAuth: true` e troca o ID
+token na mesma instância Firebase JS Auth; e-mail/senha permanece no Firebase JS Auth.
