@@ -88,7 +88,7 @@ export default function Login() {
   }
   const head = <>
     <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 14 }}>
-      <BrandLogo size={88} style={{ filter: 'drop-shadow(0 6px 18px rgba(10,132,255,.22))', border: '2px solid rgba(10,132,255,.36)' }} />
+      <BrandLogo size={88} variant="wordmark" style={{ filter: "drop-shadow(0 6px 18px rgba(10,132,255,.22))" }} />
     </div>
     <h1 className="t-large" style={{ fontWeight: 700, margin: '10px 0 4px' }}>WakeUp Muscle</h1>
   </>
