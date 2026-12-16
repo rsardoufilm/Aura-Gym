@@ -11,6 +11,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import com.getcapacitor.BridgeActivity;
 import com.getcapacitor.WebViewListener;
+import com.capacitorjs.plugins.firebase.authentication.AuthenticationPlugin;
 
 public class MainActivity extends BridgeActivity {
     // How much of the status bar (or the camera cutout) and of the navigation bar lies over the
@@ -25,6 +26,9 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
+        // Explicit registration prevents the Firebase Authentication bridge from being absent
+        // when Capacitor's generated plugin manifest is stale or omitted from a source checkout.
+        registerPlugin(AuthenticationPlugin.class);
         registerPlugin(HealthConnectPlugin.class);
         registerPlugin(ChannelPlugin.class);
         FlavorPlugins.register(this);
