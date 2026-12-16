@@ -2280,6 +2280,7 @@ const PT_BR_SOURCE_OVERRIDES = {
   "Start a workout or log your weight from the app icon.": "Inicie um treino ou registre seu peso pelo ícone do aplicativo.",
   "Start a workout or log your weight by voice.": "Inicie um treino ou registre seu peso por voz.",
   "“Start my workout in WakeUp Muscle”": "“Começar meu treino no WakeUp Muscle”",
+  "Start my workout in WakeUp Muscle": "Começar meu treino no WakeUp Muscle",
   "“Log my weight in WakeUp Muscle”": "“Registrar meu peso no WakeUp Muscle”",
   "“What’s my workout today in WakeUp Muscle”": "“Qual é meu treino de hoje no WakeUp Muscle”",
   "“How’s my streak in WakeUp Muscle”": "“Como está minha sequência no WakeUp Muscle”",
