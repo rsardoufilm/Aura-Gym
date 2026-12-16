@@ -135,9 +135,44 @@ export async function currentFirebaseUser() {
   return firebaseAuthReady()
 }
 
-// Return a stable code for UI messaging without conflating native bridge lookup with
-// Firebase/OAuth failures. Capacitor can use UNIMPLEMENTED for method-level failures too.
-// Keep native bridge lookup failures separate from Firebase/OAuth method failures.
+// Capture the actual native bridge shape without assuming Capacitor exposes its plugin registry.
+// The imported proxy is authoritative; Capacitor.Plugins is included only as an additional clue.
+export function firebaseNativeBridgeDiagnostics() {
+  let nativePlatform = false
+  try { nativePlatform = Capacitor.isNativePlatform() } catch { /* Keep diagnostic collection safe. */ }
+  const capacitorPlugins = Capacitor?.Plugins || null
+  const registeredPlugin = capacitorPlugins?.FirebaseAuthentication || null
+  const importedProxy = FirebaseAuthentication || null
+  const methodNames = ['signInWithGoogle', 'getCurrentUser', 'getIdToken']
+  const detectedMethods = Object.fromEntries(methodNames.map(name => [name, typeof importedProxy?.[name]]))
+  const registeredMethods = Object.fromEntries(methodNames.map(name => [name, typeof registeredPlugin?.[name]]))
+  return {
+    isNativePlatform: nativePlatform,
+    capacitorPluginsAvailable: !!capacitorPlugins,
+    capacitorPluginNames: capacitorPlugins ? Object.keys(capacitorPlugins) : [],
+    capacitorFirebaseAuthenticationAvailable: !!registeredPlugin,
+    capacitorFirebaseAuthenticationKeys: registeredPlugin ? Object.keys(registeredPlugin) : [],
+    importedFirebaseAuthenticationAvailable: !!importedProxy,
+    importedFirebaseAuthenticationKeys: importedProxy ? Object.keys(importedProxy) : [],
+    importedMethods: detectedMethods,
+    capacitorRegisteredMethods: registeredMethods,
+  }
+}
+
+function attachNativeDiagnostics(error) {
+  const original = error instanceof Error ? error : new Error(String(error ?? 'Unknown native error'))
+  const enriched = new Error(original.message || 'Native Google sign-in failed', { cause: original })
+  enriched.name = original.name || 'Error'
+  enriched.code = original.code || original.errorCode || 'UNKNOWN'
+  enriched.errorCode = original.errorCode || original.code || 'UNKNOWN'
+  enriched.methodName = original.methodName || original.data?.methodName || null
+  enriched.nativeErrorData = original.data ?? null
+  enriched.nativeBridgeDiagnostics = firebaseNativeBridgeDiagnostics()
+  return enriched
+}
+
+// Keep the original plugin code/message intact; UNIMPLEMENTED can mean a method-level native
+// failure and must never be rewritten as a missing-plugin diagnosis.
 export function firebaseErrorCode(error) {
   const code = String(error?.code || error?.errorCode || '')
   if (code !== 'UNIMPLEMENTED') return code
@@ -150,6 +185,21 @@ export function firebaseErrorCode(error) {
 }
 
 export function firebaseError(error) {
+  if (error?.nativeBridgeDiagnostics) {
+    const diagnostics = error.nativeBridgeDiagnostics
+    const safeJson = value => {
+      try { return JSON.stringify(value, null, 2) } catch { return String(value) }
+    }
+    return [
+      'Falha no login Google nativo (Android).',
+      `err.code: ${error.code || error.errorCode || 'UNKNOWN'}`,
+      `err.message: ${error.message || 'Sem mensagem retornada pelo plugin.'}`,
+      `methodName: ${error.methodName || 'não informado'}`,
+      'Diagnóstico do bridge:',
+      safeJson(diagnostics),
+      error.nativeErrorData ? `err.data: ${safeJson(error.nativeErrorData)}` : null,
+    ].filter(Boolean).join('\\n')
+  }
   const code = firebaseErrorCode(error)
   const messages = {
     'auth/invalid-email': 'Confira o endereço de e-mail.',
@@ -170,7 +220,6 @@ export function firebaseError(error) {
     'auth/operation-not-allowed': 'O provedor Google não está habilitado no Firebase Authentication.',
     'SIGN_IN_CANCELED': 'Login cancelado.',
     'CREDENTIAL_NOT_AVAILABLE': 'Nenhuma conta Google disponível neste aparelho. Adicione uma conta Google e tente novamente.',
-    'firebase-authentication-plugin-unavailable': 'O bridge Android não registrou FirebaseAuthentication.signInWithGoogle neste APK. Reinstale a versão mais recente.',
     'google-id-token-missing': 'O Google não retornou o token necessário para concluir o login.',
     'native-auth-error': 'O login Google nativo retornou uma operação não disponível (UNIMPLEMENTED). Confira a configuração do provedor Google e dos serviços Google no Android.',
   }
@@ -194,24 +243,9 @@ export async function firebaseGoogleSignIn() {
     try {
       result = await FirebaseAuthentication.signInWithGoogle({ skipNativeAuth: true })
     } catch (cause) {
-      const code = cause?.code || cause?.errorCode
-      const message = String(cause?.message || '')
-      // Capacitor's UNIMPLEMENTED is also used by plugin methods that intentionally do not
-      // exist on a platform. Do not turn every such response into "plugin not registered".
-      // Only a bridge/plugin lookup error with an explicit registration signature is missing.
-      const bridgeMissing = code === 'UNIMPLEMENTED'
-        && /plugin.*(not implemented|not found|not registered)|FirebaseAuthentication.*(not implemented|not found|not registered)/i.test(message)
-      if (bridgeMissing) {
-        const error = new Error('Capacitor could not resolve FirebaseAuthentication.signInWithGoogle.')
-        error.code = 'firebase-authentication-plugin-unavailable'
-        error.cause = cause
-        throw error
-      }
-      console.error('[WakeUp Muscle] Native Google sign-in failed:', {
-        code: code || 'unknown',
-        message,
-      })
-      throw cause
+      const diagnosticError = attachNativeDiagnostics(cause)
+      console.error('[WakeUp Muscle] Native Google sign-in failed:', diagnosticError)
+      throw diagnosticError
     }
     const idToken = result?.credential?.idToken
     if (!idToken) {
