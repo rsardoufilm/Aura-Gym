@@ -34,6 +34,7 @@ let db = null
 let authReady = Promise.resolve(null)
 let redirectRestoreError = null
 let redirectResultUser = null
+let initialAuthUser = null
 
 if (FIREBASE_WEB_CONFIGURED) {
   try {
@@ -61,8 +62,27 @@ if (FIREBASE_WEB_CONFIGURED) {
     }
     db = getFirestore(app)
     authReady = (async () => {
+      // Start observing immediately. App boot waits for this promise before it can render Login.
+      const initialState = new Promise(resolve => {
+        let unsubscribe = () => {}
+        let settled = false
+        const finish = user => {
+          if (settled) return
+          settled = true
+          initialAuthUser = user || null
+          unsubscribe()
+          resolve(initialAuthUser)
+        }
+        unsubscribe = onAuthStateChanged(auth, finish, error => {
+          if (!redirectRestoreError) redirectRestoreError = error
+          console.error('[WakeUp Muscle] Firebase session restore failed:', error?.code || error)
+          finish(null)
+        })
+      })
+
+      // Restore an older/in-flight redirect only after the observer is attached. Redirect is
+      // never the primary Web login flow; popup-blocked is its only new fallback.
       if (!FIREBASE_NATIVE) {
-        // The PWA uses a same-origin Firebase auth proxy to avoid third-party storage restrictions.
         try {
           await setPersistence(auth, browserLocalPersistence)
         } catch (error) {
@@ -72,25 +92,14 @@ if (FIREBASE_WEB_CONFIGURED) {
         try {
           const result = await getRedirectResult(auth)
           redirectResultUser = result?.user || null
-          redirectRestoreError = null
         } catch (error) {
-          // Do not swallow the failure: Login displays the Firebase error while boot preserves
-          // the local Zustand copy. This makes OAuth misconfiguration actionable.
           redirectRestoreError = error
           console.error('[WakeUp Muscle] Google redirect could not be completed:', error?.code || error)
         }
       }
-      return await new Promise(resolve => {
-        let unsubscribe = () => {}
-        unsubscribe = onAuthStateChanged(auth, user => {
-          unsubscribe()
-          resolve(user || null)
-        }, error => {
-          unsubscribe()
-          console.error('[WakeUp Muscle] Firebase session restore failed:', error)
-          resolve(null)
-        })
-      })
+
+      await initialState
+      return auth.currentUser || redirectResultUser || initialAuthUser || null
     })()
   } catch (error) {
     console.error('[WakeUp Muscle] Firebase initialization failed:', error)
@@ -115,7 +124,7 @@ export function firebaseUser(user) {
 export async function firebaseAuthReady() {
   if (!auth) return null
   const restored = await authReady.catch(() => null)
-  return firebaseUser(auth.currentUser || redirectResultUser || restored)
+  return firebaseUser(auth.currentUser || redirectResultUser || restored || initialAuthUser)
 }
 
 export function firebaseRedirectRestoreError() {
@@ -192,16 +201,13 @@ export async function firebaseGoogleSignIn() {
   }
   const provider = new GoogleAuthProvider()
   provider.setCustomParameters({ prompt: 'select_account' })
-  const mobileBrowser = /Android|iPhone|iPad|iPod/i.test(globalThis.navigator?.userAgent || '')
-  if (mobileBrowser) {
-    await signInWithRedirect(auth, provider)
-    return null
-  }
+  // Popup is primary on every Web browser, including mobile. Redirect is only a fallback when
+  // the browser explicitly blocks the popup; other Firebase errors must remain visible.
   try {
     const result = await signInWithPopup(auth, provider)
     return firebaseUser(result.user)
   } catch (error) {
-    if (['auth/popup-blocked', 'auth/operation-not-supported-in-this-environment'].includes(error?.code)) {
+    if (error?.code === 'auth/popup-blocked') {
       await signInWithRedirect(auth, provider)
       return null
     }
