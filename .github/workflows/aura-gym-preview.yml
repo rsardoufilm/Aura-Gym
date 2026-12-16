@@ -117,55 +117,48 @@ jobs:
           VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID }}
         run: |
           npm run build:mobile
-          # Validate the native bridge only after cap sync has regenerated Android.
-          # Read the include and projectDir independently; avoid assuming package and project names match.
+          # cap sync runs inside build:mobile. Verify source exports, generated registry and
+          # Gradle wiring before Gradle assembles the APK.
           node --input-type=module <<'NODE'
           import fs from 'node:fs'
           import path from 'node:path'
+
           const read = file => {
             try { return fs.readFileSync(file, 'utf8') }
             catch (error) { throw new Error(`Cannot read ${file}: ${error.message}`) }
           }
-          const pluginManifest = JSON.parse(read('android/app/src/main/assets/capacitor.plugins.json'))
-          const settingsGradle = read('android/capacitor.settings.gradle')
-          const appGradle = read('android/app/capacitor.build.gradle')
-          const mainActivity = read('android/app/src/main/java/ch/duartesantos/opengym/MainActivity.java')
-          const packageJson = JSON.parse(read('node_modules/@capacitor-firebase/authentication/package.json'))
+          const pkg = JSON.parse(read('node_modules/@capacitor-firebase/authentication/package.json'))
           const jsEntry = read('node_modules/@capacitor-firebase/authentication/dist/esm/index.js')
-          const javaRoot = 'node_modules/@capacitor-firebase/authentication/android/src/main/java'
-          const nativeClassFile = path.join(javaRoot, 'io/capawesome/capacitorjs/plugins/firebase/authentication/FirebaseAuthenticationPlugin.java')
-          const nativeSource = read(nativeClassFile)
-          const pluginClass = 'io.capawesome.capacitorjs.plugins.firebase.authentication.FirebaseAuthenticationPlugin'
-          const pluginProject = settingsGradle.split(/\r?\n/)
-            .map(line => line.match(/include\s+['"](:[^'"]*firebase[^'"]*authentication[^'"]*)['"]/i)?.[1])
-            .find(Boolean)
-          const projectLine = pluginProject && settingsGradle.split(/\r?\n/)
-            .find(line => line.includes(`project('${pluginProject}')`) || line.includes(`project("${pluginProject}")`))
-          const pluginDirectory = projectLine?.match(/new File\(['"]([^'"]+)['"]\)/)?.[1]
-          const dependencyOk = pluginProject && new RegExp(
-            `implementation\\\s+project\\\(['"]${pluginProject.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\pluginProject.replace(/[.*+?^${}()|[\\\\]\\\\\\\\]/g, '\\\\\\\\$&')}['"]\\\)`
-          ).test(appGradle)
-          const entry = pluginManifest.find(item =>
-            item.pkg === '@capacitor-firebase/authentication' && item.classpath === pluginClass
-          )
+          const nativeSource = read('node_modules/@capacitor-firebase/authentication/android/src/main/java/io/capawesome/capacitorjs/plugins/firebase/authentication/FirebaseAuthenticationPlugin.java')
+          const settings = read('android/capacitor.settings.gradle')
+          const appGradle = read('android/app/capacitor.build.gradle')
+          const activity = read('android/app/src/main/java/ch/duartesantos/opengym/MainActivity.java')
+          const manifest = JSON.parse(read('android/app/src/main/assets/capacitor.plugins.json'))
+          const nativeClass = 'io.capawesome.capacitorjs.plugins.firebase.authentication.FirebaseAuthenticationPlugin'
+          const projectName = ':capawesome-capacitor-firebase-authentication'
+          const pluginEntry = manifest.find(item => item.pkg === '@capacitor-firebase/authentication')
           const checks = [
-            [packageJson.version === '8.7.0', 'installed npm package version 8.7.0'],
-            [jsEntry.includes("registerPlugin") && jsEntry.includes("'FirebaseAuthentication'"), 'JS entry exports the FirebaseAuthentication Capacitor proxy'],
-            [nativeSource.includes('public class FirebaseAuthenticationPlugin') && nativeSource.includes('@CapacitorPlugin(name = "FirebaseAuthentication")'), 'native source has exact package/class/plugin name'],
-            [/public void signInWithGoogle\s*\(/.test(nativeSource), 'native class implements signInWithGoogle'],
-            [!!entry, 'generated capacitor.plugins.json references exact Java class'],
-            [pluginProject === ':capawesome-capacitor-firebase-authentication' && !!pluginDirectory, 'Capacitor sync includes the expected Gradle project'],
-            [dependencyOk, 'app Gradle depends on the Firebase Authentication project'],
-            [mainActivity.includes('import ' + pluginClass + ';') && mainActivity.includes('registerPlugin(FirebaseAuthenticationPlugin.class)'), 'MainActivity registers the exact native class before super.onCreate'],
-            [process.env.VITE_FIREBASE_AUTH_DOMAIN === 'aura-gym-bc8c5.firebaseapp.com', 'Firebase auth domain remains immutable'],
+            [pkg.version === '8.7.0', 'npm package version must be 8.7.0'],
+            [/registerPlugin/.test(jsEntry) && /'FirebaseAuthentication'/.test(jsEntry), 'JS entry must register the FirebaseAuthentication proxy'],
+            [/package io\.capawesome\.capacitorjs\.plugins\.firebase\.authentication;/.test(nativeSource), 'native Java package must match'],
+            [/public class FirebaseAuthenticationPlugin/.test(nativeSource), 'native Java plugin class must exist'],
+            [/@CapacitorPlugin\(name = "FirebaseAuthentication"\)/.test(nativeSource), 'native plugin annotation name must match JS'],
+            [/public void signInWithGoogle\s*\(/.test(nativeSource), 'native class must implement signInWithGoogle'],
+            [pluginEntry?.classpath === nativeClass, 'cap sync manifest must map package to exact native class'],
+            [settings.includes(`include '${projectName}'`) && settings.includes("../node_modules/@capacitor-firebase/authentication/android"), 'cap sync must include the expected Gradle plugin project and directory'],
+            [appGradle.includes(`implementation project('${projectName}')`), 'app Gradle must link the Firebase Authentication plugin'],
+            [activity.includes(`import ${nativeClass};`) && activity.includes('registerPlugin(FirebaseAuthenticationPlugin.class);'), 'MainActivity must register the exact class before super.onCreate'],
+            [process.env.VITE_FIREBASE_AUTH_DOMAIN === 'aura-gym-bc8c5.firebaseapp.com', 'Firebase auth domain must remain unchanged'],
+            [fs.existsSync(path.resolve('android', '../node_modules/@capacitor-firebase/authentication/android')), 'installed native plugin directory must exist'],
           ]
-          const failures = checks.filter(([ok]) => !ok).map(([, name]) => name)
-          if (failures.length) {
-            console.error('Firebase Authentication Android plugin validation failed:')
-            failures.forEach(name => console.error(' - ' + name))')
+          const failed = checks.filter(([ok]) => !ok).map(([, description]) => description)
+          if (failed.length) {
+            console.error('Firebase Authentication Android bridge validation failed:')
+            for (const item of failed) console.error(' - ' + item)
             process.exit(1)
           }
-          console.log(`Firebase Authentication validated: npm ${packageJson.version}, JS proxy FirebaseAuthentication, native class ${pluginClass}, Gradle project ${pluginProject}.`)
+          console.log(`Firebase Authentication bridge validated: @capacitor-firebase/authentication ${pkg.version} -> ${nativeClass} (${projectName}).`)
+          NODE
           cd android
           chmod +x gradlew
           # Create the standard debug keystore explicitly so Gradle and keytool use the same file.
