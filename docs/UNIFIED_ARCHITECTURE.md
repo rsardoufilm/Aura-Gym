@@ -89,9 +89,9 @@ Nome visível do produto: **WakeUp Muscle**. O rebranding não renomeia IDs de p
 Arquivos exatos para substituir quando a nova logo for fornecida:
 
 **Web / PWA**
-- `frontend/public/aura_gym_logo_circular_512.png` — logo atualmente referenciada pelo HTML e pelo manifesto.
-- `frontend/public/icon-180.png` — ícone de instalação/touch.
-- `frontend/public/icon-512.png` — ícone PWA de alta resolução.
+- `frontend/public/aura_gym_logo_circular_512.png` — logo antiga, mantida como fallback.
+- `frontend/public/icon-180.png` — ícone de instalação/touch legado.
+- `frontend/public/icon-512.png` — ícone PWA de alta resolução legado.
 - `frontend/public/app-icons/default.png` e variantes `christmas.png`, `halloween.png`, `light.png`, `mono.png`, `neon.png`, `orange.png`, `pink.png`, `sky.png`, `violet.png`.
 
 **Fonte Capacitor**
@@ -102,7 +102,7 @@ Arquivos exatos para substituir quando a nova logo for fornecida:
 - Adaptive icons: `frontend/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml` e `frontend/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml`.
 - Em cada uma das pastas `mipmap-ldpi`, `mipmap-mdpi`, `mipmap-hdpi`, `mipmap-xhdpi`, `mipmap-xxhdpi` e `mipmap-xxxhdpi`: `ic_launcher.png`, `ic_launcher_round.png`, `ic_launcher_foreground.png` e `ic_launcher_background.png`.
 
-O manifesto PWA e o HTML ainda apontam para `aura_gym_logo_circular_512.png`; substitua o arquivo e revise os apontamentos quando a nova logo for recebida. Mantenha o fallback até validar PWA, Android e o build final.
+O HTML, o manifesto PWA e `BrandLogo.jsx` priorizam `/branding/wakeupmuscle/logo-principal.png`. O manifesto e o splash mantêm arquivos antigos como fallback até a nova arte ser fornecida.
 
 
 ## Branding WakeUp Muscle — diretório oficial
@@ -121,7 +121,7 @@ para o material de identidade que ainda não é exibido automaticamente: `icone-
   de origem/fallback `frontend/public/aura_gym_logo_circular_512.png` e `frontend/public/icon-512.png`.
 - HTML inicial, favicon e ícone Apple Touch: `frontend/index.html` (referencia
   `aura_gym_logo_circular_512.png`).
-- Ícone PWA: `frontend/public/manifest.json` (src `aura_gym_logo_circular_512.png`).
+- Ícone PWA: `frontend/public/manifest.json` (prioridade `branding/wakeupmuscle/logo-principal.png`, com fallback para `aura_gym_logo_circular_512.png` e `icon-512.png`).
 - Ícones Android padrão e variante redonda: `frontend/android/app/src/main/res/mipmap-*/ic_launcher*.png`
   e `mipmap-anydpi-v26/ic_launcher.xml` / `ic_launcher_round.xml`.
 - Fontes dos ícones gerados: `frontend/resources/icon.svg` e
@@ -142,3 +142,19 @@ O plugin JS `@capacitor-firebase/authentication` deve estar incluído em
 e registrado em `MainActivity.java`. `npm run build:mobile` executa `cap sync` para regenerar
 as referências de plugin. A autenticação Google nativa usa `skipNativeAuth: true` e troca o ID
 token na mesma instância Firebase JS Auth; e-mail/senha permanece no Firebase JS Auth.
+
+
+### Identificadores antigos preservados por compatibilidade
+
+A busca de nomes legados encontrou também estes símbolos técnicos. Não são nomes apresentados ao usuário e não devem ser renomeados durante o rebranding sem migração coordenada:
+
+- Package/namespace Android: `ch.duartesantos.opengym`, incluindo as pastas Java em `frontend/android/app/src/main/java`, `src/gms`, `src/play`, `src/sideload`, `src/fdroid`, `src/test` e `src/testSideload`.
+- Application ID da variante debug: `ch.duartesantos.opengym.test`; IDs de produção, providers e permissões derivadas do applicationId.
+- Deep links e domínios: esquema `opengym://` e links HTTPS em `opengym.ch`, NFC e compartilhamento de rotinas. Esses links podem estar gravados em etiquetas NFC, favoritos e instalações antigas.
+- Classes e recursos do widget: `OpenGymWidgetProvider`, `OpenGymWidgetConfigure`, `opengym_widget_info.xml` e caminhos Wear OS `/opengym/event/`.
+- Nomes de testes, extensões e target iOS que ainda usam `OpenGym`; os identificadores devem ficar estáveis até existir plano explícito de migração.
+- Chaves de armazenamento e sincronização de dados antigas, incluindo `gym_state_v1`, são dados do usuário e não branding.
+
+### Arquivos natalinos desativados
+
+A opção `christmas` foi removida de `frontend/src/lib/app-icon-variants.js`, portanto não é oferecida no seletor de ícones. Permanecem como arquivos gerados/legados (não escolher nem regenerar como ícone principal) os mipmaps `ic_launcher_christmas*`, `frontend/public/app-icons/christmas.png`, `frontend/resources/icons/christmas.svg`, `frontend/ios/App/App/Assets.xcassets/AppIcon-Christmas.appiconset` e os registros nativos antigos. A funcionalidade de tema sazonal Natal foi mantida separada do ícone do aplicativo.
