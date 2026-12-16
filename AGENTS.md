@@ -39,3 +39,29 @@
 - **Marca visível:** não reintroduza `Aura Gym`, `AuraGen`, `OpenGym` ou `openGym` em textos apresentados ao usuário, interface, notificações, PDFs, exportações, telas Zepp/Wear OS, nomes de produto ou metadados visíveis. Identificadores técnicos legados existentes permanecem intactos quando necessários à compatibilidade; não os renomeie como parte de rebranding.
 - **Homologação honesta:** nunca declare autenticação, correção, release ou integração como homologada apenas porque o código compilou ou os testes automatizados passaram. A homologação exige teste real do fluxo no navegador Web e em aparelho Android físico; informe separadamente o que foi validado automaticamente e o que ainda depende de teste manual.
 - **Autenticação compartilhada:** na Web, Google usa `signInWithPopup` como fluxo principal e `signInWithRedirect` somente como fallback explícito para `auth/popup-blocked`. No Android nativo, Google usa exclusivamente `@capacitor-firebase/authentication` com `skipNativeAuth: true` e troca do ID token via Firebase JS Auth. E-mail/senha usa sempre Firebase JS Auth. A restauração inicial de `onAuthStateChanged` e de eventual resultado de redirect deve terminar antes de mostrar a tela de login.
+
+
+## 6. Invariantes permanentes de autenticação, dados e identidade
+
+Estas regras são obrigatórias em toda sessão, automação, agente e contribuição. Não as altere sem pedido explícito do proprietário.
+
+### Firebase e infraestrutura web
+- **Não alterar** `VITE_FIREBASE_AUTH_DOMAIN`: o valor de produção permanece exatamente `aura-gym-bc8c5.firebaseapp.com`.
+- **Não criar, reintroduzir ou modificar** proxies, Pages Functions ou Cloudflare Functions para encaminhar autenticação Firebase.
+- **Não trocar** o projeto Firebase: o Project ID permanece exatamente `aura-gym-bc8c5`.
+- Qualquer mudança nesses três pontos exige pedido explícito do proprietário. Não proponha migração como correção automática de falhas de login.
+
+### Identificadores e persistência de dados
+- **Não alterar** o Application ID Android `ch.duartesantos.opengym.test`.
+- **Não renomear, remover ou migrar unilateralmente** a chave local `gym_state_v1`.
+- **Não alterar** a estrutura Firestore `users/{uid}/state/part_*`, seus identificadores de partição ou o protocolo de revisão.
+- Preservar Zustand, `localStorage`, espelho nativo, adoção/mesclagem segura e compatibilidade dos dados existentes. Mudanças de esquema exigem plano de migração retrocompatível e autorização explícita.
+
+### Identidade visível e metadados
+- Não reintroduzir as marcas ou nomes antigos `Aura Gym`, `AuraGen`, `OpenGym` ou `openGym` em textos visíveis, interface, notificações, PDFs/exportações, Zepp, Wear OS, nomes de produto, títulos, descrições, manifestos ou metadados novos.
+- Identificadores técnicos legados já existentes e protegidos por compatibilidade (por exemplo, package names, classes, deep links e chaves de dados) não devem ser renomeados como parte de limpeza de branding. A proibição acima refere-se a novas referências e conteúdo apresentado ou publicado.
+
+### Critério de homologação
+- Nunca declarar autenticação, sincronização, correção visual, build instalável ou integração como **homologada** sem teste real no navegador ou aparelho correspondente.
+- Testes automatizados, lint e builds comprovam apenas validação técnica; não substituem a homologação manual real.
+- Relatar separadamente: testes automatizados, build, deploy e validação manual em navegador/aparelho. Se o teste real não foi realizado pelo proprietário, declarar explicitamente que ainda aguarda homologação.
