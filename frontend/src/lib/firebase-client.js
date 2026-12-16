@@ -136,6 +136,19 @@ export async function currentFirebaseUser() {
 }
 
 export function firebaseError(error) {
+  // Capacitor wraps native exceptions with a plugin/method context. Keep that context so an
+  // OAuth/configuration failure is never reported as a missing native module.
+  const nativeCode = String(error?.code || error?.errorCode || '')
+  const nativeMessage = String(error?.message || '')
+  const details = error?.data && typeof error.data === 'object' ? error.data : {}
+  const detailCode = String(details.code || details.errorCode || '')
+  const methodName = String(error?.methodName || details.methodName || '')
+  const isBridgeUnimplemented = nativeCode === 'UNIMPLEMENTED'
+    && /FirebaseAuthentication/i.test(methodName || nativeMessage)
+    && /not implemented|not available|plugin not found/i.test(nativeMessage)
+  const effectiveCode = nativeCode === 'UNIMPLEMENTED' && !isBridgeUnimplemented
+    ? (detailCode || 'native-auth-error')
+    : nativeCode
   const messages = {
     'auth/invalid-email': 'Confira o endereço de e-mail.',
     'auth/user-disabled': 'Esta conta foi desativada.',
@@ -157,9 +170,21 @@ export function firebaseError(error) {
     'CREDENTIAL_NOT_AVAILABLE': 'Nenhuma conta Google disponível neste aparelho. Adicione uma conta Google e tente novamente.',
     'firebase-authentication-plugin-unavailable': 'O módulo nativo do login Google não está disponível neste APK. Reinstale a versão mais recente.',
     'google-id-token-missing': 'O Google não retornou o token necessário para concluir o login.',
-    'UNIMPLEMENTED': 'O módulo nativo do login Google não foi registrado neste APK. Reinstale o APK atualizado e envie o código do erro ao suporte.',
+    'native-auth-error': 'O login Google nativo retornou uma operação não disponível. Detalhes: UNIMPLEMENTED. Confira os serviços Google e a configuração OAuth do aplicativo.',
+    'auth/invalid-credential': 'A credencial Google não foi aceita pelo Firebase. Confira o SHA-1/SHA-256 e o cliente OAuth Android cadastrado no projeto.',
+    'auth/operation-not-allowed': 'O provedor Google não está habilitado no Firebase Authentication.',
+    'auth/network-request-failed': 'Sem conexão. Confira sua internet e tente novamente.',
   }
-  return messages[error?.code] || error?.message || 'Não foi possível entrar agora. Tente novamente.'
+  if (isBridgeUnimplemented) {
+    return 'O bridge Android não disponibilizou o método FirebaseAuthentication.signInWithGoogle. Reinstale o APK gerado após a sincronização nativa.'
+  }
+  if (effectiveCode === 'native-auth-error') {
+    const safeDetail = nativeMessage && !/token|credential/i.test(nativeMessage)
+      ? ` Detalhe técnico: ${nativeMessage}`
+      : ''
+    return `O login Google nativo não foi concluído (UNIMPLEMENTED).${safeDetail}`
+  }
+  return messages[effectiveCode] || nativeMessage || 'Não foi possível entrar agora. Tente novamente.'
 }
 
 function requireFirebase() {
@@ -181,12 +206,21 @@ export async function firebaseGoogleSignIn() {
     } catch (cause) {
       const code = cause?.code || cause?.errorCode
       const message = String(cause?.message || '')
-      if (code === 'UNIMPLEMENTED' || /plugin.*not implemented/i.test(message)) {
-        const error = new Error('O módulo nativo FirebaseAuthentication não foi encontrado pelo bridge Android.')
-        error.code = 'UNIMPLEMENTED'
+      // Capacitor's UNIMPLEMENTED is also used by plugin methods that intentionally do not
+      // exist on a platform. Do not turn every such response into "plugin not registered".
+      // Only a bridge/plugin lookup error with an explicit registration signature is missing.
+      const bridgeMissing = code === 'UNIMPLEMENTED'
+        && /plugin.*(not implemented|not found|not registered)|FirebaseAuthentication.*(not implemented|not found|not registered)/i.test(message)
+      if (bridgeMissing) {
+        const error = new Error('Capacitor could not resolve FirebaseAuthentication.signInWithGoogle.')
+        error.code = 'firebase-authentication-plugin-unavailable'
         error.cause = cause
         throw error
       }
+      console.error('[WakeUp Muscle] Native Google sign-in failed:', {
+        code: code || 'unknown',
+        message,
+      })
       throw cause
     }
     const idToken = result?.credential?.idToken
