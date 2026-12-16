@@ -62,6 +62,10 @@ No projeto Cloudflare Pages aura-gym, a variável de produção VITE_FIREBASE_AU
 
 O handler encaminha GET/POST/HEAD/OPTIONS de forma transparente para aura-gym-bc8c5.firebaseapp.com, preserva query string e corpo, nunca aceita host de destino fornecido pelo usuário e desabilita cache. Testes cobrem GET, POST, método não permitido e falha de upstream.
 
+## Firebase Auth no PWA
+
+O PWA em `auragym.aurapro.uk` mantém o `authDomain` padrão do projeto Firebase (`aura-gym-bc8c5.firebaseapp.com`) para preservar o fluxo OAuth já autorizado e validado anteriormente. Não trocar para o domínio personalizado nem adicionar um redirect URI OAuth customizado sem uma decisão explícita de migração e homologação. O fluxo web usa popup em desktop e redirect em navegadores móveis; o Capacitor Android usa o plugin nativo somente para obter o token Google e o troca pela mesma sessão Firebase JS Auth.
+
 ## SHA-1 do certificado debug Android
 
 O workflow gera o APK com o keystore debug padrão do runner GitHub Actions:
