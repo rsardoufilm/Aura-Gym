@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: wakeup-muscle-main-validation
+  group: wakeup-muscle-main-validation-google-auth-diagnostics
   cancel-in-progress: true
 
 jobs:
