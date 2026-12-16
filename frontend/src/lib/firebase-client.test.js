@@ -47,7 +47,7 @@ vi.mock('firebase/auth', () => ({
   signOut: vi.fn(async () => {}),
 }))
 vi.mock('firebase/firestore', () => ({ getFirestore: vi.fn(() => ({})) }))
-vi.mock('@capacitor/core', () => ({ Capacitor: { isNativePlatform: () => mocks.native } }))
+vi.mock('@capacitor/core', () => ({ Capacitor: { isNativePlatform: () => mocks.native, Plugins: undefined } }))
 vi.mock('@capacitor-firebase/authentication', () => ({
   FirebaseAuthentication: { signInWithGoogle: mocks.nativeGoogle },
 }))
@@ -170,13 +170,11 @@ describe('Firebase Authentication in native Android', () => {
       code: 'UNIMPLEMENTED',
     })
     mocks.nativeGoogle.mockRejectedValue(bridgeError)
-    await expect(client.firebaseGoogleSignIn()).rejects.toMatchObject({
-      code: 'firebase-authentication-plugin-unavailable',
-    })
-    expect(client.firebaseErrorCode({
-      code: 'UNIMPLEMENTED',
-      message: 'Plugin FirebaseAuthentication not implemented on this platform',
-    })).toBe('firebase-authentication-plugin-unavailable')
+    const error = await client.firebaseGoogleSignIn().catch(value => value)
+    expect(error).toMatchObject({ code: 'UNIMPLEMENTED', message: 'Plugin FirebaseAuthentication not implemented on this platform' })
+    expect(error.nativeBridgeDiagnostics).toMatchObject({ isNativePlatform: true, importedFirebaseAuthenticationAvailable: true })
+    expect(client.firebaseError(error)).toContain('err.code: UNIMPLEMENTED')
+    expect(client.firebaseError(error)).toContain('signInWithGoogle')
   })
 
   it('preserves the native ID-token exchange contract and email/password isolation', async () => {
