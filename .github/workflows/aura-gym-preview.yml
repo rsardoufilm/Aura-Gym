@@ -139,20 +139,20 @@ jobs:
           // Capacitor may generate different Gradle aliases across CLI versions. Discover the
           // include + projectDir pair from the generated file itself, then verify the same alias
           // is consumed by app Gradle.
+          // Capacitor v8's generated Android project maps plugin Gradle aliases to npm
+          // package directories. Confirm the plugin directory is included and app Gradle
+          // consumes the exact same project alias, without assuming its generated name.
           const gradleLines = settings.split(/\\r?\\n/)
-          const includeIndex = gradleLines.findIndex(line =>
-            line.includes("include") && line.includes("firebase") && line.includes("authentication")
+          const firebaseProjectLine = gradleLines.find(line =>
+            line.includes('projectDir') && line.includes('@capacitor-firebase/authentication/android')
           )
-          const includeMatch = includeIndex >= 0
-            ? gradleLines[includeIndex].match(/include\\s+['"]([^'"]+)['"]/)
+          const firebaseProjectAlias = firebaseProjectLine?.match(/project\\(['"]([^'"]+)['"]\\)/)?.[1] || null
+          const gradleIncludeLine = firebaseProjectAlias
+            ? gradleLines.find(line => line.includes('include') && line.includes(firebaseProjectAlias))
             : null
-          const gradleInclude = includeMatch?.[1] || null
-          const projectLine = gradleInclude
-            ? gradleLines.find(line => line.includes(`project('${gradleInclude}')`) || line.includes(`project("${gradleInclude}")`))
-            : null
-          const projectDir = projectLine?.match(/new File\\(['"]([^'"]+)['"]\\)/)?.[1] || null
-          const gradleDependency = !!gradleInclude && appGradle.split(/\\r?\\n/).some(line =>
-            line.includes('implementation') && line.includes(gradleInclude)
+          const projectIncluded = !!gradleIncludeLine
+          const dependencyLinked = !!firebaseProjectAlias && appGradle.split(/\\r?\\n/).some(line =>
+            line.includes('implementation') && line.includes(firebaseProjectAlias)
           )
           const checks = [
             [pkg.version === '8.7.0', 'npm package version must be 8.7.0'],
@@ -162,8 +162,8 @@ jobs:
             [/@CapacitorPlugin\(name = "FirebaseAuthentication"\)/.test(nativeSource), 'native plugin annotation name must match JS'],
             [/public void signInWithGoogle\s*\(/.test(nativeSource), 'native class must implement signInWithGoogle'],
             [pluginEntry?.classpath === nativeClass, 'cap sync manifest must map package to exact native class'],
-            [!!gradleInclude && projectDir === '../node_modules/@capacitor-firebase/authentication/android', 'cap sync must include the discovered Firebase Authentication Gradle project directory'],
-            [!!gradleDependency, 'app Gradle must link the dynamically discovered Firebase Authentication Gradle project'],
+            [projectIncluded && !!firebaseProjectLine, 'cap sync must include Firebase Authentication native project directory'],
+            [dependencyLinked, 'app Gradle must link the exact Firebase Authentication project alias'],
             [activity.includes(`import ${nativeClass};`) && activity.includes('registerPlugin(FirebaseAuthenticationPlugin.class);'), 'MainActivity must register the exact class before super.onCreate'],
             [process.env.VITE_FIREBASE_AUTH_DOMAIN === 'aura-gym-bc8c5.firebaseapp.com', 'Firebase auth domain must remain unchanged'],
             [fs.existsSync(path.resolve('android', '../node_modules/@capacitor-firebase/authentication/android')), 'installed native plugin directory must exist'],
@@ -174,7 +174,7 @@ jobs:
             for (const item of failed) console.error(' - ' + item)
             process.exit(1)
           }
-          console.log(`Firebase Authentication bridge validated: @capacitor-firebase/authentication ${pkg.version} -> ${nativeClass} (${gradleInclude}).`)
+          console.log(`Firebase Authentication bridge validated: @capacitor-firebase/authentication ${pkg.version} -> ${nativeClass} (${firebaseProjectAlias}).`)
           NODE
           cd android
           chmod +x gradlew
