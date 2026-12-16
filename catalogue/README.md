@@ -1,6 +1,6 @@
 # The exercise catalogue
 
-Every exercise Aura Gym knows lives here, one file each, in plain JSON. The app is built from these files, so a fix merged here is in the next release for everyone.
+Every exercise WakeUp Muscle knows lives here, one file each, in plain JSON. The app is built from these files, so a fix merged here is in the next release for everyone.
 
 Browse the list: `browse/`, one page per body part, each exercise with a link to its picture.
 
