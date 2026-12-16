@@ -11,6 +11,8 @@ buildscript {
     }
     dependencies {
         classpath 'com.android.tools.build:gradle:8.13.0'
+        // Generate Android Firebase resources, including default_web_client_id, from google-services.json.
+        classpath 'com.google.gms:google-services:4.4.4'
         // Kotlin, Compose and kotlinx.serialization for the Wear OS module (wear/) only; app/ stays
         // Java and builds exactly as before.
         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$wear_kotlin_version"
