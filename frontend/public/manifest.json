@@ -10,7 +10,7 @@
   "theme_color": "#0a84ff",
   "icons": [
     {
-      "src": "aura_gym_logo_circular_512.png",
+      "src": "branding/wakeupmuscle/logo-principal.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
