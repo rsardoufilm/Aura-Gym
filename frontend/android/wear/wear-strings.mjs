@@ -58,26 +58,26 @@ const SV_WATCH = {
 // Only this watch says these ("phone", not "iPhone"; the crown is not a Digital Crown).
 const OWN = {
   open_phone_once: {
-    en: 'Open Aura Gym on your phone once and your routines show up here.',
-    de: 'Öffne Aura Gym einmal auf dem Handy, dann tauchen deine Routinen hier auf.',
-    fr: 'Ouvre Aura Gym une fois sur ton téléphone et tes routines apparaissent ici.',
-    es: 'Abre Aura Gym una vez en tu móvil y tus rutinas aparecerán aquí.',
-    it: 'Apri Aura Gym una volta sul telefono e le tue routine compaiono qui.',
-    pt: 'Abre o Aura Gym uma vez no telemóvel e as tuas rotinas aparecem aqui.',
-    'pt-BR': 'Abra o Aura Gym uma vez no celular e suas rotinas aparecem aqui.',
-    pl: 'Otwórz raz Aura Gym na telefonie, a twoje plany pojawią się tutaj.',
-    hu: 'Nyisd meg egyszer az Aura Gymet a telefonon, és itt lesznek a rutinjaid.',
-    tr: 'Aura Gym’i telefonunda bir kez aç, rutinlerin burada görünür.',
-    ru: 'Откройте Aura Gym на телефоне один раз, и ваши программы появятся здесь.',
-    uk: 'Відкрий Aura Gym на телефоні один раз, і твої програми з’являться тут.',
-    ar: 'افتح Aura Gym على هاتفك مرة واحدة وستظهر تمارينك الروتينية هنا.',
-    hi: 'फ़ोन पर Aura Gym एक बार खोलें, आपके रूटीन यहाँ दिखेंगे।',
-    bn: 'ফোনে Aura Gym একবার খুলুন, আপনার রুটিন এখানে দেখা যাবে।',
-    th: 'เปิด Aura Gym บนโทรศัพท์สักครั้ง แล้วรูทีนของคุณจะแสดงที่นี่',
-    ko: '휴대폰에서 Aura Gym을 한 번 열면 루틴이 여기에 나타나요.',
-    sv: 'Öppna Aura Gym på telefonen en gång så dyker dina rutiner upp här.',
-    zh: '在手机上打开一次 Aura Gym，你的训练计划就会出现在这里。',
-    'zh-TW': '在手機上打開一次 Aura Gym，你的訓練計畫就會出現在這裡。',
+    en: 'Open WakeUp Muscle on your phone once and your routines show up here.',
+    de: 'Öffne WakeUp Muscle einmal auf dem Handy, dann tauchen deine Routinen hier auf.',
+    fr: 'Ouvre WakeUp Muscle une fois sur ton téléphone et tes routines apparaissent ici.',
+    es: 'Abre WakeUp Muscle una vez en tu móvil y tus rutinas aparecerán aquí.',
+    it: 'Apri WakeUp Muscle una volta sul telefono e le tue routine compaiono qui.',
+    pt: 'Abre o WakeUp Muscle uma vez no telemóvel e as tuas rotinas aparecem aqui.',
+    'pt-BR': 'Abra o WakeUp Muscle uma vez no celular e suas rotinas aparecem aqui.',
+    pl: 'Otwórz raz WakeUp Muscle na telefonie, a twoje plany pojawią się tutaj.',
+    hu: 'Nyisd meg egyszer az WakeUp Muscleet a telefonon, és itt lesznek a rutinjaid.',
+    tr: 'WakeUp Muscle’i telefonunda bir kez aç, rutinlerin burada görünür.',
+    ru: 'Откройте WakeUp Muscle на телефоне один раз, и ваши программы появятся здесь.',
+    uk: 'Відкрий WakeUp Muscle на телефоні один раз, і твої програми з’являться тут.',
+    ar: 'افتح WakeUp Muscle على هاتفك مرة واحدة وستظهر تمارينك الروتينية هنا.',
+    hi: 'फ़ोन पर WakeUp Muscle एक बार खोलें, आपके रूटीन यहाँ दिखेंगे।',
+    bn: 'ফোনে WakeUp Muscle একবার খুলুন, আপনার রুটিন এখানে দেখা যাবে।',
+    th: 'เปิด WakeUp Muscle บนโทรศัพท์สักครั้ง แล้วรูทีนของคุณจะแสดงที่นี่',
+    ko: '휴대폰에서 WakeUp Muscle을 한 번 열면 루틴이 여기에 나타나요.',
+    sv: 'Öppna WakeUp Muscle på telefonen en gång så dyker dina rutiner upp här.',
+    zh: '在手机上打开一次 WakeUp Muscle，你的训练计划就会出现在这里。',
+    'zh-TW': '在手機上打開一次 WakeUp Muscle，你的訓練計畫就會出現在這裡。',
   },
   start_on_phone: {
     en: 'Start one on your phone and it shows up here.',
@@ -225,7 +225,7 @@ function write (folder, strings, comment) {
   mkdirSync(dir, { recursive: true })
   const body = Object.keys(strings).sort().map(k => `    <string name="${k}">${resEscape(strings[k])}</string>`).join('\n')
   writeFileSync(join(dir, 'strings.xml'), `<?xml version="1.0" encoding="utf-8"?>
-<!-- Aura Gym on Wear OS, ${comment}. Written by frontend/android/wear/wear-strings.mjs: change that, not this. -->
+<!-- WakeUp Muscle on Wear OS, ${comment}. Written by frontend/android/wear/wear-strings.mjs: change that, not this. -->
 <resources>
 ${body}
 </resources>
@@ -235,7 +235,7 @@ ${body}
 /* ---------- writing ---------- */
 
 const enWatch = readLproj('en')
-const en = { app_name: 'Aura Gym' }
+const en = { app_name: 'WakeUp Muscle' }
 for (const [name, key] of Object.entries(FROM_APP)) en[name] = key
 for (const [name, [key, fmt]] of Object.entries(COMPOSED)) en[name] = fmt(key)
 for (const [name, key] of Object.entries(FROM_WATCH)) en[name] = androidFormat(enWatch[key] || key)
