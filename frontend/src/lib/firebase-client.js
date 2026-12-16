@@ -164,12 +164,15 @@ export async function firebaseGoogleSignIn() {
 }
 
 export async function firebaseEmailSignIn(email, password) {
+  // E-mail/senha usa exclusivamente o Firebase JS Auth no WebView e na PWA.
+  // Não importar nem invocar FirebaseAuthentication (plugin nativo) neste provedor.
   requireFirebase()
   const result = await signInWithEmailAndPassword(auth, email.trim(), password)
   return firebaseUser(result.user)
 }
 
 export async function firebaseEmailRegister(email, password) {
+  // Cadastro segue o Firebase JS Auth em Android e Web; o plugin nativo é exclusivo do Google.
   requireFirebase()
   const result = await createUserWithEmailAndPassword(auth, email.trim(), password)
   const displayName = email.trim().split('@')[0] || 'Usuário WakeUp Muscle'

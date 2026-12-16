@@ -32,6 +32,8 @@ describe('print-doc', () => {
     expect(html).toContain('<span>WakeUp Muscle</span>')
     expect(html).toContain('Made with WakeUp Muscle · WakeUp Muscle')
     expect(html).not.toContain('openGym')
+    expect(html).not.toContain('AuraGen')
+    expect(html).not.toContain('Aura Gym')
     expect(html).not.toContain('opengym.ch')
     expect(html).toContain('<title>Leg &lt;day&gt;</title>')
     expect(html).toContain('<div class="facts">3 exercises<span class="dot">·</span>x</div>')

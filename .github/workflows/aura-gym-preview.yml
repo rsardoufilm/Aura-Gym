@@ -116,32 +116,33 @@ jobs:
           VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID }}
         run: |
           npm run build:mobile
-          # Fail early when the Firebase Capacitor plugin is missing from the generated native
-          # project. The Android app must compile the plugin and expose its bridge registration.
+          # Validate the complete native bridge, not just the JS plugin registry: a web-only plugin
+          # entry can exist while its Android Gradle project or Java registration is missing.
           node --input-type=module <<'NODE'
           import fs from 'node:fs'
-          const checks = [
-            ['android/app/src/main/assets/capacitor.plugins.json', '@capacitor-firebase/authentication'],
-          ]
-          const failures = []
-          for (const [file, marker] of checks) {
-            let contents = ''
-            try { contents = fs.readFileSync(file, 'utf8') } catch (error) {
-              failures.push(file + ': ' + error.message)
-              continue
-            }
-            if (!contents.includes(marker)) failures.push(file + ': Firebase Authentication plugin was not generated')
+          import path from 'node:path'
+          const read = file => {
+            try { return fs.readFileSync(file, 'utf8') }
+            catch (error) { throw new Error(`Cannot read ${file}: ${error.message}`) }
           }
-          // The module name and Gradle coordinates are owned by the installed plugin version and
-          // can change between releases. Check the generated Capacitor registry instead of
-          // assuming a hard-coded Gradle project name; the plugin itself contributes its Gradle
-          // dependency during cap sync and MainActivity explicitly registers the native bridge.
-          if (failures.length) {
-            console.error('Firebase Capacitor registration validation failed:')
-            failures.forEach(message => console.error(' - ' + message))
+          const pluginManifest = read('android/app/src/main/assets/capacitor.plugins.json')
+          const settingsGradle = read('android/capacitor.settings.gradle')
+          const appGradle = read('android/app/capacitor.build.gradle')
+          const mainActivity = read('android/app/src/main/java/ch/duartesantos/opengym/MainActivity.java')
+          const checks = [
+            [pluginManifest.includes('@capacitor-firebase/authentication'), 'Capacitor JS plugin registry entry'],
+            [settingsGradle.includes('capawesome-capacitor-firebase-authentication'), 'Android settings Gradle include'],
+            [appGradle.includes('capawesome-capacitor-firebase-authentication'), 'Android app Gradle dependency'],
+            [mainActivity.includes('registerPlugin(FirebaseAuthenticationPlugin.class)'), 'MainActivity native registration'],
+            [fs.existsSync('node_modules/@capacitor-firebase/authentication/android'), 'installed Android plugin source'],
+          ]
+          const failed = checks.filter(([ok]) => !ok).map(([, label]) => label)
+          if (failed.length) {
+            console.error('Firebase Authentication Android bridge is incomplete:')
+            failed.forEach(label => console.error(' - ' + label))
             process.exit(1)
           }
-          console.log('Firebase Authentication plugin is present in the generated Android project.')
+          console.log('Firebase Authentication bridge validated: JS registry + Gradle module + MainActivity registration.')
           NODE
           cd android
           chmod +x gradlew

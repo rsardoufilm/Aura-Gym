@@ -131,7 +131,7 @@ export default function Home() {
     <header className="home-topbar">
       <div className="home-brand">
         <BrandLogo size={38} alt="" />
-        <div><div className="home-kicker">AURA GYM</div><h1>{user ? t('Hi {0}', user.name) : 'Aura Gym'}</h1>
+        <div><div className="home-kicker">WAKEUP MUSCLE</div><h1>{user ? t('Hi {0}', user.name) : 'WakeUp Muscle'}</h1>
           <div className="sub">{today.toLocaleDateString(dateLocale(), { weekday: 'long', day: 'numeric', month: 'long' })}</div>
         </div>
       </div>

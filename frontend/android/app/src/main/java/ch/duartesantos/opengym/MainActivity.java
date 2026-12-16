@@ -26,8 +26,8 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
-        // Explicit registration prevents the Firebase Authentication bridge from being absent
-        // when Capacitor's generated plugin manifest is stale or omitted from a source checkout.
+        // Register the native Google provider before Capacitor creates its bridge.
+        // E-mail/password remains in Firebase JS Auth inside the WebView.
         registerPlugin(FirebaseAuthenticationPlugin.class);
         registerPlugin(HealthConnectPlugin.class);
         registerPlugin(ChannelPlugin.class);
