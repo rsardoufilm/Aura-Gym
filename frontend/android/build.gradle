@@ -5,6 +5,8 @@ buildscript {
     
     repositories {
         google()
+        // Google's mirror avoids Maven Central HTTP 429 throttling on hosted CI runners.
+        maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }
         mavenCentral()
     }
     dependencies {
@@ -25,6 +27,8 @@ apply from: "variables.gradle"
 allprojects {
     repositories {
         google()
+        // Google's mirror avoids Maven Central HTTP 429 throttling on hosted CI runners.
+        maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }
         mavenCentral()
     }
 }

@@ -154,11 +154,11 @@ jobs:
           # same Gradle task with bounded backoff; real compile/configuration failures still fail.
           gradle_attempt=1
           while true; do
-            if ./gradlew --no-daemon --refresh-dependencies :app:assembleSideloadDebug; then
+            if ./gradlew --no-daemon :app:assembleSideloadDebug; then
               break
             fi
-            if (( gradle_attempt >= 3 )); then
-              echo "::error::Android build failed after 3 attempts."
+            if (( gradle_attempt >= 4 )); then
+              echo "::error::Android build failed after 4 attempts."
               exit 1
             fi
             delay=$((gradle_attempt * 30))
