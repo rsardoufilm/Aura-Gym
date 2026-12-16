@@ -229,6 +229,7 @@ describe('brand display copy', () => {
     expect(t('The old openGym.')).toBe('The old WakeUp Muscle.')
     expect(t('Built with AuraGen')).toBe('Built with WakeUp Muscle')
     expect(t('Powered by OpenGymTest')).toBe('Powered by WakeUp Muscle')
+    expect(t('Made with WakeUp Muscle')).toBe('Made with WakeUp Muscle')
     _setLangState('pt-BR', { 'Made with openGym': 'Feito com openGym' }, null, null)
     expect(t('Made with openGym')).toBe('Feito com WakeUp Muscle')
     _setLangState('en', {}, null, null)
