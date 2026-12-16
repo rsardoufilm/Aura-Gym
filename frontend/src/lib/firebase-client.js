@@ -10,6 +10,9 @@ import {
 } from 'firebase/auth'
 import { getFirestore } from 'firebase/firestore'
 import { Capacitor } from '@capacitor/core'
+// Register the Capacitor JS proxy during application startup. A late dynamic import can leave
+// the native bridge without the plugin proxy on cold Android launches.
+import { FirebaseAuthentication } from '@capacitor-firebase/authentication'
 import { DEMO } from './demo.js'
 
 const env = import.meta.env || {}
@@ -132,7 +135,13 @@ function requireFirebase() {
 export async function firebaseGoogleSignIn() {
   requireFirebase()
   if (FIREBASE_NATIVE) {
-    const { FirebaseAuthentication } = await import('@capacitor-firebase/authentication')
+    // The package is statically imported above so its JS plugin proxy is registered before
+    // the first native call, including cold starts where the bridge initializes asynchronously.
+    if (!Capacitor.isPluginAvailable('FirebaseAuthentication')) {
+      const error = new Error('O recurso de login Google não foi inicializado neste APK. Atualize o aplicativo e tente novamente.')
+      error.code = 'firebase-authentication-plugin-unavailable'
+      throw error
+    }
     const result = await FirebaseAuthentication.signInWithGoogle({ skipNativeAuth: true })
     const idToken = result?.credential?.idToken
     if (!idToken) {
