@@ -18,7 +18,7 @@ describe('WakeUp Muscle app icon assets', () => {
     expect(missing).toEqual([])
   })
 
-  it('uses the official app icon for every PWA preview and Android launcher variant', () => {
+  it('uses the official icon and isolated mark for the default Android launcher', () => {\n    for (const dpi of ['ldpi', 'mdpi', 'hdpi', 'xhdpi', 'xxhdpi', 'xxxhdpi']) {\n      const base = RES + '/mipmap-' + dpi + '/ic_launcher'\n      expect(read(base + '.png').equals(officialIcon), base).toBe(true)\n      expect(read(base + '_round.png').equals(officialIcon), base + '_round').toBe(true)\n      expect(read(base + '_foreground.png').equals(officialSymbol), base + '_foreground').toBe(true)\n    }\n  })\n\n  it('uses the official app icon for every PWA preview and Android launcher variant', () => {
     for (const v of APP_ICON_VARIANTS) {
       expect(read('public/app-icons/' + v.id + '.png').equals(officialIcon), v.id).toBe(true)
       if (v.id === 'default') continue
