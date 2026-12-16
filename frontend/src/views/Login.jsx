@@ -78,6 +78,7 @@ export default function Login() {
   const [firebasePassword, setFirebasePassword] = useState('')
   const [firebaseMode, setFirebaseMode] = useState('signin')
   const [firebaseBusy, setFirebaseBusy] = useState(false)
+  const [firebaseAuthLoading, setFirebaseAuthLoading] = useState(FIREBASE_WEB_READY)
   const [firebaseMessage, setFirebaseMessage] = useState('')
   const config = useStore(s => s.config)
 
@@ -90,6 +91,8 @@ export default function Login() {
       if (active && error) setFirebaseMessage(firebaseError(error))
     }).catch(error => {
       if (active) setFirebaseMessage(firebaseError(error))
+    }).finally(() => {
+      if (active) setFirebaseAuthLoading(false)
     })
     return () => { active = false }
   }, [])
@@ -128,7 +131,8 @@ export default function Login() {
     setFirebaseBusy(true); setFirebaseMessage('')
     try {
       const user = await firebaseGoogleSignIn()
-      // A redirect returns null; boot() completes adoption after Firebase restores the session.
+      // Popup returns the authenticated user immediately. Only popup-blocked redirects; boot()
+      // completes adoption after Firebase restores that session on the next page load.
       if (user) await finishFirebaseSignIn(user)
     } catch (error) { setFirebaseMessage(firebaseError(error)) }
     finally { setFirebaseBusy(false) }
@@ -158,10 +162,11 @@ export default function Login() {
       {!FIREBASE_WEB_READY && <div className="card small muted" role="status" style={{ textAlign: 'start', marginBottom: 14 }}>
         {'Modo local: o Firebase não está configurado neste deploy. Cadastre as seis variáveis VITE_FIREBASE_* no Cloudflare Pages e publique novamente para ativar o login.'}
       </div>}
-      <>
+      {firebaseAuthLoading ? <div className="card small muted" role="status" aria-live="polite">{t('Verificando sua sessão...')}</div> : <>
         <Button variant="primary" disabled={firebaseBusy || !FIREBASE_WEB_READY} onClick={signInGoogle}>
-          {t('Entrar com Google')}
+          {firebaseBusy ? t('Aguarde...') : t('Entrar com Google')}
         </Button>
+        {firebaseMessage && <div className="small" role="alert" style={{ color: 'var(--red)', textAlign: 'start', marginTop: 10 }}>{firebaseMessage}</div>}
         <div style={{ height: 18 }} />
         <div className="muted small" style={{ marginBottom: 10 }}>{t('ou use seu e-mail')}</div>
         <form onSubmit={submitFirebaseEmail} noValidate>
@@ -174,7 +179,6 @@ export default function Login() {
             placeholder={t('Senha')} value={firebasePassword}
             onChange={event => setFirebasePassword(event.target.value)} required minLength={6}
             style={{ textAlign: 'start' }} />
-          {firebaseMessage && <div className="small" role="alert" style={{ color: 'var(--red)', textAlign: 'start', marginTop: 10 }}>{firebaseMessage}</div>}
           <div style={{ height: 12 }} />
           <Button type="submit" variant="primary" disabled={firebaseBusy || !FIREBASE_WEB_READY}>
             {firebaseBusy ? t('Aguarde...') : firebaseMode === 'register' ? t('Criar conta') : t('Entrar')}
@@ -184,7 +188,7 @@ export default function Login() {
           onClick={() => { setFirebaseMode(v => v === 'signin' ? 'register' : 'signin'); setFirebaseMessage('') }}>
           {firebaseMode === 'register' ? t('Já tenho uma conta. Entrar') : t('Criar conta com e-mail e senha')}
         </Button>
-      </>
+      </>}
       <div style={{ height: 10 }} />
       <Button variant="ghost" className="dim" icon="play" onClick={() => setGuest(true)}>
         {t('Continuar como visitante')}
