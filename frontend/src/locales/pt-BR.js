@@ -4,6 +4,10 @@
 import pt from './pt.js'
 
 const PT_BR_SOURCE_OVERRIDES = {
+  '“How’s my streak in openGym”': '“Como está minha sequência no openGym”',
+  '“What’s my workout today in openGym”': '“Qual é meu treino de hoje no openGym”',
+  '“Log my weight in openGym”': '“Registrar meu peso no openGym”',
+  '“Start my workout in openGym”': '“Começar meu treino no openGym”',
   'Start my workout in openGym': 'Começar meu treino no openGym',
   "iPhone doesn’t let WakeUp Muscle vibrate. A sound or a flash does the job.": "O iPhone não permite que o WakeUp Muscle vibre. Um som ou alerta visual pode substituir a vibração.",
   "Update to WakeUp Muscle v{0}": "Atualize para o WakeUp Muscle v{0}",
