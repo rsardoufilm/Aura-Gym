@@ -159,8 +159,9 @@ describe('Firebase Authentication in native Android', () => {
     })
     mocks.nativeGoogle.mockRejectedValue(nativeError)
     await expect(client.firebaseGoogleSignIn()).rejects.toBe(nativeError)
-    expect(client.firebaseError(nativeError)).toContain('UNIMPLEMENTED')
-    expect(client.firebaseError(nativeError)).not.toContain('módulo nativo do login Google não foi registrado')
+    expect(client.firebaseErrorCode(nativeError)).toBe('native-auth-error')
+    expect(client.firebaseError(nativeError)).toContain('operação não disponível')
+    expect(client.firebaseError(nativeError)).not.toContain('bridge Android não registrou')
   })
 
   it('reports a missing native bridge separately from native authentication failures', async () => {
@@ -172,6 +173,10 @@ describe('Firebase Authentication in native Android', () => {
     await expect(client.firebaseGoogleSignIn()).rejects.toMatchObject({
       code: 'firebase-authentication-plugin-unavailable',
     })
+    expect(client.firebaseErrorCode({
+      code: 'UNIMPLEMENTED',
+      message: 'Plugin FirebaseAuthentication not implemented on this platform',
+    })).toBe('firebase-authentication-plugin-unavailable')
   })
 
   it('preserves the native ID-token exchange contract and email/password isolation', async () => {
