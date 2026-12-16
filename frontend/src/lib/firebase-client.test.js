@@ -11,7 +11,7 @@ const mocks = vi.hoisted(() => {
   }
   const auth = { currentUser: null }
   return {
-    auth, user, native: false, observer: null, redirectResult: null,
+    auth, user, native: false, observer: null, redirectResult: null, finishRedirect: null, finishObserver: null,
     popup: vi.fn(), redirect: vi.fn(), nativeGoogle: vi.fn(),
     signInCredential: vi.fn(), emailSignIn: vi.fn(), emailRegister: vi.fn(),
     setPersistence: vi.fn(async () => {}), getRedirectResult: vi.fn(async () => null),
@@ -62,7 +62,7 @@ const env = {
   VITE_FIREBASE_APP_ID: '1:477057494407:web:test',
 }
 
-async function loadClient(native = false) {
+async function loadClient(native = false, { deferRedirect = false, deferObserver = false } = {}) {
   vi.resetModules()
   mocks.native = native
   mocks.auth.currentUser = null
@@ -76,6 +76,15 @@ async function loadClient(native = false) {
   mocks.setPersistence.mockReset().mockResolvedValue()
   mocks.getRedirectResult.mockReset().mockResolvedValue(null)
   mocks.onAuthStateChanged.mockClear()
+  if (deferRedirect) {
+    mocks.getRedirectResult.mockImplementation(() => new Promise(resolve => { mocks.finishRedirect = resolve }))
+  }
+  if (deferObserver) {
+    mocks.onAuthStateChanged.mockImplementation((_auth, next) => {
+      mocks.finishObserver = next
+      return () => {}
+    })
+  }
   for (const [key, value] of Object.entries(env)) vi.stubEnv(key, value)
   return import('./firebase-client.js')
 }
@@ -111,14 +120,7 @@ describe('Firebase Google sign-in flow', () => {
   })
 
   it('waits for redirect restoration and the first auth-state event before resolving', async () => {
-    let finishRedirect
-    let finishObserver
-    const client = await loadClient(false)
-    mocks.getRedirectResult.mockImplementation(() => new Promise(resolve => { finishRedirect = resolve }))
-    mocks.onAuthStateChanged.mockImplementation((_auth, next) => {
-      finishObserver = next
-      return () => {}
-    })
+    const client = await loadClient(false, { deferRedirect: true, deferObserver: true })
     const ready = client.firebaseAuthReady()
     // setPersistence settles before the redirect result is requested; wait for that request to
     // start instead of assuming a fixed number of microtasks in the Firebase SDK.
@@ -127,9 +129,9 @@ describe('Firebase Google sign-in flow', () => {
     ready.then(() => { settled = true })
     await Promise.resolve()
     expect(settled).toBe(false)
-    finishRedirect({ user: mocks.user })
+    mocks.finishRedirect({ user: mocks.user })
     mocks.auth.currentUser = mocks.user
-    finishObserver(mocks.user)
+    mocks.finishObserver(mocks.user)
     await expect(ready).resolves.toMatchObject({ uid: mocks.user.uid })
   })
 })
