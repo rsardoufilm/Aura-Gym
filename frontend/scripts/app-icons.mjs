@@ -258,7 +258,7 @@ const iosContents = `{
 /** Every file this script owns, as [path relative to frontend/, () => contents]: drawn on demand. */
 export function files(rects = glyph()) {
   const out = []
-  const colors = []
+  const colors = ['    <color name="ic_launcher_brand_background">#003B9D</color>']
   const brandIcon = readFileSync(join(ROOT, 'public/branding/wakeupmuscle/06_icone_app_512.png'))
   const brandSymbol = readFileSync(join(ROOT, 'public/branding/wakeupmuscle/04_simbolo_isolado_2400.png'))
   const brandSvg = readFileSync(join(ROOT, 'public/branding/wakeupmuscle/05_icone_app.svg'), 'utf8')
@@ -275,7 +275,7 @@ export function files(rects = glyph()) {
     out.push([RES + '/mipmap-anydpi-v26/ic_launcher_' + v.id + '_round.xml', () => adaptive(v.id)])
     colors.push('    <color name="ic_launcher_' + v.id + '_background">#003B9D</color>')
   }
-  out.push([RES + '/values/app_icons.xml', () => '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n' + colors.join('\n') + '\n</resources>\n'])
+  out.push([RES + '/values/app_icons.xml', () => '<?xml version="1.0" encoding="utf-8"?>\n<!-- WakeUp Muscle: cor de fundo da camada adaptativa do ícone. -->\n<resources>\n' + colors.join('\n') + '\n</resources>\n'])
   return out
 }
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
