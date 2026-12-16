@@ -4,6 +4,19 @@
 import pt from './pt.js'
 
 const PT_BR_SOURCE_OVERRIDES = {
+  "iPhone doesn’t let WakeUp Muscle vibrate. A sound or a flash does the job.": "O iPhone não permite que o WakeUp Muscle vibre. Um som ou alerta visual pode substituir a vibração.",
+  "Update to WakeUp Muscle v{0}": "Atualize para o WakeUp Muscle v{0}",
+  "WakeUp Muscle is free: no ads, no subscriptions, no tracking. A coffee keeps it that way.": "O WakeUp Muscle é gratuito: sem anúncios, assinaturas ou rastreamento. Uma contribuição ajuda a manter assim.",
+  "Rate WakeUp Muscle on the App Store": "Avalie o WakeUp Muscle na App Store",
+  "Rate WakeUp Muscle on Google Play": "Avalie o WakeUp Muscle no Google Play",
+  "to install WakeUp Muscle as a full-screen app.": "para instalar o WakeUp Muscle como um aplicativo em tela cheia.",
+  "Connect the WakeUp Muscle app on your phone to this account.": "Conecte o aplicativo WakeUp Muscle do seu celular a esta conta.",
+  "WakeUp Muscle reads only while it is open: heart rate for workouts of the last day, weigh-ins of the last year. Older workouts stay as they are.": "O WakeUp Muscle importa esses dados somente enquanto está aberto: frequência cardíaca dos treinos das últimas 24 horas e pesagens do último ano. Os treinos mais antigos não são alterados.",
+  "WakeUp Muscle reads only while it is open: heart rate for workouts of the last day, weigh-ins of the last 30 days. Older workouts stay as they are.": "O WakeUp Muscle importa esses dados somente enquanto está aberto: frequência cardíaca dos treinos das últimas 24 horas e pesagens dos últimos 30 dias. Os treinos mais antigos não são alterados.",
+  "Your year in WakeUp Muscle": "Seu ano com o WakeUp Muscle",
+  "Rest-timer alerts, even if WakeUp Muscle is closed.": "Alertas do cronômetro de descanso, mesmo quando o WakeUp Muscle estiver fechado.",
+  "Sync this device to your own self-hosted WakeUp Muscle instead.": "Sincronize este dispositivo com sua própria instalação do WakeUp Muscle.",
+  "Self-host WakeUp Muscle": "Hospede o WakeUp Muscle por conta própria",
   "Streaks, challenges, badges, recaps and your year in WakeUp Muscle.": "Sequências, desafios, emblemas, retrospectivas e seu ano com o WakeUp Muscle.",
 
   // --- Home dashboard: keep every visible label natural in Brazilian Portuguese ---
