@@ -15,7 +15,7 @@ A PWA e o APK Capacitor compartilham Firebase Authentication, Cloud Firestore e 
 
 ### PWA
 - E-mail/senha usa Firebase JS Auth.
-- Google usa popup em desktop e redirect em navegadores móveis quando necessário.
+- Google usa `signInWithPopup()` como fluxo principal em todos os navegadores Web; `signInWithRedirect()` é somente fallback para `auth/popup-blocked`.
 - Persistência: `browserLocalPersistence`.
 
 ### Android / Capacitor
