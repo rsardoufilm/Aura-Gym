@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /* The alternate home-screen icons (Settings → Look & Home → App icon), drawn from
- * src/lib/app-icon-variants.js and the dumbbell in resources/icon.svg.
+ * src/lib/app-icon-variants.js and the official brand assets.
  *
- * The glyph is five rectangles, so this draws them itself (4x4 to 8x8 samples per pixel for the
+ * The official WakeUp Muscle artwork is copied from the branding directory (4x4 to 8x8 samples per pixel for the
  * edges) and writes the PNGs with node:zlib: no sharp or resvg to install, and the same bytes on
  * every machine, which the test checks. A variant with `art` (Halloween) is a hand-made SVG
  * instead, drawn by the small renderer below (rect, circle, line, polyline, polygon, one radial
@@ -218,7 +218,7 @@ export function pngInfo(buf) {
 }
 
 const svgOf = (v, rects) => `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512">
-  <!-- openGym app icon "${v.id}", written by scripts/app-icons.mjs (the glyph of resources/icon.svg). -->
+  <!-- WakeUp Muscle app icon "${v.id}", written by scripts/app-icons.mjs (the glyph of resources/icon.svg). -->
   <rect width="512" height="512" fill="${v.bg}"/>
   <g fill="${v.fg}">
 ${rects.map(([x, y, w, h]) => `    <rect x="${x}" y="${y}" width="${w}" height="${h}"/>`).join('\n')}
@@ -259,31 +259,25 @@ const iosContents = `{
 export function files(rects = glyph()) {
   const out = []
   const colors = []
+  const brandIcon = readFileSync(join(ROOT, 'public/branding/wakeupmuscle/06_icone_app_512.png'))
+  const brandSymbol = readFileSync(join(ROOT, 'public/branding/wakeupmuscle/04_simbolo_isolado_2400.png'))
+  const brandSvg = readFileSync(join(ROOT, 'public/branding/wakeupmuscle/05_icone_app.svg'), 'utf8')
   for (const v of APP_ICON_VARIANTS) {
-    out.push([`public/app-icons/${v.id}.png`, () => draw(v, PREVIEW, { rects })])
+    out.push(['public/app-icons/' + v.id + '.png', () => brandIcon])
     if (v.id === 'default') continue
-    if (!v.art) out.push([`resources/icons/${v.id}.svg`, () => svgOf(v, rects)])
-    const set = `ios/App/App/Assets.xcassets/${v.ios}.appiconset`
-    out.push([`${set}/Contents.json`, () => iosContents])
-    out.push([`${set}/icon-1024.png`, () => draw(v, IOS_SIZE, { rects })])
-    for (const [dpi, f] of Object.entries(DENSITIES)) {
-      out.push([`${RES}/mipmap-${dpi}/ic_launcher_${v.id}.png`, () => draw(v, Math.round(48 * f), { rects })])
-      out.push([`${RES}/mipmap-${dpi}/ic_launcher_${v.id}_round.png`, () => draw(v, Math.round(48 * f), { rects, round: true })])
-      out.push([`${RES}/mipmap-${dpi}/ic_launcher_${v.id}_foreground.png`, () => draw(v, Math.round(108 * f), { rects })])
+    if (!v.art) out.push(['resources/icons/' + v.id + '.svg', () => brandSvg])
+    for (const [dpi] of Object.entries(DENSITIES)) {
+      out.push([RES + '/mipmap-' + dpi + '/ic_launcher_' + v.id + '.png', () => brandIcon])
+      out.push([RES + '/mipmap-' + dpi + '/ic_launcher_' + v.id + '_round.png', () => brandIcon])
+      out.push([RES + '/mipmap-' + dpi + '/ic_launcher_' + v.id + '_foreground.png', () => brandSymbol])
     }
-    out.push([`${RES}/mipmap-anydpi-v26/ic_launcher_${v.id}.xml`, () => adaptive(v.id)])
-    out.push([`${RES}/mipmap-anydpi-v26/ic_launcher_${v.id}_round.xml`, () => adaptive(v.id)])
-    colors.push(`    <color name="ic_launcher_${v.id}_background">${v.bg}</color>`)
+    out.push([RES + '/mipmap-anydpi-v26/ic_launcher_' + v.id + '.xml', () => adaptive(v.id)])
+    out.push([RES + '/mipmap-anydpi-v26/ic_launcher_' + v.id + '_round.xml', () => adaptive(v.id)])
+    colors.push('    <color name="ic_launcher_' + v.id + '_background">#003B9D</color>')
   }
-  out.push([`${RES}/values/app_icons.xml`, () => `<?xml version="1.0" encoding="utf-8"?>
-<!-- Written by scripts/app-icons.mjs: behind each alternate launcher icon. -->
-<resources>
-${colors.join('\n')}
-</resources>
-`])
+  out.push([RES + '/values/app_icons.xml', () => '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n' + colors.join('\n') + '\n</resources>\n'])
   return out
 }
-
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const check = process.argv.includes('--check')
   const bad = []
