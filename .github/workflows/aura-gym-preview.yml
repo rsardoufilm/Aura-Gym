@@ -85,6 +85,7 @@ jobs:
           src/lib/modules-copy.test.js
           src/lib/plan-share.test.js
           src/lib/api.pair-probe.test.js
+          src/lib/firebase-client.test.js
           src/lib/voice-strings.test.js
           functions/__/auth/[[path]].test.js
           src/components/BrandLogo.test.jsx
