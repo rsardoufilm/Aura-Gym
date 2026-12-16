@@ -142,18 +142,22 @@ jobs:
           // Capacitor v8's generated Android project maps plugin Gradle aliases to npm
           // package directories. Confirm the plugin directory is included and app Gradle
           // consumes the exact same project alias, without assuming its generated name.
-          const gradleLines = settings.split(/\\r?\\n/)
+          // Verify generated Capacitor settings and app Gradle directly; the npm
+          // package directory is the stable identity, while Gradle aliases are generated.
+          const gradleLines = settings.split(/\r?\n/)
           const firebaseProjectLine = gradleLines.find(line =>
             line.includes('projectDir') && line.includes('@capacitor-firebase/authentication/android')
           )
-          const firebaseProjectAlias = firebaseProjectLine?.match(/project\\(['"]([^'"]+)['"]\\)/)?.[1] || null
+          const firebaseProjectAlias = firebaseProjectLine
+            ? firebaseProjectLine.match(/project\(['"]([^'"]+)['"]\)/)?.[1] || null
+            : null
           const gradleIncludeLine = firebaseProjectAlias
             ? gradleLines.find(line => line.includes('include') && line.includes(firebaseProjectAlias))
             : null
-          const projectIncluded = !!gradleIncludeLine
-          const dependencyLinked = !!firebaseProjectAlias && appGradle.split(/\\r?\\n/).some(line =>
+          const projectIncluded = Boolean(firebaseProjectLine && firebaseProjectAlias && gradleIncludeLine)
+          const dependencyLinked = Boolean(firebaseProjectAlias && appGradle.split(/\r?\n/).some(line =>
             line.includes('implementation') && line.includes(firebaseProjectAlias)
-          )
+          ))
           const checks = [
             [pkg.version === '8.7.0', 'npm package version must be 8.7.0'],
             [/registerPlugin/.test(jsEntry) && /'FirebaseAuthentication'/.test(jsEntry), 'JS entry must register the FirebaseAuthentication proxy'],
