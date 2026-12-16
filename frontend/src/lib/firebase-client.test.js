@@ -151,6 +151,40 @@ describe('Firebase Authentication in native Android', () => {
     expect(result).toMatchObject({ uid: mocks.user.uid })
   })
 
+
+  it('does not mislabel a native authentication UNIMPLEMENTED error as a missing plugin', async () => {
+    const client = await loadClient(true)
+    const nativeError = Object.assign(new Error('Google sign-in is not implemented for this provider configuration'), {
+      code: 'UNIMPLEMENTED',
+    })
+    mocks.nativeGoogle.mockRejectedValue(nativeError)
+    await expect(client.firebaseGoogleSignIn()).rejects.toBe(nativeError)
+    expect(client.firebaseError(nativeError)).toContain('UNIMPLEMENTED')
+    expect(client.firebaseError(nativeError)).not.toContain('módulo nativo do login Google não foi registrado')
+  })
+
+  it('reports a missing native bridge separately from native authentication failures', async () => {
+    const client = await loadClient(true)
+    const bridgeError = Object.assign(new Error('Plugin FirebaseAuthentication not implemented on this platform'), {
+      code: 'UNIMPLEMENTED',
+    })
+    mocks.nativeGoogle.mockRejectedValue(bridgeError)
+    await expect(client.firebaseGoogleSignIn()).rejects.toMatchObject({
+      code: 'firebase-authentication-plugin-unavailable',
+    })
+  })
+
+  it('preserves the native ID-token exchange contract and email/password isolation', async () => {
+    const client = await loadClient(true)
+    mocks.nativeGoogle.mockResolvedValue({ credential: { idToken: 'google-id-token' } })
+    mocks.signInCredential.mockResolvedValue({ user: mocks.user })
+    await client.firebaseGoogleSignIn()
+    expect(mocks.nativeGoogle).toHaveBeenCalledWith({ skipNativeAuth: true })
+    expect(mocks.signInCredential).toHaveBeenCalledTimes(1)
+    expect(mocks.popup).not.toHaveBeenCalled()
+    expect(mocks.redirect).not.toHaveBeenCalled()
+  })
+
   it('keeps email/password on Firebase JS Auth and never calls the native plugin', async () => {
     const client = await loadClient(true)
     mocks.emailSignIn.mockResolvedValue({ user: mocks.user })
