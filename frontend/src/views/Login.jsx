@@ -166,7 +166,7 @@ export default function Login() {
         <Button variant="primary" disabled={firebaseBusy || !FIREBASE_WEB_READY} onClick={signInGoogle}>
           {firebaseBusy ? t('Aguarde...') : t('Entrar com Google')}
         </Button>
-        {firebaseMessage && <div className="small" role="alert" style={{ color: 'var(--red)', textAlign: 'start', marginTop: 10 }}>{firebaseMessage}</div>}
+        {firebaseMessage && <div className="card small" role="alert" aria-live="assertive" style={{ color: 'var(--red)', textAlign: 'start', marginTop: 10, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', maxHeight: '38vh', overflowY: 'auto' }}>{firebaseMessage}</div>}
         <div style={{ height: 18 }} />
         <div className="muted small" style={{ marginBottom: 10 }}>{t('ou use seu e-mail')}</div>
         <form onSubmit={submitFirebaseEmail} noValidate>
