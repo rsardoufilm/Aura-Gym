@@ -4,6 +4,7 @@
 import pt from './pt.js'
 
 const PT_BR_SOURCE_OVERRIDES = {
+  'Start my workout in openGym': 'Começar meu treino no openGym',
   "iPhone doesn’t let WakeUp Muscle vibrate. A sound or a flash does the job.": "O iPhone não permite que o WakeUp Muscle vibre. Um som ou alerta visual pode substituir a vibração.",
   "Update to WakeUp Muscle v{0}": "Atualize para o WakeUp Muscle v{0}",
   "WakeUp Muscle is free: no ads, no subscriptions, no tracking. A coffee keeps it that way.": "O WakeUp Muscle é gratuito: sem anúncios, assinaturas ou rastreamento. Uma contribuição ajuda a manter assim.",
