@@ -124,7 +124,7 @@ describe('Firebase Google sign-in flow', () => {
     const ready = client.firebaseAuthReady()
     // setPersistence settles before the redirect result is requested; wait for that request to
     // start instead of assuming a fixed number of microtasks in the Firebase SDK.
-    await vi.waitFor(() => expect(finishRedirect).toBeTypeOf('function'))
+    await vi.waitFor(() => expect(mocks.finishRedirect).toBeTypeOf('function'))
     let settled = false
     ready.then(() => { settled = true })
     await Promise.resolve()
