@@ -65,6 +65,9 @@ jobs:
       - name: Validate source strings used by the frontend
         working-directory: frontend
         run: node scripts/check-source-strings.mjs --strict
+      - name: Validate WakeUp Muscle app icon assets
+        working-directory: frontend
+        run: node scripts/app-icons.mjs --check
       - name: Run frontend regression tests
         working-directory: frontend
         run: >-
@@ -83,6 +86,8 @@ jobs:
           src/lib/plan-share.test.js
           src/lib/api.pair-probe.test.js
           src/lib/voice-strings.test.js
+          src/components/BrandLogo.test.jsx
+          scripts/app-icons.test.mjs
       - name: Build web preview
         working-directory: frontend
         env:
