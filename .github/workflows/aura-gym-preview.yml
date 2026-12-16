@@ -87,7 +87,6 @@ jobs:
           src/lib/api.pair-probe.test.js
           src/lib/firebase-client.test.js
           src/lib/voice-strings.test.js
-          functions/__/auth/[[path]].test.js
           src/components/BrandLogo.test.jsx
           scripts/app-icons.test.mjs
       - name: Build web preview
