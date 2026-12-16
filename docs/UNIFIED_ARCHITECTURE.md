@@ -50,7 +50,7 @@ Cadastre em **Settings → Secrets and variables → Actions → New repository 
 | `VITE_FIREBASE_MESSAGING_SENDER_ID` | Sender ID |
 | `VITE_FIREBASE_APP_ID` | App ID |
 
-O workflow injeta os seis secrets antes dos builds Vite da PWA e do APK. Ele falha antes do build se algum valor estiver ausente.
+O workflow injeta os seis secrets antes dos builds Vite da PWA e do APK. Ele falha antes do build se algum valor estiver ausente.\n\nPara o APK Android, cadastre também `GOOGLE_SERVICES_JSON_BASE64`: conteúdo de `frontend/android/app/google-services.json` codificado em Base64. O arquivo precisa pertencer ao projeto `aura-gym-bc8c5`, conter um cliente Android para `ch.duartesantos.opengym.test` (Application ID do sideloadDebug) e um OAuth Web client (`client_type: 3`). O workflow materializa o JSON apenas no runner, aplica o Google Services Gradle plugin e valida que `default_web_client_id` foi gerado e está dentro do APK. Não versione o JSON no repositório.
 
 No Firebase Console, habilite Authentication → Sign-in method → Google e Email/Password. Em Authentication → Authorized domains, inclua o domínio da PWA.
 
