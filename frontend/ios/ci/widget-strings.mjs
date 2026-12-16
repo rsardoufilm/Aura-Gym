@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Writes the widget extension's own strings (ios/App/OpenGymWidgets/<lang>.lproj/
+// Writes the widget extension's own strings (ios/App/WakeUp MuscleWidgets/<lang>.lproj/
 // Localizable.strings) in every language the app speaks: the names and descriptions iOS shows in
 // its widget gallery, and the line a widget shows before the app ever wrote anything. Everything
 // else a widget says comes from the app, in the app's language (lib/widgets.js). Run it after
@@ -10,7 +10,7 @@ import { writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const out = join(dirname(fileURLToPath(import.meta.url)), '..', 'App', 'OpenGymWidgets')
+const out = join(dirname(fileURLToPath(import.meta.url)), '..', 'App', 'WakeUp MuscleWidgets')
 const LPROJ = ['de', 'fr', 'es', 'it', 'pt-PT', 'pt-BR', 'pl', 'hu', 'tr', 'ru', 'uk', 'ar', 'hi', 'bn', 'th', 'ko', 'zh-Hans', 'zh-Hant']
 
 // The Swift source's key → its words per .lproj.
@@ -43,18 +43,18 @@ export const STRINGS = {
     hi: 'लगातार हफ़्ते जिनमें वर्कआउट हुआ।', bn: 'টানা যত সপ্তাহে ওয়ার্কআউট হয়েছে।', th: 'จำนวนสัปดาห์ติดต่อกันที่มีการฝึก',
     ko: '운동한 주가 연속으로 이어진 횟수.', 'zh-Hans': '连续有训练的周数。', 'zh-Hant': '連續有訓練的週數。',
   },
-  'Open Aura Gym once to see your plan here.': {
-    de: 'Öffne Aura Gym einmal, dann siehst du hier deinen Plan.', fr: 'Ouvre Aura Gym une fois pour voir ton programme ici.',
-    es: 'Abre Aura Gym una vez para ver aquí tu plan.', it: 'Apri Aura Gym una volta per vedere qui il tuo piano.',
-    'pt-PT': 'Abre o Aura Gym uma vez para veres aqui o teu plano.', 'pt-BR': 'Abra o Aura Gym uma vez para ver seu plano aqui.',
-    pl: 'Otwórz Aura Gym raz, a zobaczysz tu swój plan.', hu: 'Nyisd meg egyszer az Aura Gymet, és itt látod a terved.',
-    tr: 'Planını burada görmek için Aura Gym’i bir kez aç.', ru: 'Откройте Aura Gym один раз, и здесь появится ваш план.',
-    uk: 'Відкрий Aura Gym один раз, і тут з’явиться твій план.', ar: 'افتح Aura Gym مرة واحدة لترى خطتك هنا.',
-    hi: 'अपना प्लान यहाँ देखने के लिए Aura Gym एक बार खोलें।', bn: 'আপনার প্ল্যান এখানে দেখতে Aura Gym একবার খুলুন।',
-    th: 'เปิด Aura Gym สักครั้งเพื่อดูแผนของคุณที่นี่', ko: 'Aura Gym을 한 번 열면 여기에서 계획을 볼 수 있어요.',
-    'zh-Hans': '打开一次 Aura Gym，就能在这里看到你的计划。', 'zh-Hant': '打開一次 Aura Gym，就能在這裡看到你的計畫。',
+  'Open WakeUp Muscle once to see your plan here.': {
+    de: 'Öffne WakeUp Muscle einmal, dann siehst du hier deinen Plan.', fr: 'Ouvre WakeUp Muscle une fois pour voir ton programme ici.',
+    es: 'Abre WakeUp Muscle una vez para ver aquí tu plan.', it: 'Apri WakeUp Muscle una volta per vedere qui il tuo piano.',
+    'pt-PT': 'Abre o WakeUp Muscle uma vez para veres aqui o teu plano.', 'pt-BR': 'Abra o WakeUp Muscle uma vez para ver seu plano aqui.',
+    pl: 'Otwórz WakeUp Muscle raz, a zobaczysz tu swój plan.', hu: 'Nyisd meg egyszer az WakeUp Muscleet, és itt látod a terved.',
+    tr: 'Planını burada görmek için WakeUp Muscle’i bir kez aç.', ru: 'Откройте WakeUp Muscle один раз, и здесь появится ваш план.',
+    uk: 'Відкрий WakeUp Muscle один раз, і тут з’явиться твій план.', ar: 'افتح WakeUp Muscle مرة واحدة لترى خطتك هنا.',
+    hi: 'अपना प्लान यहाँ देखने के लिए WakeUp Muscle एक बार खोलें।', bn: 'আপনার প্ল্যান এখানে দেখতে WakeUp Muscle একবার খুলুন।',
+    th: 'เปิด WakeUp Muscle สักครั้งเพื่อดูแผนของคุณที่นี่', ko: 'WakeUp Muscle을 한 번 열면 여기에서 계획을 볼 수 있어요.',
+    'zh-Hans': '打开一次 WakeUp Muscle，就能在这里看到你的计划。', 'zh-Hant': '打開一次 WakeUp Muscle，就能在這裡看到你的計畫。',
   },
-  // v1.4.4: the configurable "Aura Gym" widget, its Edit screen and its choices.
+  // v1.4.4: the configurable "WakeUp Muscle" widget, its Edit screen and its choices.
   "What to show": {
     de: "Was anzeigen",
     fr: "Quoi afficher",
