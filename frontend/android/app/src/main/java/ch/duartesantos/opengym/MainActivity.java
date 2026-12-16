@@ -4,7 +4,6 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.View;
 import android.webkit.WebView;
 import androidx.core.graphics.Insets;
@@ -12,7 +11,6 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import com.getcapacitor.BridgeActivity;
 import com.getcapacitor.WebViewListener;
-import io.capawesome.capacitorjs.plugins.firebase.authentication.FirebaseAuthenticationPlugin;
 
 public class MainActivity extends BridgeActivity {
     // How much of the status bar (or the camera cutout) and of the navigation bar lies over the
@@ -27,12 +25,6 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
-        // Register the native Google provider before Capacitor creates its bridge.
-        // E-mail/password remains in Firebase JS Auth inside the WebView.
-        // The npm plugin's @CapacitorPlugin(name = "FirebaseAuthentication") is explicitly
-        // registered before BridgeActivity initializes the JS/native bridge. Keep this name
-        // aligned with the JS registerPlugin() export and generated capacitor.plugins.json.
-        registerPlugin(FirebaseAuthenticationPlugin.class);
         registerPlugin(HealthConnectPlugin.class);
         registerPlugin(ChannelPlugin.class);
         FlavorPlugins.register(this);
@@ -49,20 +41,6 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(WidgetBridgePlugin.class);
         registerPlugin(WatchBridgePlugin.class);
         super.onCreate(savedInstanceState);
-
-        // The generated Capacitor plugin manifest normally loads this npm plugin before the
-        // bridge is created. Some Android builds can miss that metadata even when Gradle compiles
-        // the dependency, so verify the live bridge and register it as a defensive fallback.
-        // This check runs after BridgeActivity has created the bridge, not just its builder.
-        if (bridge != null && bridge.getPlugin("FirebaseAuthentication") == null) {
-            Log.w("WakeUpMuscle", "FirebaseAuthentication missing from generated plugin registry; registering fallback.");
-            bridge.registerPlugin(FirebaseAuthenticationPlugin.class);
-        }
-        if (bridge == null || bridge.getPlugin("FirebaseAuthentication") == null) {
-            Log.e("WakeUpMuscle", "FirebaseAuthentication is still unavailable after fallback registration.");
-        } else {
-            Log.i("WakeUpMuscle", "FirebaseAuthentication is registered in the live Capacitor bridge.");
-        }
 
         passSystemBarsToPage();
     }
