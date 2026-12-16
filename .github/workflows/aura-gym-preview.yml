@@ -161,6 +161,12 @@ jobs:
           APK="app/build/outputs/apk/sideload/debug/app-sideload-debug.apk"
           test -f "$APK" || { echo "::error::Expected APK was not produced: $APK"; exit 1; }
           node ../scripts/check-apk-firebase-bridge.mjs "$APK"
+          command -v aapt >/dev/null || { echo "::error::Android aapt tool is unavailable; cannot inspect packaged Firebase resources."; exit 1; }
+          if ! aapt dump resources "$APK" | grep -Fq 'default_web_client_id'; then
+            echo "::error::The final APK has no generated default_web_client_id resource. Check GOOGLE_SERVICES_JSON_BASE64 and the OAuth Web client (client_type=3)."
+            exit 1
+          fi
+          echo "Firebase default_web_client_id is present in the final APK."
           echo "Debug signing certificate SHA-1:"
           keytool -list -v -keystore "$HOME/.android/debug.keystore" -alias androiddebugkey -storepass android -keypass android > "$RUNNER_TEMP/wakeup-debug-cert.txt"
           SHA1="$(awk -F': ' '/SHA1:|SHA-1:/ {print $2; exit}' "$RUNNER_TEMP/wakeup-debug-cert.txt")"
