@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { api, setRemoteAuth } from '../lib/api.js'
-import { FIREBASE_WEB_READY } from '../lib/firebase-client.js'
+import { FIREBASE_WEB_READY, firebaseAuthReady } from '../lib/firebase-client.js'
 import { localTZ } from '../lib/format.js'
 import { t } from '../lib/i18n.js'
 import { registerCustom, healCustomEx } from '../lib/exercises.js'
@@ -2118,6 +2118,12 @@ export const useStore = create((set, get) => {
         finishBoot()
         return
       }
+      // Keep the boot screen visible until Firebase has restored its persisted session
+      // and resolved any pending OAuth redirect. This prevents Login from flashing before the
+      // initial onAuthStateChanged() event and getRedirectResult() have both settled.
+      // firebase-client retains any restore error for Login to display; local data is untouched.
+      await firebaseAuthReady()
+
       // Opened from a device-link QR code (#95): the code comes off the address at once — a reload,
       // a bookmark or a shared screenshot of the address bar must not carry it around — and waits
       // here for the sheet that redeems it (App.jsx, components/Passkeys.jsx).
