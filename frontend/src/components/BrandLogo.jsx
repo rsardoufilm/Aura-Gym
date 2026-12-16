@@ -1,27 +1,39 @@
+import { useState } from 'react'
+
 /**
- * Logo oficial do WakeUp Muscle.
+ * Logo oficial WakeUp Muscle.
  *
- * O caminho relativo a BASE_URL funciona na raiz, em subdiretórios e nos builds
- * mobile. Se a imagem oficial falhar, tenta o ícone já incluído no app. Se os
- * dois arquivos não estiverem disponíveis, oculta a imagem sem derrubar a tela.
+ * Prioriza arquivos fornecidos pelo usuário em /branding/wakeupmuscle.
+ * Mantém os caminhos históricos como fallback para builds ainda sem os novos
+ * arquivos. A cadeia de fallback não depende de rede externa.
  */
-const LOGO_SRC = `${import.meta.env.BASE_URL}aura_gym_logo_circular_512.png`
-const FALLBACK_SRC = `${import.meta.env.BASE_URL}icon-512.png`
+const BASE = import.meta.env.BASE_URL || '/'
+const BRANDING = `${BASE}branding/wakeupmuscle/`
+const LEGACY = BASE
+
+const LOGO_CANDIDATES = [
+  `${BRANDING}logo-principal.png`,
+  `${BRANDING}logo.png`,
+  `${BRANDING}logo-principal.svg`,
+  `${BRANDING}logo.svg`,
+  `${BRANDING}logo-circular.png`,
+  `${BRANDING}logo-quadrada.png`,
+  `${LEGACY}aura_gym_logo_circular_512.png`,
+  `${LEGACY}icon-512.png`,
+]
 
 export default function BrandLogo({ size = 48, alt = 'WakeUp Muscle', className, style = {} }) {
-  const handleError = event => {
-    const image = event.currentTarget
-    if (image.dataset.fallbackApplied !== 'true') {
-      image.dataset.fallbackApplied = 'true'
-      image.src = FALLBACK_SRC
-      return
-    }
-    image.hidden = true
+  const [candidateIndex, setCandidateIndex] = useState(0)
+
+  const handleError = () => {
+    setCandidateIndex(current => Math.min(current + 1, LOGO_CANDIDATES.length))
   }
+
+  if (candidateIndex >= LOGO_CANDIDATES.length) return null
 
   return (
     <img
-      src={LOGO_SRC}
+      src={LOGO_CANDIDATES[candidateIndex]}
       alt={alt}
       width={size}
       height={size}
