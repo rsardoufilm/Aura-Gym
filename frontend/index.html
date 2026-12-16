@@ -72,8 +72,7 @@
      proxy (Authelia, Cloudflare Access, Teleport…) that fetch is a login redirect and the Home Screen
      icon comes out generic. iOS 26 reads the icon from the manifest, so this is where it shows. -->
 <link rel="manifest" href="manifest.json" crossorigin="use-credentials">
-<link rel="apple-touch-icon" href="branding/wakeupmuscle/logo-principal.png">
-<link rel="apple-touch-icon" href="aura_gym_logo_circular_512.png">
+<link rel="apple-touch-icon" href="branding/wakeupmuscle/05_icone_app_1024.png">
 <link rel="icon" type="image/png" sizes="512x512" href="branding/wakeupmuscle/logo-principal.png">
 <link rel="icon" type="image/png" sizes="512x512" href="aura_gym_logo_circular_512.png">
 </head>
@@ -85,7 +84,7 @@
 <style>
   #boot{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:#0c0e12;transition:opacity .22s ease-out}
   #boot.out{opacity:0;pointer-events:none}
-  #boot .brand-logo{display:block;width:min(62vw,220px);height:auto;max-height:32vh;object-fit:contain;filter:drop-shadow(0 8px 28px rgba(10,132,255,.22))}
+  #boot .brand-logo{display:block;width:min(72vw,260px);height:auto;max-height:32vh;object-fit:contain;filter:drop-shadow(0 8px 28px rgba(10,132,255,.22))}
   #boot .brand-fallback{font:700 24px/1.1 -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;letter-spacing:.04em;color:#f4f7fc}
   @media (prefers-reduced-motion:no-preference){#boot .brand-logo{animation:brand-arrive .32s cubic-bezier(.2,.8,.2,1) both}}
   @keyframes brand-arrive{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
@@ -97,8 +96,8 @@
   @media (prefers-reduced-motion:reduce){#boot .brand-logo{animation:none}}
 </style>
 <div id="boot" aria-hidden="true">
-  <img class="brand-logo" src="branding/wakeupmuscle/logo-principal.png" alt="" width="512" height="512"
-    onerror="if(!this.dataset.fallback){this.dataset.fallback='legacy';this.src='aura_gym_logo_circular_512.png'}else if(this.dataset.fallback==='legacy'){this.dataset.fallback='icon';this.src='icon-512.png'}else{this.hidden=true;this.nextElementSibling.hidden=false}">
+  <img class="brand-logo" src="branding/wakeupmuscle/01_logo_principal_fundo_escuro.svg" alt="" width="3600" height="1120"
+    onerror="if(!this.dataset.fallback){this.dataset.fallback='app';this.src='branding/wakeupmuscle/05_icone_app.svg'}else if(this.dataset.fallback==='app'){this.dataset.fallback='png';this.src='branding/wakeupmuscle/06_icone_app_512.png'}else{this.hidden=true;this.nextElementSibling.hidden=false}">
   <div class="brand-fallback" hidden>WAKEUP MUSCLE</div>
 </div>
 <div id="root"></div>
