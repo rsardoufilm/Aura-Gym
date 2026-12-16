@@ -130,6 +130,12 @@ jobs:
           const settingsGradle = read('android/capacitor.settings.gradle')
           const appGradle = read('android/app/capacitor.build.gradle')
           const mainActivity = read('android/app/src/main/java/ch/duartesantos/opengym/MainActivity.java')
+          const npmPackage = JSON.parse(read('node_modules/@capacitor-firebase/authentication/package.json'))
+          const jsEntry = read('node_modules/@capacitor-firebase/authentication/dist/esm/index.js')
+          const androidPluginSource = read('node_modules/@capacitor-firebase/authentication/android/src/main/java/io/capawesome/capacitorjs/plugins/firebase/authentication/FirebaseAuthenticationPlugin.java')
+          const pluginClass = 'io.capawesome.capacitorjs.plugins.firebase.authentication.FirebaseAuthenticationPlugin'
+          const pluginName = 'FirebaseAuthentication'
+          const pluginMethod = 'signInWithGoogle'
           const pluginProject = settingsGradle.split(/\r?\n/)
             .map(line => line.match(/include\s+['"](:[^'"]*firebase[^'"]*authentication[^'"]*)['"]/i)?.[1])
             .find(Boolean)
@@ -139,13 +145,21 @@ jobs:
           const dependencyPattern = pluginProject
             ? new RegExp(`implementation\\s+project\\(['"]${pluginProject.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&')}['"]\\)`)
             : null
+          const manifest = JSON.parse(pluginManifest)
+          const manifestEntry = manifest.find(entry => entry.pkg === '@capacitor-firebase/authentication')
           const checks = [
-            [pluginManifest.includes('@capacitor-firebase/authentication'), 'Capacitor JS plugin registry entry'],
+            [npmPackage.version === '8.7.0', 'expected npm plugin version 8.7.0'],
+            [jsEntry.includes(`registerPlugin<`) && jsEntry.includes(`'${pluginName}'`) && jsEntry.includes('FirebaseAuthentication'), 'JS package export registers FirebaseAuthentication proxy'],
+            [androidPluginSource.includes(`public class FirebaseAuthenticationPlugin`) && androidPluginSource.includes(`@CapacitorPlugin(name = "${pluginName}")`), 'installed Android source declares exact native plugin class/name'],
+            [androidPluginSource.includes(`void ${pluginMethod}(`) || androidPluginSource.includes(`public void ${pluginMethod}(`), 'installed Android source implements Google sign-in method'],
+            [manifestEntry?.classpath === pluginClass, 'generated Capacitor manifest maps npm package to exact native class'],
             [!!pluginProject && !!pluginDirectory, 'Firebase Authentication Gradle project include and projectDir'],
+            [pluginProject === ':capawesome-capacitor-firebase-authentication', 'expected Gradle project identifier'],
             [!!dependencyPattern && dependencyPattern.test(appGradle), 'Android app Gradle dependency'],
-            [mainActivity.includes('registerPlugin(FirebaseAuthenticationPlugin.class)'), 'MainActivity native registration'],
-            [fs.existsSync('node_modules/@capacitor-firebase/authentication/android'), 'installed Android plugin source'],
+            [mainActivity.includes('import ' + pluginClass + ';') && mainActivity.includes('registerPlugin(FirebaseAuthenticationPlugin.class)'), 'MainActivity imports and registers exact native class'],
+            [fs.existsSync('node_modules/@capacitor-firebase/authentication/android'), 'installed Android plugin source directory'],
             [!!pluginDirectory && fs.existsSync(path.resolve('android', pluginDirectory)), 'generated Android plugin project directory'],
+            [process.env.VITE_FIREBASE_AUTH_DOMAIN === 'aura-gym-bc8c5.firebaseapp.com', 'immutable Firebase Auth domain'],
           ]
           const failed = checks.filter(([ok]) => !ok).map(([, label]) => label)
           if (failed.length) {
