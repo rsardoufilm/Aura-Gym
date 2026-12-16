@@ -111,6 +111,31 @@ jobs:
           VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID }}
         run: |
           npm run build:mobile
+          # Fail early when the Firebase Capacitor plugin is missing from the generated native
+          # project. The Android app must compile the plugin and expose its bridge registration.
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs'
+          const checks = [
+            ['android/capacitor.settings.gradle', /capawesome-capacitor-firebase-authentication/],
+            ['android/app/capacitor.build.gradle', /capawesome-capacitor-firebase-authentication/],
+            ['android/app/src/main/assets/capacitor.plugins.json', /@capacitor-firebase\\/authentication/],
+          ]
+          const failures = []
+          for (const [file, pattern] of checks) {
+            let contents = ''
+            try { contents = fs.readFileSync(file, 'utf8') } catch (error) {
+              failures.push(file + ': ' + error.message)
+              continue
+            }
+            if (!pattern.test(contents)) failures.push(file + ': Firebase Authentication plugin was not generated')
+          }
+          if (failures.length) {
+            console.error('Firebase Capacitor registration validation failed:')
+            failures.forEach(message => console.error(' - ' + message))
+            process.exit(1)
+          }
+          console.log('Firebase Authentication plugin is present in the generated Android project.')
+          NODE
           cd android
           chmod +x gradlew
           # Create the standard debug keystore explicitly so Gradle and keytool use the same file.
