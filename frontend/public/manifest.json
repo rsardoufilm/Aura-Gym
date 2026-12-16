@@ -6,24 +6,18 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0c0e12",
-  "theme_color": "#0a84ff",
+  "background_color": "#00142E",
+  "theme_color": "#0060DF",
   "icons": [
     {
-      "src": "branding/wakeupmuscle/logo-principal.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "aura_gym_logo_circular_512.png",
+      "src": "branding/wakeupmuscle/06_icone_app_512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-512.png",
-      "sizes": "512x512",
+      "src": "branding/wakeupmuscle/05_icone_app_1024.png",
+      "sizes": "1024x1024",
       "type": "image/png",
       "purpose": "any"
     }
