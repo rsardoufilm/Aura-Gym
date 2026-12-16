@@ -29,6 +29,9 @@ public class MainActivity extends BridgeActivity {
     public void onCreate(Bundle savedInstanceState) {
         // Register the native Google provider before Capacitor creates its bridge.
         // E-mail/password remains in Firebase JS Auth inside the WebView.
+        // The npm plugin's @CapacitorPlugin(name = "FirebaseAuthentication") is explicitly
+        // registered before BridgeActivity initializes the JS/native bridge. Keep this name
+        // aligned with the JS registerPlugin() export and generated capacitor.plugins.json.
         registerPlugin(FirebaseAuthenticationPlugin.class);
         registerPlugin(HealthConnectPlugin.class);
         registerPlugin(ChannelPlugin.class);
