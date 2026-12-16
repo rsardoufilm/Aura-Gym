@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.webkit.WebView;
 import androidx.core.graphics.Insets;
@@ -45,6 +46,21 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(WidgetBridgePlugin.class);
         registerPlugin(WatchBridgePlugin.class);
         super.onCreate(savedInstanceState);
+
+        // The generated Capacitor plugin manifest normally loads this npm plugin before the
+        // bridge is created. Some Android builds can miss that metadata even when Gradle compiles
+        // the dependency, so verify the live bridge and register it as a defensive fallback.
+        // This check runs after BridgeActivity has created the bridge, not just its builder.
+        if (bridge != null && bridge.getPlugin("FirebaseAuthentication") == null) {
+            Log.w("WakeUpMuscle", "FirebaseAuthentication missing from generated plugin registry; registering fallback.");
+            bridge.registerPlugin(FirebaseAuthenticationPlugin.class);
+        }
+        if (bridge == null || bridge.getPlugin("FirebaseAuthentication") == null) {
+            Log.e("WakeUpMuscle", "FirebaseAuthentication is still unavailable after fallback registration.");
+        } else {
+            Log.i("WakeUpMuscle", "FirebaseAuthentication is registered in the live Capacitor bridge.");
+        }
+
         passSystemBarsToPage();
     }
 
