@@ -62,9 +62,8 @@ if (!projectLine || !alias || !includeLine)
   problems.push('generated Capacitor Gradle settings do not include the Firebase plugin project')
 if (!linked)
   problems.push('app Gradle does not link the exact Firebase plugin project alias')
-if (!activity.includes(`import ${nativeClass};`) ||
-    !activity.includes('registerPlugin(FirebaseAuthenticationPlugin.class);'))
-  problems.push('MainActivity does not register the official plugin class')
+if (activity.includes('FirebaseAuthenticationPlugin') || activity.includes('registerPlugin(FirebaseAuthentication'))
+  problems.push('MainActivity must not manually register FirebaseAuthentication; Capacitor auto-registers it from capacitor.plugins.json')
 if (process.env.VITE_FIREBASE_AUTH_DOMAIN !== 'aura-gym-bc8c5.firebaseapp.com')
   problems.push('VITE_FIREBASE_AUTH_DOMAIN was changed')
 
