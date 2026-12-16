@@ -258,7 +258,7 @@ const iosContents = `{
 /** Every file this script owns, as [path relative to frontend/, () => contents]: drawn on demand. */
 export function files(rects = glyph()) {
   const out = []
-  const colors = ['    <color name="ic_launcher_brand_background">#003B9D</color>']
+  const colors = ['    <color name="ic_launcher_brand_background">#003B9D</color>', '    <color name="ic_launcher_christmas_background">#003B9D</color>']
   const brandIcon = readFileSync(join(ROOT, 'public/branding/wakeupmuscle/06_icone_app_512.png'))
   const brandSymbol = readFileSync(join(ROOT, 'public/branding/wakeupmuscle/04_simbolo_isolado_2400.png'))
   const brandSvg = readFileSync(join(ROOT, 'public/branding/wakeupmuscle/05_icone_app.svg'), 'utf8')
