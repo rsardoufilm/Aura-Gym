@@ -1,4 +1,4 @@
-# Aura Gym no Cloudflare: idioma, login e servidor próprio
+# WakeUp Muscle no Cloudflare: idioma, login e servidor próprio
 
 Este documento explica como publicar o frontend e manter o login sob controle do servidor Node.js, sem Supabase.
 
@@ -10,7 +10,7 @@ Este documento explica como publicar o frontend e manter o login sob controle do
 
 O Pages, sozinho, não executa `api/server.js` nem mantém a pasta persistente `/data`. Para cadastro, login e sincronização entre aparelhos, o backend precisa rodar em um host com Node e armazenamento persistente.
 
-## 2. Como funciona o login do Aura Gym
+## 2. Como funciona o login do WakeUp Muscle
 
 O próprio servidor guarda usuários, chaves de acesso, sessões e dados sincronizados na pasta definida por `DATA_DIR` (por padrão, `/data`). O segredo que protege as sessões também fica nessa pasta. Essa pasta precisa ser persistente e incluída no backup.
 
@@ -42,7 +42,7 @@ PORT=3000
 DATA_DIR=/data
 RP_ID=SEU-DOMINIO
 ORIGIN=https://SEU-DOMINIO
-RP_NAME=Aura Gym
+RP_NAME=WakeUp Muscle
 DEFAULT_LANG=pt-BR
 ALLOW_GUEST=0
 INVITE_ONLY=1
