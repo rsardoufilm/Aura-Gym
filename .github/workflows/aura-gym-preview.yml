@@ -61,7 +61,15 @@ jobs:
             printf ' - %s\n' "${missing[@]}"
             exit 1
           fi
-          echo "All six Firebase build secrets are configured."
+          [[ "$VITE_FIREBASE_AUTH_DOMAIN" == "aura-gym-bc8c5.firebaseapp.com" ]] || {
+            echo "::error::VITE_FIREBASE_AUTH_DOMAIN must remain aura-gym-bc8c5.firebaseapp.com"
+            exit 1
+          }
+          [[ "$VITE_FIREBASE_PROJECT_ID" == "aura-gym-bc8c5" ]] || {
+            echo "::error::VITE_FIREBASE_PROJECT_ID must remain aura-gym-bc8c5"
+            exit 1
+          }
+          echo "All six Firebase build secrets are configured and immutable values match."
       - name: Validate source strings used by the frontend
         working-directory: frontend
         run: node scripts/check-source-strings.mjs --strict
@@ -89,6 +97,7 @@ jobs:
           src/lib/voice-strings.test.js
           src/components/BrandLogo.test.jsx
           scripts/app-icons.test.mjs
+          scripts/check-apk-firebase-bridge.test.mjs
       - name: Build web preview
         working-directory: frontend
         env:
@@ -117,83 +126,17 @@ jobs:
           VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID }}
         run: |
           npm run build:mobile
-          # cap sync runs inside build:mobile. Verify source exports, generated registry and
-          # Gradle wiring before Gradle assembles the APK.
-          node --input-type=module <<'NODE'
-          import fs from 'node:fs'
-          import path from 'node:path'
-
-          const read = file => {
-            try { return fs.readFileSync(file, 'utf8') }
-            catch (error) { throw new Error(`Cannot read ${file}: ${error.message}`) }
-          }
-          const pkg = JSON.parse(read('node_modules/@capacitor-firebase/authentication/package.json'))
-          const jsEntry = read('node_modules/@capacitor-firebase/authentication/dist/esm/index.js')
-          const nativeSource = read('node_modules/@capacitor-firebase/authentication/android/src/main/java/io/capawesome/capacitorjs/plugins/firebase/authentication/FirebaseAuthenticationPlugin.java')
-          const settings = read('android/capacitor.settings.gradle')
-          const appGradle = read('android/app/capacitor.build.gradle')
-          const activity = read('android/app/src/main/java/ch/duartesantos/opengym/MainActivity.java')
-          const manifest = JSON.parse(read('android/app/src/main/assets/capacitor.plugins.json'))
-          const nativeClass = 'io.capawesome.capacitorjs.plugins.firebase.authentication.FirebaseAuthenticationPlugin'
-          const pluginEntry = manifest.find(item => item.pkg === '@capacitor-firebase/authentication')
-          // Capacitor may generate different Gradle aliases across CLI versions. Discover the
-          // include + projectDir pair from the generated file itself, then verify the same alias
-          // is consumed by app Gradle.
-          // Capacitor v8's generated Android project maps plugin Gradle aliases to npm
-          // package directories. Confirm the plugin directory is included and app Gradle
-          // consumes the exact same project alias, without assuming its generated name.
-          // Verify generated Capacitor settings and app Gradle directly; the npm
-          // package directory is the stable identity, while Gradle aliases are generated.
-          const gradleLines = settings.split(/\r?\n/)
-          const firebaseProjectLine = gradleLines.find(line =>
-            line.includes('projectDir') && line.includes('@capacitor-firebase/authentication/android')
-          )
-          const firebaseProjectAlias = firebaseProjectLine
-            ? firebaseProjectLine.match(/project\(['"]([^'"]+)['"]\)/)?.[1] || null
-            : null
-          const gradleIncludeLine = firebaseProjectAlias
-            ? gradleLines.find(line => line.includes('include') && line.includes(firebaseProjectAlias))
-            : null
-          const projectIncluded = Boolean(firebaseProjectLine && firebaseProjectAlias && gradleIncludeLine)
-          const dependencyLinked = Boolean(firebaseProjectAlias && appGradle.split(/\r?\n/).some(line =>
-            line.includes('implementation') && line.includes(firebaseProjectAlias)
-          ))
-          const checks = [
-            [pkg.version === '8.7.0', 'npm package version must be 8.7.0'],
-            [/registerPlugin/.test(jsEntry) && /'FirebaseAuthentication'/.test(jsEntry), 'JS entry must register the FirebaseAuthentication proxy'],
-            [/package io\.capawesome\.capacitorjs\.plugins\.firebase\.authentication;/.test(nativeSource), 'native Java package must match'],
-            [/public class FirebaseAuthenticationPlugin/.test(nativeSource), 'native Java plugin class must exist'],
-            [/@CapacitorPlugin\(name = "FirebaseAuthentication"\)/.test(nativeSource), 'native plugin annotation name must match JS'],
-            [/public void signInWithGoogle\s*\(/.test(nativeSource), 'native class must implement signInWithGoogle'],
-            [pluginEntry?.classpath === nativeClass, 'cap sync manifest must map package to exact native class'],
-            [projectIncluded && !!firebaseProjectLine, 'cap sync must include Firebase Authentication native project directory'],
-            [dependencyLinked, 'app Gradle must link the exact Firebase Authentication project alias'],
-            [activity.includes(`import ${nativeClass};`) && activity.includes('registerPlugin(FirebaseAuthenticationPlugin.class);'), 'MainActivity must register the exact class before super.onCreate'],
-            [process.env.VITE_FIREBASE_AUTH_DOMAIN === 'aura-gym-bc8c5.firebaseapp.com', 'Firebase auth domain must remain unchanged'],
-            [fs.existsSync(path.resolve('android', '../node_modules/@capacitor-firebase/authentication/android')), 'installed native plugin directory must exist'],
-          ]
-          const failed = checks.filter(([ok]) => !ok).map(([, description]) => description)
-          if (failed.length) {
-            console.error('Firebase Authentication Android bridge validation failed:')
-            for (const item of failed) console.error(' - ' + item)
-            process.exit(1)
-          }
-          console.log(`Firebase Authentication bridge validated: @capacitor-firebase/authentication ${pkg.version} -> ${nativeClass} (${firebaseProjectAlias}).`)
-          NODE
+          node scripts/check-mobile-bundle.mjs
+          node scripts/check-android-firebase-plugin.mjs
           cd android
           chmod +x gradlew
-          # Create the standard debug keystore explicitly so Gradle and keytool use the same file.
           mkdir -p "$HOME/.android"
           if [[ ! -f "$HOME/.android/debug.keystore" ]]; then
             keytool -genkeypair -v -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US" -noprompt
           fi
-          # Maven Central can return HTTP 429 during dependency resolution. Retry the
-          # same Gradle task with bounded backoff; real compile/configuration failures still fail.
           gradle_attempt=1
           while true; do
-            if ./gradlew --no-daemon :app:assembleSideloadDebug; then
-              break
-            fi
+            if ./gradlew --no-daemon :app:assembleSideloadDebug; then break; fi
             if (( gradle_attempt >= 4 )); then
               echo "::error::Android build failed after 4 attempts."
               exit 1
@@ -203,6 +146,9 @@ jobs:
             sleep "$delay"
             gradle_attempt=$((gradle_attempt + 1))
           done
+          APK="app/build/outputs/apk/sideload/debug/app-sideload-debug.apk"
+          test -f "$APK" || { echo "::error::Expected APK was not produced: $APK"; exit 1; }
+          node ../scripts/check-apk-firebase-bridge.mjs "$APK"
           echo "Debug signing certificate SHA-1:"
           keytool -list -v -keystore "$HOME/.android/debug.keystore" -alias androiddebugkey -storepass android -keypass android > "$RUNNER_TEMP/wakeup-debug-cert.txt"
           SHA1="$(awk -F': ' '/SHA1:|SHA-1:/ {print $2; exit}' "$RUNNER_TEMP/wakeup-debug-cert.txt")"
