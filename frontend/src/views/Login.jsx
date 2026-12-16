@@ -162,7 +162,7 @@ export default function Login() {
       {!FIREBASE_WEB_READY && <div className="card small muted" role="status" style={{ textAlign: 'start', marginBottom: 14 }}>
         {'Modo local: o Firebase não está configurado neste deploy. Cadastre as seis variáveis VITE_FIREBASE_* no Cloudflare Pages e publique novamente para ativar o login.'}
       </div>}
-      {firebaseAuthLoading ? <div className="card small muted" role="status" aria-live="polite">{t('Verificando sua sessão...')}</div> : <>
+      {firebaseAuthLoading ? <div className="card small muted" role="status" aria-live="polite">{t('Loading…')}</div> : <>
         <Button variant="primary" disabled={firebaseBusy || !FIREBASE_WEB_READY} onClick={signInGoogle}>
           {firebaseBusy ? t('Aguarde...') : t('Entrar com Google')}
         </Button>
