@@ -32,6 +32,8 @@ let app = null
 let auth = null
 let db = null
 let authReady = Promise.resolve(null)
+let redirectRestoreError = null
+let redirectResultUser = null
 
 if (FIREBASE_WEB_CONFIGURED) {
   try {
@@ -60,9 +62,22 @@ if (FIREBASE_WEB_CONFIGURED) {
     db = getFirestore(app)
     authReady = (async () => {
       if (!FIREBASE_NATIVE) {
-        await setPersistence(auth, browserLocalPersistence)
-        try { await getRedirectResult(auth) } catch (error) {
-          console.warn('[WakeUp Muscle] Google redirect could not be completed:', error?.code || error)
+        // The PWA uses a same-origin Firebase auth proxy to avoid third-party storage restrictions.
+        try {
+          await setPersistence(auth, browserLocalPersistence)
+        } catch (error) {
+          redirectRestoreError = error
+          console.error('[WakeUp Muscle] Firebase persistence setup failed:', error?.code || error)
+        }
+        try {
+          const result = await getRedirectResult(auth)
+          redirectResultUser = result?.user || null
+          redirectRestoreError = null
+        } catch (error) {
+          // Do not swallow the failure: Login displays the Firebase error while boot preserves
+          // the local Zustand copy. This makes OAuth misconfiguration actionable.
+          redirectRestoreError = error
+          console.error('[WakeUp Muscle] Google redirect could not be completed:', error?.code || error)
         }
       }
       return await new Promise(resolve => {
@@ -97,10 +112,18 @@ export function firebaseUser(user) {
   }
 }
 
-export async function currentFirebaseUser() {
+export async function firebaseAuthReady() {
   if (!auth) return null
   const restored = await authReady.catch(() => null)
-  return firebaseUser(auth.currentUser || restored)
+  return firebaseUser(auth.currentUser || redirectResultUser || restored)
+}
+
+export function firebaseRedirectRestoreError() {
+  return redirectRestoreError
+}
+
+export async function currentFirebaseUser() {
+  return firebaseAuthReady()
 }
 
 export function firebaseError(error) {
@@ -114,12 +137,18 @@ export function firebaseError(error) {
     'auth/weak-password': 'Escolha uma senha com pelo menos 6 caracteres.',
     'auth/too-many-requests': 'Muitas tentativas. Aguarde um pouco e tente novamente.',
     'auth/network-request-failed': 'Sem conexão. Confira sua internet e tente novamente.',
+    'auth/web-storage-unsupported': 'O navegador bloqueou o armazenamento necessário ao login. Atualize o navegador ou tente novamente.',
+    'auth/operation-not-supported-in-this-environment': 'Este navegador não concluiu o login Google. Tente novamente ou use e-mail e senha.',
+    'auth/redirect-cancelled-by-user': 'O login Google foi interrompido antes de terminar.',
     'auth/popup-closed-by-user': 'A janela de login foi fechada antes da conclusão.',
     'auth/popup-blocked': 'O navegador bloqueou a janela de login. Tente novamente.',
     'auth/unauthorized-domain': 'Este domínio não está autorizado no Firebase Authentication.',
     'auth/operation-not-allowed': 'Este método de login ainda não está ativado no Firebase.',
     'SIGN_IN_CANCELED': 'Login cancelado.',
     'CREDENTIAL_NOT_AVAILABLE': 'Nenhuma conta Google disponível neste aparelho. Adicione uma conta Google e tente novamente.',
+    'firebase-authentication-plugin-unavailable': 'O módulo nativo do login Google não está disponível neste APK. Reinstale a versão mais recente.',
+    'google-id-token-missing': 'O Google não retornou o token necessário para concluir o login.',
+    'UNIMPLEMENTED': 'O módulo nativo do login Google não foi registrado neste APK. Reinstale o APK atualizado e envie o código do erro ao suporte.',
   }
   return messages[error?.code] || error?.message || 'Não foi possível entrar agora. Tente novamente.'
 }
@@ -135,14 +164,22 @@ function requireFirebase() {
 export async function firebaseGoogleSignIn() {
   requireFirebase()
   if (FIREBASE_NATIVE) {
-    // The package is statically imported above so its JS plugin proxy is registered before
-    // the first native call, including cold starts where the bridge initializes asynchronously.
-    if (!Capacitor.isPluginAvailable('FirebaseAuthentication')) {
-      const error = new Error('O recurso de login Google não foi inicializado neste APK. Atualize o aplicativo e tente novamente.')
-      error.code = 'firebase-authentication-plugin-unavailable'
-      throw error
+    // Call the registered proxy directly. The native bridge rejection is authoritative; a
+    // preflight availability check can produce a false negative before plugin metadata settles.
+    let result
+    try {
+      result = await FirebaseAuthentication.signInWithGoogle({ skipNativeAuth: true })
+    } catch (cause) {
+      const code = cause?.code || cause?.errorCode
+      const message = String(cause?.message || '')
+      if (code === 'UNIMPLEMENTED' || /plugin.*not implemented/i.test(message)) {
+        const error = new Error('O módulo nativo FirebaseAuthentication não foi encontrado pelo bridge Android.')
+        error.code = 'UNIMPLEMENTED'
+        error.cause = cause
+        throw error
+      }
+      throw cause
     }
-    const result = await FirebaseAuthentication.signInWithGoogle({ skipNativeAuth: true })
     const idToken = result?.credential?.idToken
     if (!idToken) {
       const error = new Error('O Google não retornou um token de autenticação válido.')

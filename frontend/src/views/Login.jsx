@@ -16,6 +16,7 @@ import { openLostAccess } from '../components/LostAccess.jsx'
 import {
   FIREBASE_WEB_PLATFORM, FIREBASE_WEB_READY, firebaseGoogleSignIn,
   firebaseEmailSignIn, firebaseEmailRegister, firebaseError,
+  firebaseAuthReady, firebaseRedirectRestoreError,
 } from '../lib/firebase-client.js'
 
 function RegisterSheet({ close }) {
@@ -79,6 +80,19 @@ export default function Login() {
   const [firebaseBusy, setFirebaseBusy] = useState(false)
   const [firebaseMessage, setFirebaseMessage] = useState('')
   const config = useStore(s => s.config)
+
+  // A failed redirect used to be logged only in the console, leaving the user in a silent loop.
+  // Surface the real Firebase error after persistence and redirect restoration have settled.
+  useEffect(() => {
+    let active = true
+    firebaseAuthReady().then(() => {
+      const error = firebaseRedirectRestoreError()
+      if (active && error) setFirebaseMessage(firebaseError(error))
+    }).catch(error => {
+      if (active) setFirebaseMessage(firebaseError(error))
+    })
+    return () => { active = false }
+  }, [])
   const canGuest = guestAllowed(config)
   const pwOn = passwordOn(config)
   const register = () => useUI.getState().openSheet(close => <RegisterSheet close={close} />)

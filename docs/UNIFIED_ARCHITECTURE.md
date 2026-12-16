@@ -54,6 +54,14 @@ O workflow injeta os seis secrets antes dos builds Vite da PWA e do APK. Ele fal
 
 No Firebase Console, habilite Authentication → Sign-in method → Google e Email/Password. Em Authentication → Authorized domains, inclua o domínio da PWA.
 
+## Google Redirect no Cloudflare Pages
+
+O PWA usa signInWithRedirect() nos navegadores móveis. Como o site é servido por Cloudflare Pages (e não Firebase Hosting), o deploy inclui uma Pages Function em frontend/functions/__/auth/[[path]].js, limitada ao host Firebase deste projeto. frontend/public/_routes.json restringe a execução da Function ao caminho /__/auth/*, deixando os demais arquivos estáticos fora do runtime de Functions.
+
+No projeto Cloudflare Pages aura-gym, a variável de produção VITE_FIREBASE_AUTH_DOMAIN deve ser auragym.aurapro.uk. O proxy deve estar publicado antes dessa variável ser usada pelo novo bundle. No Firebase Authentication, auragym.aurapro.uk precisa constar em Authorized domains. No cliente OAuth Google do projeto, adicione também o URI autorizado https://auragym.aurapro.uk/__/auth/handler (o caminho /__/auth/handler é obrigatório). Não altere projectId, apiKey, appId nem o banco Firestore.
+
+O handler encaminha GET/POST/HEAD/OPTIONS de forma transparente para aura-gym-bc8c5.firebaseapp.com, preserva query string e corpo, nunca aceita host de destino fornecido pelo usuário e desabilita cache. Testes cobrem GET, POST, método não permitido e falha de upstream.
+
 ## SHA-1 do certificado debug Android
 
 O workflow gera o APK com o keystore debug padrão do runner GitHub Actions:
