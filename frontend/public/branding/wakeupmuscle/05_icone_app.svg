@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 540 540">
+    
+<defs>
+ <linearGradient id="blueGrad" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#0060DF"/><stop offset=".55" stop-color="#003B9D"/><stop offset="1" stop-color="#00142E"/>
+ </linearGradient>
+ <linearGradient id="silverGrad" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#E9EFF8"/><stop offset="1" stop-color="#AAB8CC"/>
+ </linearGradient>
+ <linearGradient id="orangeGrad" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#FF9A18"/><stop offset="1" stop-color="#F26A00"/>
+ </linearGradient>
+</defs>
+<rect x="18" y="18" width="504" height="504" rx="112" fill="url(#blueGrad)"/>
+    <rect x="19.5" y="19.5" width="501" height="501" rx="110" fill="none" stroke="#168BFF" stroke-opacity=".75" stroke-width="3"/>
+    <g transform="translate(18 112)">
+<path d="M40 250 L142 82 Q154 62 177 62 L212 62 Q228 62 240 78
+ L296 158 L378 78 Q391 65 410 65 L456 65 Q472 65 478 82
+ L426 250 L354 250 L390 151 L321 218 Q300 238 280 216 L207 130 L137 250 Z"
+ fill="url(#silverGrad)" stroke="#DCE5F4" stroke-width="3" stroke-linejoin="round"/>
+<path d="M378 250 L433 151 L500 151 L445 250 Z" fill="url(#orangeGrad)"/>
+</g></svg>
