@@ -54,17 +54,13 @@ O workflow injeta os seis secrets antes dos builds Vite da PWA e do APK. Ele fal
 
 No Firebase Console, habilite Authentication → Sign-in method → Google e Email/Password. Em Authentication → Authorized domains, inclua o domínio da PWA.
 
-## Google Redirect no Cloudflare Pages
+## Google Sign-In no Cloudflare Pages
 
-O PWA usa signInWithRedirect() nos navegadores móveis. Como o site é servido por Cloudflare Pages (e não Firebase Hosting), o deploy inclui uma Pages Function em frontend/functions/__/auth/[[path]].js, limitada ao host Firebase deste projeto. frontend/public/_routes.json restringe a execução da Function ao caminho /__/auth/*, deixando os demais arquivos estáticos fora do runtime de Functions.
-
-No projeto Cloudflare Pages aura-gym, a variável de produção VITE_FIREBASE_AUTH_DOMAIN deve ser auragym.aurapro.uk. O proxy deve estar publicado antes dessa variável ser usada pelo novo bundle. No Firebase Authentication, auragym.aurapro.uk precisa constar em Authorized domains. No cliente OAuth Google do projeto, adicione também o URI autorizado https://auragym.aurapro.uk/__/auth/handler (o caminho /__/auth/handler é obrigatório). Não altere projectId, apiKey, appId nem o banco Firestore.
-
-O handler encaminha GET/POST/HEAD/OPTIONS de forma transparente para aura-gym-bc8c5.firebaseapp.com, preserva query string e corpo, nunca aceita host de destino fornecido pelo usuário e desabilita cache. Testes cobrem GET, POST, método não permitido e falha de upstream.
+O PWA usa `signInWithPopup()` como fluxo principal em navegadores desktop e móveis. `signInWithRedirect()` é permitido somente como fallback quando o Firebase retorna `auth/popup-blocked`; não crie proxy nem Cloudflare Pages Function para autenticação. Mantenha `VITE_FIREBASE_AUTH_DOMAIN=aura-gym-bc8c5.firebaseapp.com` e o projeto Firebase `aura-gym-bc8c5`. O domínio `auragym.aurapro.uk` deve permanecer autorizado em Firebase Authentication → Authorized domains. A inicialização aguarda `getRedirectResult()` (para concluir redirects antigos ou o fallback) e o primeiro evento `onAuthStateChanged` antes de mostrar a tela de login.
 
 ## Firebase Auth no PWA
 
-O PWA em `auragym.aurapro.uk` mantém o `authDomain` padrão do projeto Firebase (`aura-gym-bc8c5.firebaseapp.com`) para preservar o fluxo OAuth já autorizado e validado anteriormente. Não trocar para o domínio personalizado nem adicionar um redirect URI OAuth customizado sem uma decisão explícita de migração e homologação. O fluxo web usa popup em desktop e redirect em navegadores móveis; o Capacitor Android usa o plugin nativo somente para obter o token Google e o troca pela mesma sessão Firebase JS Auth.
+O PWA em `auragym.aurapro.uk` mantém o `authDomain` padrão do projeto Firebase (`aura-gym-bc8c5.firebaseapp.com`) para preservar o fluxo OAuth já autorizado e validado anteriormente. Não trocar para o domínio personalizado nem adicionar um redirect URI OAuth customizado sem uma decisão explícita de migração e homologação. O fluxo web usa popup em todos os navegadores e redirect somente como fallback para `auth/popup-blocked`; o Capacitor Android usa o plugin nativo somente para obter o token Google e o troca pela mesma sessão Firebase JS Auth.
 
 ## SHA-1 do certificado debug Android
 
