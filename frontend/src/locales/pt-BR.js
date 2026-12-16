@@ -18,6 +18,18 @@ const PT_BR_SOURCE_OVERRIDES = {
   "Sync this device to your own self-hosted WakeUp Muscle instead.": "Sincronize este dispositivo com sua própria instalação do WakeUp Muscle.",
   "Self-host WakeUp Muscle": "Hospede o WakeUp Muscle por conta própria",
   "Streaks, challenges, badges, recaps and your year in WakeUp Muscle.": "Sequências, desafios, emblemas, retrospectivas e seu ano com o WakeUp Muscle.",
+  "Aura Gym is free: no ads, no subscriptions, no tracking. A coffee keeps it that way.": "O WakeUp Muscle é gratuito: sem anúncios, assinaturas ou rastreamento. Uma contribuição ajuda a manter assim.",
+  "Connect the Aura Gym app on your phone to this account.": "Conecte o aplicativo WakeUp Muscle do seu celular a esta conta.",
+  "Rate Aura Gym on Google Play": "Avalie o WakeUp Muscle no Google Play",
+  "Rate Aura Gym on the App Store": "Avalie o WakeUp Muscle na App Store",
+  "Rest-timer alerts, even if Aura Gym is closed.": "Alertas do cronômetro de descanso, mesmo quando o WakeUp Muscle estiver fechado.",
+  "Self-host Aura Gym": "Hospede o WakeUp Muscle por conta própria",
+  "Support Aura Gym": "Apoie o WakeUp Muscle",
+  "Sync this device to your own self-hosted Aura Gym instead.": "Sincronize este dispositivo com sua própria instalação do WakeUp Muscle.",
+  "Update to Aura Gym v{0}": "Atualize para o WakeUp Muscle v{0}",
+  "Your year in Aura Gym": "Seu ano com o WakeUp Muscle",
+  "iPhone doesn’t let Aura Gym vibrate. A sound or a flash does the job.": "O iPhone não permite que o WakeUp Muscle vibre. Um som ou alerta visual pode substituir a vibração.",
+  "to install Aura Gym as a full-screen app.": "para instalar o WakeUp Muscle como um aplicativo em tela cheia.",
 
   // --- Home dashboard: keep every visible label natural in Brazilian Portuguese ---
   'Your consistency': 'Sua consistência',
