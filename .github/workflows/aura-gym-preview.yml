@@ -118,7 +118,7 @@ jobs:
           const checks = [
             ['android/capacitor.settings.gradle', /capawesome-capacitor-firebase-authentication/],
             ['android/app/capacitor.build.gradle', /capawesome-capacitor-firebase-authentication/],
-            ['android/app/src/main/assets/capacitor.plugins.json', /@capacitor-firebase\\/authentication/],
+            ['android/app/src/main/assets/capacitor.plugins.json', '@capacitor-firebase/authentication'],
           ]
           const failures = []
           for (const [file, pattern] of checks) {
@@ -127,7 +127,8 @@ jobs:
               failures.push(file + ': ' + error.message)
               continue
             }
-            if (!pattern.test(contents)) failures.push(file + ': Firebase Authentication plugin was not generated')
+            const present = typeof pattern === 'string' ? contents.includes(pattern) : pattern.test(contents)
+            if (!present) failures.push(file + ': Firebase Authentication plugin was not generated')
           }
           if (failures.length) {
             console.error('Firebase Capacitor registration validation failed:')
